@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/raster",
+	"version": "0.2.0",
+	"title": "Übersicht Gebiete × Stufen",
+	"icon": "grid-view",
+	"description": "Raster aller Reihen nach Themengebiet und Stufe.",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

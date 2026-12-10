@@ -1,0 +1,7 @@
+/* Nur im Editor */
+.ph-wortschatz-bearbeiten { display: grid; grid-template-columns: 5.5rem 1fr 1fr 1fr auto; gap: .5rem; align-items: end; }
+.ph-rechen-bearbeiten .ph-rechen-kopf { font-weight: 700; margin-top: 0; }
+.ph-rechen-bearbeiten .ph-rechen-unterkopf { font-weight: 600; margin: 1rem 0 .25rem; }
+.ph-rechen-variable { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem; align-items: end; margin-bottom: .5rem; }
+.ph-video-einstellungen { background: #fff; color: #1e1e1e; padding: .75rem; border: 1px solid #ddd; margin-top: .5rem; }
+.ph-video-flaeche .ph-video-laden { pointer-events: none; }

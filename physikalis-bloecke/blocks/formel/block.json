@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/formel",
+	"version": "0.2.0",
+	"title": "Formel",
+	"icon": "editor-code",
+	"description": "Formel als MathML, z. B. aus dem Word-Formeleditor.",
+	"keywords": [
+		"mathml",
+		"gleichung"
+	],
+	"attributes": {
+		"mathml": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"left",
+			"center"
+		]
+	},
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

@@ -1,0 +1,91 @@
+/* Physikalis-Werkzeuge: Übersicht, Werkzeug-Kopf, Vollbild, App-Ansicht. GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de) */
+.ph-werkzeuge {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	gap: 1rem;
+}
+.ph-werkzeug {
+	display: flex;
+	flex-direction: column;
+	gap: .35rem;
+	padding: 1rem 1.1rem;
+	background: var(--wp--preset--color--weiss, #fff);
+	border: 1px solid var(--wp--preset--color--linie, #E5DED0);
+	border-radius: 12px;
+	color: var(--wp--preset--color--tinte, #2B2B2B);
+	text-decoration: none;
+}
+a.ph-werkzeug:hover { border-color: var(--wp--preset--color--physalis, #E8741E); }
+a.ph-werkzeug:focus-visible { outline: 3px solid var(--wp--preset--color--physalis, #E8741E); outline-offset: 2px; }
+.ph-werkzeug h3 { margin: 0; font-size: 1.1rem; }
+.ph-werkzeug p { margin: 0; font-size: .92rem; color: var(--wp--preset--color--grau, #5F5E5A); }
+.ph-werkzeug-symbol { color: var(--wp--preset--color--physalis-dunkel, #9A4A0C); line-height: 0; }
+.ph-werkzeug-bald { opacity: .8; border-style: dashed; }
+.ph-werkzeug[hidden] { display: none; }
+.ph-werkzeug-symbol img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+.ph-werkzeug-marken { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .35rem; }
+.ph-werkzeug-marke {
+	padding: .05rem .6rem;
+	border-radius: 999px;
+	background: var(--wp--preset--color--lampion, #FDE4CC);
+	color: var(--wp--preset--color--physalis-dunkel, #9A4A0C);
+	font-size: .8rem;
+}
+
+.ph-marke-ziel { background: var(--wp--preset--color--kreide-akzent, #CFE3C9); color: var(--wp--preset--color--richtig, #2E6B1F); }
+.ph-marke-entwurf { background: #ece8df; color: var(--wp--preset--color--grau, #5F5E5A); }
+.ph-werkzeug-entwurf { border-style: dashed; }
+
+/* Gruppenfilter */
+.ph-wz-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.ph-wz-filter button {
+	font: inherit; font-size: .95rem; padding: .4rem .9rem; cursor: pointer;
+	border: 1px solid #b9b1a2; border-radius: 999px; background: #fff; color: var(--wp--preset--color--tinte, #2B2B2B);
+}
+.ph-wz-filter button[aria-pressed="true"] {
+	background: var(--wp--preset--color--tafel, #2F3B35); border-color: var(--wp--preset--color--tafel, #2F3B35);
+	color: var(--wp--preset--color--kreide, #F3F1E7);
+}
+.ph-wz-filter button:focus-visible { outline: 3px solid var(--wp--preset--color--physalis, #E8741E); outline-offset: 2px; }
+
+/* Kopf eines Werkzeugs */
+.ph-wz-kopf { margin-bottom: 1.25rem; }
+.ph-wz-pfad { font-size: .95rem; color: var(--wp--preset--color--physalis-dunkel, #9A4A0C); text-decoration: none; }
+.ph-wz-pfad:hover { text-decoration: underline; }
+.ph-wz-kopfzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.ph-wz-titel { margin: .25rem 0 0; }
+.ph-wz-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.ph-wz-vollbild {
+	font: inherit; font-weight: 700; cursor: pointer; padding: .5rem 1rem;
+	border: 2px solid var(--wp--preset--color--tafel, #2F3B35); border-radius: 8px;
+	background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7);
+}
+.ph-wz-app { font-size: .95rem; color: var(--wp--preset--color--physalis-dunkel, #9A4A0C); }
+.ph-wz-vollbild:focus-visible, .ph-wz-app:focus-visible { outline: 3px solid var(--wp--preset--color--physalis, #E8741E); outline-offset: 2px; }
+
+/* Vollbild */
+.ph-werkzeug-flaeche:fullscreen, .ph-werkzeug-flaeche [data-werkzeug]:fullscreen {
+	background: var(--wp--preset--color--papier, #FBF8F1); overflow: auto; padding: clamp(1rem, 3vw, 2.5rem); box-sizing: border-box; max-width: none;
+}
+.ph-wz-vollbild-ende {
+	position: fixed; top: .75rem; right: .75rem; z-index: 10;
+	width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; cursor: pointer;
+	background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7); font-size: 1.6rem; line-height: 1;
+}
+
+/* App-Ansicht */
+body.ph-app {
+	margin: 0; min-height: 100vh; min-height: 100dvh;
+	background: var(--wp--preset--color--papier, #FBF8F1); color: var(--wp--preset--color--tinte, #2B2B2B);
+	font-family: var(--wp--preset--font-family--lesbar, system-ui, sans-serif);
+}
+.ph-app-flaeche {
+	padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+	max-width: 1600px; margin: 0 auto; box-sizing: border-box;
+}
+.ph-app-zurueck {
+	position: fixed; top: max(.5rem, env(safe-area-inset-top)); right: max(.5rem, env(safe-area-inset-right)); z-index: 10;
+	display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+	background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7);
+	text-decoration: none; font-size: 1.5rem; line-height: 1;
+}

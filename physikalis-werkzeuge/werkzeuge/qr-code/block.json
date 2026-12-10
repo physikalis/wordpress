@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/qr-code",
+	"version": "0.2.1",
+	"title": "QR-Code-Generator",
+	"icon": "screenoptions",
+	"description": "QR-Codes für Links, Text, WLAN, Visitenkarten, E-Mail, Telefon, SMS und Orte; viele Links auf einmal als ZIP. Export als SVG und PNG. Läuft vollständig im Browser.",
+	"keywords": [ "qr", "qr-code", "code", "link", "wlan", "visitenkarte" ],
+	"attributes": {
+		"align": { "type": "string", "default": "wide" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"category": "physikalis-werkzeuge",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-werkzeuge-editor",
+	"editorStyle": "physikalis-werkzeuge-editor",
+	"style": "file:./qr-code.css",
+	"viewScript": "file:./qr-code.js",
+	"render": "file:./render.php"
+}

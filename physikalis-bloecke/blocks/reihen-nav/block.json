@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/reihen-nav",
+	"version": "0.2.0",
+	"title": "Pfad bzw. Blättern in der Reihe",
+	"icon": "arrow-right-alt",
+	"description": "Pfad (Gebiet › Stufe › Reihe) oder Zurück/Weiter.",
+	"attributes": {
+		"teil": {
+			"type": "string",
+			"default": "blaettern",
+			"enum": [
+				"pfad",
+				"blaettern",
+				"liste"
+			]
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false
+	},
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

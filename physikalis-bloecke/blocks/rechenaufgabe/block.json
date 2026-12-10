@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/rechenaufgabe",
+	"version": "0.2.0",
+	"title": "Rechenaufgabe",
+	"icon": "calculator",
+	"description": "Aufgabe mit Zufallswerten, Prüfung von Zahlenwert und Einheit, gestuften Tipps.",
+	"keywords": [
+		"übung",
+		"rechnen",
+		"aufgabe"
+	],
+	"attributes": {
+		"aufgabe": {
+			"type": "string",
+			"default": ""
+		},
+		"variablen": {
+			"type": "array",
+			"default": []
+		},
+		"groesse": {
+			"type": "string",
+			"default": ""
+		},
+		"loesung": {
+			"type": "string",
+			"default": ""
+		},
+		"einheit": {
+			"type": "string",
+			"default": ""
+		},
+		"toleranz": {
+			"type": "number",
+			"default": 2
+		},
+		"nachkomma": {
+			"type": "integer",
+			"default": 2
+		},
+		"tipps": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"viewScript": "physikalis-bloecke-ansicht",
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/merksatz",
+	"version": "0.2.0",
+	"title": "Merksatz",
+	"icon": "welcome-write-blog",
+	"description": "Merksatz auf der Tafel.",
+	"keywords": [
+		"merke",
+		"tafel",
+		"regel"
+	],
+	"attributes": {
+		"titel": {
+			"type": "string",
+			"default": "Merke"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

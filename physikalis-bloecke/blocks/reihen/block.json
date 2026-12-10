@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/reihen",
+	"version": "0.2.0",
+	"title": "Reihenliste",
+	"icon": "list-view",
+	"description": "Reihen eines Themengebiets oder einer Stufe; auf Reihenseiten die Bausteine der Reihe.",
+	"attributes": {
+		"gebiet": {
+			"type": "string",
+			"default": ""
+		},
+		"stufe": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide"
+		]
+	},
+	"viewScript": "physikalis-bloecke-ansicht",
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

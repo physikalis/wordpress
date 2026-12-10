@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Kreide hell",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "papier", "name": "Papier", "color": "#FFFFFF" },
+				{ "slug": "tinte", "name": "Tinte", "color": "#1F2421" },
+				{ "slug": "grau", "name": "Grau", "color": "#5F5E5A" },
+				{ "slug": "linie", "name": "Linie", "color": "#E3E6E1" },
+				{ "slug": "physalis", "name": "Physalis-Orange", "color": "#E8741E" },
+				{ "slug": "physalis-dunkel", "name": "Physalis dunkel (Text)", "color": "#9A4A0C" },
+				{ "slug": "marke", "name": "Schriftzug im Kopf", "color": "#9A4A0C" },
+				{ "slug": "lampion", "name": "Lampion", "color": "#FFF1E3" },
+				{ "slug": "tafel", "name": "Tafel", "color": "#E6EEE4" },
+				{ "slug": "kreide", "name": "Kreide", "color": "#1F2D26" },
+				{ "slug": "kreide-akzent", "name": "Kreide grün", "color": "#2E6B1F" },
+				{ "slug": "holz", "name": "Tafelrahmen", "color": "#B9A27F" },
+				{ "slug": "richtig", "name": "Richtig", "color": "#2E6B1F" },
+				{ "slug": "falsch", "name": "Falsch", "color": "#A32D2D" },
+				{ "slug": "weiss", "name": "Weiß", "color": "#FFFFFF" }
+			]
+		}
+	}
+}

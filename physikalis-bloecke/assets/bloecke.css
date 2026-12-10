@@ -1,0 +1,210 @@
+/* Physikalis-Blöcke. Alle Farben und Schriften kommen aus dem Theme (theme.json),
+   die Werte hinter dem Komma sind nur Ersatz, falls ein anderes Theme aktiv ist. */
+:root {
+	--ph-papier: var(--wp--preset--color--papier, #fbf8f1);
+	--ph-tinte: var(--wp--preset--color--tinte, #2b2b2b);
+	--ph-grau: var(--wp--preset--color--grau, #5f5e5a);
+	--ph-linie: var(--wp--preset--color--linie, #e5ded0);
+	--ph-akzent: var(--wp--preset--color--physalis, #e8741e);
+	--ph-akzent-text: var(--wp--preset--color--physalis-dunkel, #9a4a0c);
+	--ph-lampion: var(--wp--preset--color--lampion, #fde4cc);
+	--ph-tafel: var(--wp--preset--color--tafel, #2f3b35);
+	--ph-kreide: var(--wp--preset--color--kreide, #f3f1e7);
+	--ph-kreide-akzent: var(--wp--preset--color--kreide-akzent, #cfe3c9);
+	--ph-rahmen: var(--wp--preset--color--holz, #8a6b45);
+	--ph-richtig: var(--wp--preset--color--richtig, #2e6b1f);
+	--ph-falsch: var(--wp--preset--color--falsch, #a32d2d);
+
+	--ph-radius: 6px;
+}
+
+/* Merksatz: Tafel mit Holzrahmen */
+.ph-merksatz {
+	background: var(--ph-tafel);
+	color: var(--ph-kreide);
+	border: 6px solid var(--ph-rahmen);
+	border-radius: var(--ph-radius);
+	padding: 1rem 1.25rem;
+	margin-block: 1.5rem;
+}
+.ph-merksatz .ph-merksatz-titel {
+	color: var(--ph-kreide-akzent);
+	font-weight: 700;
+	font-size: .85em;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	margin: 0 0 .35rem;
+}
+.ph-merksatz-inhalt { font-size: 1.05em; line-height: 1.6; }
+.ph-merksatz-inhalt > :first-child { margin-top: 0; }
+.ph-merksatz-inhalt > :last-child { margin-bottom: 0; }
+.ph-merksatz math { color: inherit; }
+
+/* Formel */
+.ph-formel { margin-block: 1rem; font-size: 1.15em; overflow-x: auto; }
+.ph-formel math { font-size: 1.1em; }
+.ph-formel.aligncenter { text-align: center; }
+
+/* Tipp von Prof. Physalis */
+.ph-tipp {
+	display: flex;
+	gap: .9rem;
+	align-items: flex-start;
+	background: var(--ph-lampion);
+	border-radius: 14px;
+	padding: .9rem 1.1rem;
+	margin-block: 1.5rem;
+	color: var(--ph-tinte);
+}
+.ph-tipp-bild,
+.ph-rechen-tipp .ph-tipp-bild {
+	flex: 0 0 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--ph-tafel) url(prof-physalis.png) center / cover no-repeat;
+}
+.ph-tipp-text > :first-child { margin-top: 0; }
+.ph-tipp-text > :last-child { margin-bottom: 0; }
+.ph-tipp .ph-tipp-titel { font-weight: 700; margin: 0 0 .25rem; }
+
+/* Wortschatz */
+.ph-wortschatz {
+	border: 2px solid var(--ph-akzent);
+	border-radius: 14px;
+	padding: .75rem 1.1rem;
+	margin-block: 1.5rem;
+	background: #fff;
+}
+.ph-wortschatz-kopf { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.ph-wortschatz .ph-wortschatz-titel { font-weight: 700; color: var(--ph-akzent-text); margin: 0; }
+.ph-es-schalter {
+	font: inherit; font-size: .9em; cursor: pointer;
+	background: var(--ph-lampion); color: var(--ph-tinte);
+	border: 1px solid var(--ph-akzent); border-radius: 999px; padding: .15rem .8rem;
+}
+.ph-es-schalter[aria-pressed="true"] { background: var(--ph-akzent); color: #fff; }
+.ph-wortschatz ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.ph-wortschatz li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .3rem 0; border-top: 1px solid var(--ph-linie); }
+.ph-wortschatz li:first-child { border-top: 0; }
+.ph-wortschatz .ph-es { color: var(--ph-grau); font-style: italic; }
+.ph-wortschatz:not(.ph-es-an) .ph-es { display: none; }
+
+/* Rechenaufgabe */
+.ph-rechenaufgabe {
+	border: 1px solid var(--ph-linie);
+	border-left: 6px solid var(--ph-akzent);
+	border-radius: 0;
+	background: #fff;
+	padding: 1rem 1.25rem;
+	margin-block: 1.5rem;
+}
+.ph-aufgabe-text { margin-top: 0; }
+.ph-rechen-eingabe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.ph-rechen-eingabe label { font-style: italic; }
+.ph-rechen-eingabe input { font: inherit; padding: .35rem .5rem; border: 1px solid var(--ph-grau); border-radius: var(--ph-radius); width: 8em; }
+.ph-rechen-eingabe input.ph-einheit { width: 5.5em; }
+.ph-rechen-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.ph-knopf {
+	font: inherit; font-size: .95em; cursor: pointer;
+	background: #fff; color: var(--ph-tinte);
+	border: 1px solid var(--ph-grau); border-radius: var(--ph-radius); padding: .35rem .9rem;
+}
+.ph-knopf:hover { border-color: var(--ph-tinte); }
+.ph-knopf-haupt { background: var(--ph-akzent-text); border-color: var(--ph-akzent-text); color: #fff; }
+.ph-knopf-leise { border-color: transparent; text-decoration: underline; }
+.ph-knopf:disabled { opacity: .5; cursor: default; }
+.ph-rueckmeldung { min-height: 1.5em; margin: .75rem 0 0; font-weight: 600; }
+.ph-rueckmeldung.ph-richtig { color: var(--ph-richtig); }
+.ph-rueckmeldung.ph-halb { color: var(--ph-akzent-text); }
+.ph-rueckmeldung.ph-falsch { color: var(--ph-falsch); }
+.ph-rechen-tipp { display: flex; gap: .75rem; align-items: center; background: var(--ph-lampion); border-radius: 14px; padding: .5rem .9rem; margin: .5rem 0 0; }
+.ph-rechen-tipp .ph-tipp-bild { flex-basis: 40px; height: 40px; }
+
+/* Video (2-Klick) */
+.ph-video { margin-block: 1.5rem; }
+.ph-video-flaeche {
+	aspect-ratio: 16 / 9;
+	display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .75rem;
+	text-align: center; padding: 1rem;
+	background: var(--ph-tafel) center / cover no-repeat;
+	color: var(--ph-kreide);
+	border-radius: var(--ph-radius);
+}
+.ph-video .ph-video-titel { font-weight: 700; font-size: 1.25em; margin: 0; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.ph-video-laden {
+	font: inherit; cursor: pointer;
+	background: var(--ph-akzent-text); color: #fff; border: 0; border-radius: 999px; padding: .5rem 1.25rem;
+}
+.ph-video .ph-video-hinweis { font-size: .8em; margin: 0; max-width: 32em; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.ph-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--ph-radius); }
+.ph-video figcaption { font-size: .9em; margin-top: .35rem; }
+
+/* Übersichten */
+.ph-raster { overflow-x: auto; }
+.ph-raster table { border-collapse: collapse; width: 100%; }
+.ph-raster th, .ph-raster td { border: 1px solid var(--ph-linie); padding: .5rem .6rem; vertical-align: top; text-align: left; }
+.ph-raster thead th { background: var(--ph-tafel); color: var(--ph-kreide); }
+.ph-raster thead th a { color: inherit; }
+.ph-raster tbody th { background: var(--ph-lampion); }
+.ph-raster ul { margin: 0; padding-left: 1.1em; }
+.ph-leer { color: var(--ph-grau); }
+.ph-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.ph-filter-knopf { font: inherit; cursor: pointer; background: #fff; border: 1px solid var(--ph-akzent); border-radius: 999px; padding: .2rem .9rem; color: var(--ph-tinte); }
+.ph-filter-knopf[aria-pressed="true"] { background: var(--ph-akzent-text); border-color: var(--ph-akzent-text); color: #fff; }
+.ph-reihen-gruppe { margin-bottom: 2.5rem; }
+.ph-reihen-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.ph-reihe { background: #fff; border: 1px solid var(--ph-linie); border-radius: 12px; padding: 1rem 1.25rem; }
+.ph-reihe h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.ph-reihe .ph-reihe-beschreibung { color: var(--ph-grau); font-size: .95em; margin: 0 0 .5rem; }
+.ph-baustein-liste { margin-top: .25rem; }
+.ph-entwurf { color: var(--ph-falsch); font-size: .85em; }
+
+/* Pfad, Blättern, Verweise */
+.ph-pfad ol { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; padding: 0; margin: 0 0 .5rem; font-size: .9em; }
+.ph-pfad li + li::before { content: "›"; margin-right: .25rem; color: var(--ph-grau); }
+.ph-blaettern { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-top: 2rem; padding-top: 1rem; border-top: 2px solid var(--ph-linie); }
+.ph-blaettern a span { display: block; font-size: .8em; color: var(--ph-grau); }
+.ph-weiter { text-align: right; margin-left: auto; }
+.ph-verweise { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2rem; }
+.ph-verweis-titel { font-weight: 700; margin: 0; }
+.ph-verweis ul { margin: .25rem 0 0; padding-left: 1.1em; }
+.ph-stufe { color: var(--ph-grau); font-size: .9em; }
+
+/* Abschnitt: Schulbuch-Raster. Links der Text (Lesespalte), rechts der Rand zu genau diesem Text.
+   Unter 64rem steht der Rand unter seinem Text. */
+.ph-abschnitt { margin-block: 2.5rem; }
+.ph-abschnitt-text > :first-child,
+.ph-abschnitt-rand > :first-child { margin-top: 0; }
+.ph-abschnitt-text > :last-child { margin-bottom: 0; }
+.ph-abschnitt-rand > * { margin-block: 0 1rem; }
+.ph-abschnitt-rand:empty { display: none; }
+.ph-abschnitt-rand img { max-width: 100%; height: auto; }
+@media (max-width: 63.99rem) {
+	.ph-abschnitt-rand:not(:empty) { margin-top: 1.25rem; }
+}
+@media (min-width: 64rem) {
+	.ph-abschnitt { display: grid; grid-template-columns: minmax(0, 46rem) minmax(15rem, 1fr); gap: 0 2.5rem; align-items: start; }
+	.ph-abschnitt-rand { padding-top: .3rem; }
+}
+.ph-rand-leer { border: 1px dashed var(--ph-linie); border-radius: 12px; padding: .75rem; }
+.ph-rand-hinweis p { color: var(--ph-grau); font-size: .85em; margin: 0 0 .5rem; }
+
+/* Liste aller Bausteine der Reihe (Seitenleiste) */
+.ph-reihe-liste { font-size: .95em; }
+.ph-reihe-liste-titel { margin: 0 0 .6rem; font-weight: 700; line-height: 1.3; }
+.ph-reihe-liste-titel span { display: block; font-weight: 400; font-size: .8em; letter-spacing: .08em; text-transform: uppercase; color: var(--ph-grau); }
+.ph-reihe-liste-titel a { color: var(--ph-tinte); }
+.ph-reihe-liste ol { list-style: none; margin: 0; padding: 0; counter-reset: baustein; }
+.ph-reihe-liste li { counter-increment: baustein; display: flex; gap: .6rem; align-items: baseline; padding: .4rem .5rem; border-radius: 8px; line-height: 1.35; }
+.ph-reihe-liste li::before { content: counter(baustein); flex: 0 0 1.7em; height: 1.7em; line-height: 1.7em; border-radius: 50%; background: var(--ph-linie); text-align: center; font-size: .8em; font-weight: 700; }
+.ph-reihe-liste li.ph-aktuell { background: var(--ph-lampion); }
+.ph-reihe-liste li.ph-aktuell::before { background: var(--ph-akzent-text); color: #fff; }
+.ph-reihe-liste a { color: var(--ph-tinte); text-decoration: none; }
+.ph-reihe-liste a:hover, .ph-reihe-liste a:focus-visible { text-decoration: underline; }
+.ph-reihe-liste .ph-aktuell a { font-weight: 700; }
+.ph-reihe-liste .ph-moodle { margin: .75rem 0 0; }
+.ph-editor-hinweis { color: var(--ph-grau); font-style: italic; border: 1px dashed var(--ph-linie); padding: .5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.ph-knopf, .ph-filter-knopf, .ph-es-schalter { transition: background-color .15s, border-color .15s; }
+}

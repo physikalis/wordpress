@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "physikalis/abschnitt-text",
+  "version": "0.2.0",
+  "title": "Text des Abschnitts",
+  "icon": "editor-paragraph",
+  "description": "Linke Spalte eines Abschnitts.",
+  "parent": [
+    "physikalis/abschnitt"
+  ],
+  "supports": {
+    "html": false,
+    "inserter": false,
+    "reusable": false
+  },
+  "category": "physikalis",
+  "textdomain": "physikalis",
+  "editorScript": "physikalis-bloecke-editor",
+  "style": "physikalis-bloecke",
+  "editorStyle": "physikalis-bloecke-editor"
+}

@@ -1,0 +1,82 @@
+/* Physikalis-Werkzeug „Erdausschnitt“. GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de) */
+.ph-erde {
+	--erde-linie: var(--wp--preset--color--linie, #E5DED0);
+	--erde-akzent: var(--wp--preset--color--physalis, #E8741E);
+	--erde-dunkel: var(--wp--preset--color--physalis-dunkel, #9A4A0C);
+	--erde-grau: var(--wp--preset--color--grau, #5F5E5A);
+	--erde-tinte: var(--wp--preset--color--tinte, #2B2B2B);
+	display: grid;
+	gap: 1.5rem 2rem;
+	align-items: start;
+	color: var(--erde-tinte);
+}
+@media (min-width: 60rem) {
+	.ph-erde { grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr); }
+	.ph-erde-ausgabe { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 1rem); order: 2; }
+}
+.ph-erde-teil { border-top: 1px solid var(--erde-linie); padding: .6rem 0; }
+.ph-erde-teil > summary, .ph-erde-quellen > summary { cursor: pointer; font-weight: 700; }
+.ph-erde-teil[open] > summary { margin-bottom: .6rem; }
+.ph-erde-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin: 0 0 .6rem; }
+.ph-erde-regler { display: grid; grid-template-columns: 9.5rem minmax(6rem, 1fr) 6.5rem; align-items: center; gap: .5rem; margin: 0 0 .45rem; font-size: .9rem; }
+.ph-erde-regler output { font-variant-numeric: tabular-nums; color: var(--erde-grau); font-size: .85rem; }
+.ph-erde input[type="range"] { accent-color: var(--erde-dunkel); width: 100%; }
+.ph-erde-haken { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
+.ph-erde-haken input { width: 1.1rem; height: 1.1rem; accent-color: var(--erde-dunkel); margin: 0; }
+.ph-erde-farbe { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
+.ph-erde-farbe input { width: 2.2rem; height: 1.8rem; padding: 0; border: 1px solid #b9b1a2; border-radius: 6px; background: #fff; }
+.ph-erde-zahl, .ph-erde-feld { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
+.ph-erde-feld { flex-direction: column; align-items: stretch; flex: 1 1 10rem; }
+.ph-erde input[type="number"] { width: 4.8rem; }
+.ph-erde input[type="number"], .ph-erde input[type="search"], .ph-erde select {
+	font: inherit; font-size: .9rem; box-sizing: border-box;
+	padding: .3rem .45rem; border: 1px solid #b9b1a2; border-radius: 6px; background: #fff; color: var(--erde-tinte);
+}
+.ph-erde input:focus-visible, .ph-erde select:focus-visible, .ph-erde button:focus-visible, .ph-erde summary:focus-visible {
+	outline: 3px solid var(--erde-akzent); outline-offset: 2px;
+}
+.ph-erde-wahl { border: 0; padding: 0; margin: .3rem 0 .6rem; display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; }
+.ph-erde-wahl legend { font-weight: 700; margin-bottom: .2rem; }
+.ph-erde-wahl input { accent-color: var(--erde-dunkel); }
+.ph-erde-auswahl { font-size: .9rem; background: #f6f3ec; border-radius: 6px; padding: .45rem .6rem; margin: 0 0 .6rem; }
+.ph-erde-aus { opacity: .45; pointer-events: none; }
+.ph-erde-hinweis { font-size: .85rem; color: var(--erde-grau); margin: .3rem 0 .6rem; }
+.ph-erde-klein {
+	font: inherit; font-size: .85rem; padding: .3rem .7rem;
+	border: 1px solid #b9b1a2; border-radius: 999px; background: #fff; color: var(--erde-tinte); cursor: pointer;
+}
+.ph-erde-klein:hover { border-color: var(--erde-akzent); }
+.ph-erde-buehne {
+	position: relative;
+	border: 1px solid var(--erde-linie); border-radius: 12px; overflow: hidden;
+	background: repeating-conic-gradient(#ece8df 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}
+.ph-erde-leinwand { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; touch-action: none; cursor: grab; }
+.ph-erde-leinwand:active { cursor: grabbing; }
+.ph-erde-laden { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--erde-grau); }
+.ph-erde-laden[hidden] { display: none; }
+.ph-erde-info { font-size: .85rem; color: var(--erde-grau); margin: .5rem 0 0; font-variant-numeric: tabular-nums; }
+.ph-erde-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
+.ph-erde-knopf {
+	font: inherit; font-weight: 700; font-size: .95rem; padding: .55rem 1rem;
+	border: 2px solid var(--erde-akzent); border-radius: 8px; background: var(--erde-akzent); color: var(--erde-tinte); cursor: pointer;
+}
+.ph-erde-knopf:hover { background: var(--erde-dunkel); border-color: var(--erde-dunkel); color: #fff; }
+.ph-erde-knopf.ph-erde-zweit { background: #fff; color: var(--erde-dunkel); }
+.ph-erde-quellen { margin-top: .75rem; font-size: .85rem; color: var(--erde-grau); }
+.ph-erde-quellen ul { padding-left: 1.1rem; margin: .5rem 0 0; }
+.ph-erde-quellen a { color: var(--erde-dunkel); }
+.ph-erde [hidden] { display: none !important; }
+:fullscreen .ph-erde-leinwand, .ph-app .ph-erde-leinwand { max-height: calc(100vh - 8rem); }
+.ph-erde-chip {
+	font: inherit; font-size: .85rem; margin: .15rem 0; padding: .15rem .55rem;
+	border: 1px solid var(--erde-akzent); border-radius: 999px; background: #fff; color: var(--erde-tinte); cursor: pointer;
+}
+.ph-erde-chip:hover { background: var(--wp--preset--color--lampion, #FDE4CC); }
+.ph-erde-gebiete { margin: 0 0 .4rem; display: flex; flex-wrap: wrap; gap: .3rem .8rem; }
+.ph-erde-gebietwahl { display: inline-flex; }
+.ph-erde-gebietwahl .ph-erde-schalter { margin: 0; }
+.ph-erde-gebietwahl .ph-erde-schalter:first-child { border-radius: 999px 0 0 999px; }
+.ph-erde-gebietwahl .ph-erde-schalter:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+.ph-erde-schalter[aria-pressed="true"] { background: var(--erde-akzent); color: #fff; }
+.ph-erde-fett { font-weight: 700; }

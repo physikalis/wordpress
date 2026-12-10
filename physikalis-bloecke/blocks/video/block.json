@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/video",
+	"version": "0.2.0",
+	"title": "Video (2-Klick)",
+	"icon": "video-alt3",
+	"description": "YouTube-Video, das erst nach Klick geladen wird.",
+	"keywords": [
+		"youtube",
+		"film"
+	],
+	"attributes": {
+		"videoId": {
+			"type": "string",
+			"default": ""
+		},
+		"titel": {
+			"type": "string",
+			"default": ""
+		},
+		"start": {
+			"type": "integer",
+			"default": 0
+		},
+		"posterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"posterId": {
+			"type": "integer",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide"
+		]
+	},
+	"viewScript": "physikalis-bloecke-ansicht",
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

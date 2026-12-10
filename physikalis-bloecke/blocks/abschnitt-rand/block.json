@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "physikalis/abschnitt-rand",
+  "version": "0.2.0",
+  "title": "Rand des Abschnitts",
+  "icon": "align-pull-right",
+  "description": "Rechte Spalte eines Abschnitts. Bleibt sie leer, nutzt der Text die volle Breite.",
+  "parent": [
+    "physikalis/abschnitt"
+  ],
+  "supports": {
+    "html": false,
+    "inserter": false,
+    "reusable": false
+  },
+  "category": "physikalis",
+  "textdomain": "physikalis",
+  "editorScript": "physikalis-bloecke-editor",
+  "style": "physikalis-bloecke",
+  "editorStyle": "physikalis-bloecke-editor"
+}

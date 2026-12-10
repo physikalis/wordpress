@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/wortschatz",
+	"version": "0.2.0",
+	"title": "Wortschatz",
+	"icon": "translation",
+	"description": "Fachwörter mit Artikel, Plural und Spanisch.",
+	"keywords": [
+		"vokabeln",
+		"spanisch",
+		"fachwort"
+	],
+	"attributes": {
+		"titel": {
+			"type": "string",
+			"default": "Wortschatz"
+		},
+		"eintraege": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"viewScript": "physikalis-bloecke-ansicht",
+	"category": "physikalis",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-bloecke-editor",
+	"style": "physikalis-bloecke",
+	"editorStyle": "physikalis-bloecke-editor"
+}

@@ -1,0 +1,32 @@
+/* Physikalis – Kontakt. Farben aus dem Theme (theme.json), mit Ersatzwerten für andere Themes. */
+.ph-kontakt { max-width: 40rem; }
+.ph-kontakt label { display: block; font-weight: 700; margin: .8rem 0 .25rem; }
+.ph-kontakt label small { font-weight: 400; color: var(--wp--preset--color--grau, #5F5E5A); }
+.ph-kontakt input[type="email"],
+.ph-kontakt input[type="text"],
+.ph-kontakt textarea {
+	width: 100%; box-sizing: border-box; font: inherit; padding: .5rem .65rem;
+	border: 1px solid #CFC6B4; border-radius: 6px; background: var(--wp--preset--color--weiss, #fff); color: inherit;
+}
+.ph-kontakt textarea { min-height: 10rem; resize: vertical; }
+.ph-kontakt input:focus-visible, .ph-kontakt textarea:focus-visible { outline: 3px solid var(--wp--preset--color--physalis, #E8741E); outline-offset: 1px; }
+.ph-kontakt-falle { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.ph-kontakt-schloss {
+	margin: 1rem 0 0; padding: .55rem .8rem .55rem 2.2rem; font-size: .92em; position: relative;
+	background: var(--wp--preset--color--kreide, #F3F1E7); border-left: 4px solid var(--wp--preset--color--richtig, #2E6B1F);
+}
+.ph-kontakt-schloss::before { content: "🔒"; position: absolute; left: .65rem; top: .5rem; }
+.ph-kontakt .ph-knopf {
+	font: inherit; font-weight: 700; margin-top: 1rem; padding: .6rem 1.2rem; border: 0; border-radius: 6px; cursor: pointer;
+	background: var(--wp--preset--color--physalis, #E8741E); color: #fff;
+}
+.ph-kontakt .ph-knopf:hover { background: var(--wp--preset--color--physalis-dunkel, #9A4A0C); }
+.ph-kontakt .ph-knopf:disabled { opacity: .6; cursor: progress; }
+.ph-kontakt-status { min-height: 1.4em; margin: .6rem 0 0; }
+.ph-kontakt-status[data-art="fehler"] { color: var(--wp--preset--color--falsch, #A32D2D); font-weight: 700; }
+.ph-kontakt-status[data-art="ok"] { color: var(--wp--preset--color--richtig, #2E6B1F); font-weight: 700; }
+.ph-kontakt-leise { font-size: .88em; color: var(--wp--preset--color--grau, #5F5E5A); }
+.ph-kontakt-hinweis { padding: .6rem .8rem; background: var(--wp--preset--color--lampion, #FDE4CC); border-radius: 6px; }
+.ph-kontakt-fertig strong:first-child { color: var(--wp--preset--color--richtig, #2E6B1F); }
+.ph-schluessel-fp span { font-weight: 700; margin-right: .4rem; }
+.ph-schluessel-fp code { font-size: .95em; letter-spacing: .03em; word-spacing: .2em; white-space: normal; }

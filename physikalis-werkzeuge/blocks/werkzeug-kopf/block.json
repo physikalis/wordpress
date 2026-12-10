@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/werkzeug-kopf",
+	"version": "0.2.1",
+	"title": "Werkzeug-Kopf",
+	"icon": "admin-tools",
+	"description": "Rückweg zur Werkzeug-Übersicht, Titel und (falls eingeschaltet) Vollbild-Knopf und App-Ansicht. Für die Vorlage „Einzelnes Werkzeug“.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"align": { "type": "string", "default": "wide" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "inserter": false },
+	"category": "physikalis-werkzeuge",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-werkzeuge-editor",
+	"editorStyle": "physikalis-werkzeuge-editor",
+	"style": "physikalis-werkzeuge",
+	"viewScript": "physikalis-werkzeuge-vollbild",
+	"render": "file:./render.php"
+}

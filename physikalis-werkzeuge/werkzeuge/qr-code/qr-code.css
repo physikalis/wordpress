@@ -1,0 +1,107 @@
+/* Physikalis-Werkzeug „QR-Code-Generator“. GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de) */
+.ph-qr {
+	--qr-linie: var(--wp--preset--color--linie, #E5DED0);
+	--qr-akzent: var(--wp--preset--color--physalis, #E8741E);
+	--qr-dunkel: var(--wp--preset--color--physalis-dunkel, #9A4A0C);
+	--qr-grau: var(--wp--preset--color--grau, #5F5E5A);
+	--qr-tinte: var(--wp--preset--color--tinte, #2B2B2B);
+	display: grid;
+	gap: 1.5rem 2rem;
+	align-items: start;
+	color: var(--qr-tinte);
+}
+@media (min-width: 52rem) {
+	.ph-qr { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); }
+	.ph-qr-ausgabe { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 1rem); }
+}
+
+/* Typ-Auswahl */
+.ph-qr-typen { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.ph-qr-typen button {
+	font: inherit; font-size: .95rem; line-height: 1.2;
+	padding: .45rem .9rem;
+	border: 1px solid #b9b1a2; border-radius: 999px;
+	background: #fff; color: var(--qr-tinte); cursor: pointer;
+}
+.ph-qr-typen button:hover { border-color: var(--qr-akzent); }
+.ph-qr-typen button[aria-pressed="true"] {
+	background: var(--wp--preset--color--tafel, #2F3B35);
+	border-color: var(--wp--preset--color--tafel, #2F3B35);
+	color: var(--wp--preset--color--kreide, #F3F1E7);
+}
+
+/* Felder */
+.ph-qr-felder { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem 1rem; }
+.ph-qr-feld { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.ph-qr-feld.voll { grid-column: 1 / -1; }
+.ph-qr-feld > label, .ph-qr-fett { font-size: .9rem; font-weight: 700; }
+.ph-qr input[type="text"], .ph-qr input[type="url"], .ph-qr input[type="email"], .ph-qr input[type="tel"],
+.ph-qr textarea, .ph-qr select {
+	font: inherit; width: 100%; box-sizing: border-box;
+	padding: .5rem .65rem;
+	border: 1px solid #b9b1a2; border-radius: 8px;
+	background: #fff; color: var(--qr-tinte);
+}
+.ph-qr textarea { resize: vertical; min-height: 5rem; }
+.ph-qr input:focus-visible, .ph-qr textarea:focus-visible, .ph-qr select:focus-visible,
+.ph-qr button:focus-visible, .ph-qr summary:focus-visible {
+	outline: 3px solid var(--qr-akzent); outline-offset: 2px;
+}
+.ph-qr-haken { display: flex; flex-direction: row; align-items: center; gap: .45rem; }
+.ph-qr-haken label { font-weight: 400; }
+.ph-qr-haken input { width: 1.15rem; height: 1.15rem; accent-color: var(--qr-dunkel); margin: 0; }
+
+/* Aufklappbereiche */
+.ph-qr-mehr { margin-top: 1rem; border-top: 1px solid var(--qr-linie); padding-top: .75rem; }
+.ph-qr-mehr > summary, .ph-qr-quellen > summary { cursor: pointer; font-weight: 700; }
+.ph-qr-mehr[open] > summary { margin-bottom: .75rem; }
+.ph-qr-gruppe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-bottom: .75rem; }
+.ph-qr-farbe { display: inline-flex; align-items: center; gap: .4rem; }
+.ph-qr-farbe input { width: 2.5rem; height: 2rem; padding: 0; border: 1px solid #b9b1a2; border-radius: 6px; background: #fff; }
+.ph-qr-wahl { border: 0; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+.ph-qr-wahl legend { float: left; font-weight: 700; font-size: .9rem; margin-right: .5rem; }
+.ph-qr-wahl span { display: inline-flex; align-items: center; gap: .3rem; }
+.ph-qr-wahl input { accent-color: var(--qr-dunkel); margin: 0; }
+.ph-qr input[type="range"] { accent-color: var(--qr-dunkel); width: 10rem; }
+.ph-qr input[type="file"] { font: inherit; font-size: .9rem; max-width: 100%; }
+.ph-qr-logoname { font-size: .9rem; color: var(--qr-grau); }
+.ph-qr-hinweis { font-size: .85rem; color: var(--qr-grau); margin: .5rem 0 0; }
+
+/* Ausgabe */
+.ph-qr-vorschau {
+	display: grid; place-items: center;
+	aspect-ratio: 1;
+	padding: .75rem;
+	background: #fff;
+	border: 1px solid var(--qr-linie); border-radius: 12px;
+}
+.ph-qr-vorschau.durchsichtig {
+	background: repeating-conic-gradient(#ece8df 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}
+.ph-qr-vorschau svg { display: block; width: 100%; height: auto; }
+.ph-qr-leer { color: var(--qr-grau); text-align: center; padding: 1rem; }
+.ph-qr-info { font-size: .85rem; color: var(--qr-grau); margin: .5rem 0 0; }
+.ph-qr-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.ph-qr-knopf {
+	font: inherit; font-weight: 700; font-size: .95rem;
+	padding: .55rem 1rem;
+	border: 2px solid var(--qr-akzent); border-radius: 8px;
+	background: var(--qr-akzent); color: var(--qr-tinte);
+	cursor: pointer;
+}
+.ph-qr-knopf:hover { background: var(--qr-dunkel); border-color: var(--qr-dunkel); color: #fff; }
+.ph-qr-knopf.ph-qr-zweit { background: #fff; color: var(--qr-dunkel); }
+.ph-qr-knopf.ph-qr-zweit:hover { background: var(--wp--preset--color--lampion, #FDE4CC); color: var(--qr-dunkel); }
+.ph-qr-knopf:disabled { opacity: .45; cursor: default; pointer-events: none; }
+.ph-qr-knopf[hidden] { display: none; }
+.ph-qr-zeile { flex-direction: row; }
+.ph-qr-meldung { font-size: .9rem; margin: .5rem 0 0; min-height: 1.2em; }
+.ph-qr-meldung.ph-qr-warnung { color: var(--wp--preset--color--falsch, #A32D2D); }
+.ph-qr-klein { margin-top: .75rem; font-size: .9rem; }
+.ph-qr-roh { white-space: pre-wrap; word-break: break-all; font-size: .8rem; max-height: 12rem; overflow: auto; background: #f6f3ec; padding: .5rem; border-radius: 6px; margin: 0; }
+.ph-qr-quellen { margin-top: .75rem; font-size: .85rem; color: var(--qr-grau); }
+.ph-qr-quellen ul { padding-left: 1.1rem; margin: .5rem 0 0; }
+.ph-qr-quellen li { margin-bottom: .3rem; }
+.ph-qr-quellen a { color: var(--qr-dunkel); }
+.ph-qr-kopie { margin-top: .5rem; }
+.ph-qr-tipp a { color: var(--qr-dunkel); }

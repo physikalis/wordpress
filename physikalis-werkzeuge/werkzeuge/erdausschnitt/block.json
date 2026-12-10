@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/erdausschnitt",
+	"version": "0.3.0",
+	"title": "Erdausschnitt",
+	"icon": "admin-site-alt3",
+	"description": "Globus oder Ausschnitt der Erde in Echtzeit drehen, zoomen und gestalten: Länder einfärben, Ozean, Äquator, Wendekreise, Polarkreise, Gitternetz mit Beschriftung. Export als SVG (modern oder für CorelDRAW) und PNG.",
+	"keywords": [ "globus", "erde", "karte", "weltkarte", "länder", "gradnetz" ],
+	"attributes": {
+		"align": { "type": "string", "default": "wide" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"category": "physikalis-werkzeuge",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-werkzeuge-editor",
+	"editorStyle": "physikalis-werkzeuge-editor",
+	"style": "file:./erdausschnitt.css",
+	"viewScript": "file:./erdausschnitt.js",
+	"render": "file:./render.php"
+}

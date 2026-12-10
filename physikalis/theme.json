@@ -1,0 +1,106 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "papier", "name": "Papier", "color": "#FBF8F1" },
+				{ "slug": "tinte", "name": "Tinte", "color": "#2B2B2B" },
+				{ "slug": "grau", "name": "Grau", "color": "#5F5E5A" },
+				{ "slug": "linie", "name": "Linie", "color": "#E5DED0" },
+				{ "slug": "physalis", "name": "Physalis-Orange", "color": "#E8741E" },
+				{ "slug": "physalis-dunkel", "name": "Physalis dunkel (Text)", "color": "#9A4A0C" },
+				{ "slug": "marke", "name": "Schriftzug im Kopf", "color": "#F08A2C" },
+				{ "slug": "lampion", "name": "Lampion", "color": "#FDE4CC" },
+				{ "slug": "tafel", "name": "Tafel", "color": "#2F3B35" },
+				{ "slug": "kreide", "name": "Kreide", "color": "#F3F1E7" },
+				{ "slug": "kreide-akzent", "name": "Kreide grün", "color": "#CFE3C9" },
+				{ "slug": "holz", "name": "Tafelrahmen", "color": "#8A6B45" },
+				{ "slug": "richtig", "name": "Richtig", "color": "#2E6B1F" },
+				{ "slug": "falsch", "name": "Falsch", "color": "#A32D2D" },
+				{ "slug": "weiss", "name": "Weiß", "color": "#FFFFFF" }
+			]
+		},
+		"layout": {
+			"contentSize": "46rem",
+			"wideSize": "1600px"
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "lesbar",
+					"name": "Lesbar",
+					"fontFamily": "\"Atkinson Hyperlegible\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Atkinson Hyperlegible", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/atkinson-hyperlegible-400.woff2" ] },
+						{ "fontFamily": "Atkinson Hyperlegible", "fontStyle": "normal", "fontWeight": "700", "fontDisplay": "swap", "src": [ "file:./assets/fonts/atkinson-hyperlegible-700.woff2" ] },
+						{ "fontFamily": "Atkinson Hyperlegible", "fontStyle": "italic", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/atkinson-hyperlegible-400-kursiv.woff2" ] },
+						{ "fontFamily": "Atkinson Hyperlegible", "fontStyle": "italic", "fontWeight": "700", "fontDisplay": "swap", "src": [ "file:./assets/fonts/atkinson-hyperlegible-700-kursiv.woff2" ] }
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--papier)",
+			"text": "var(--wp--preset--color--tinte)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--lesbar)",
+			"fontSize": "clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--physalis-dunkel)" },
+				":hover": { "color": { "text": "var(--wp--preset--color--tinte)" } }
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--lesbar)",
+					"fontWeight": "700",
+					"letterSpacing": "0"
+				},
+				"color": { "text": "var(--wp--preset--color--tinte)" }
+			},
+			"h1": { "typography": { "fontSize": "clamp(1.9rem, 1.4rem + 2vw, 2.6rem)", "lineHeight": "1.2" } },
+			"h2": { "typography": { "fontSize": "clamp(1.45rem, 1.2rem + 1vw, 1.9rem)", "lineHeight": "1.25" } },
+			"h3": { "typography": { "fontSize": "1.25rem", "lineHeight": "1.3" } },
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--physalis-dunkel)",
+					"text": "var(--wp--preset--color--weiss)"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--tinte)",
+						"text": "var(--wp--preset--color--weiss)"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"color": { "text": "var(--wp--preset--color--marke)" },
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--lesbar)",
+					"fontSize": "clamp(1.5rem, 1.2rem + 1vw, 2rem)",
+					"fontWeight": "700",
+					"lineHeight": "1"
+				}
+			},
+			"core/navigation": {
+				"typography": { "fontSize": "1rem" }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Kopfzeile", "area": "header" },
+		{ "name": "footer", "title": "Fußzeile", "area": "footer" }
+	],
+	"customTemplates": []
+}

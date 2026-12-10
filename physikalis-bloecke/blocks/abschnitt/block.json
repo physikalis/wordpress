@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "physikalis/abschnitt",
+  "version": "0.2.0",
+  "title": "Abschnitt (Text und Rand)",
+  "icon": "columns",
+  "description": "Schulbuch-Raster: links der Text, rechts am Rand Abbildung, Merksatz, Tipp oder Wortschatz zu genau diesem Text.",
+  "keywords": [
+    "rand",
+    "spalte",
+    "schulbuch",
+    "abbildung"
+  ],
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "category": "physikalis",
+  "textdomain": "physikalis",
+  "editorScript": "physikalis-bloecke-editor",
+  "style": "physikalis-bloecke",
+  "editorStyle": "physikalis-bloecke-editor"
+}
