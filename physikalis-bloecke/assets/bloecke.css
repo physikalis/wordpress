@@ -41,7 +41,7 @@
 .ph-merksatz math { color: inherit; }
 
 /* Formel */
-.ph-formel { margin-block: 1rem; font-size: 1.15em; overflow-x: auto; }
+.ph-formel { margin-block: 1rem; padding-block: .35em; font-size: 1.15em; overflow-x: auto; overflow-y: hidden; }
 .ph-formel math { font-size: 1.1em; }
 .ph-formel.aligncenter { text-align: center; }
 
