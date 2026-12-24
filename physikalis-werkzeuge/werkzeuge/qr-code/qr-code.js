@@ -10,6 +10,514 @@
 ( function () {
 	'use strict';
 
+	/* ================= Sprache (de, en, es) ================= */
+
+	/* Deutsch ist die Grundsprache; die Tabelle ordnet jedem deutschen Text Englisch und Spanisch zu. */
+	const UEBERSETZUNG = {
+		"Link": [
+			"Link",
+			"Enlace"
+		],
+		"Webadresse": [
+			"Web address",
+			"Dirección web"
+		],
+		"Text": [
+			"Text",
+			"Texto"
+		],
+		"WLAN": [
+			"Wi-Fi",
+			"Wifi"
+		],
+		"Netzwerkname (SSID)": [
+			"Network name (SSID)",
+			"Nombre de la red (SSID)"
+		],
+		"Passwort": [
+			"Password",
+			"Contraseña"
+		],
+		"Verschlüsselung": [
+			"Encryption",
+			"Cifrado"
+		],
+		"WPA, WPA2 oder WPA3": [
+			"WPA, WPA2 or WPA3",
+			"WPA, WPA2 o WPA3"
+		],
+		"WEP (veraltet)": [
+			"WEP (outdated)",
+			"WEP (obsoleto)"
+		],
+		"ohne Passwort": [
+			"no password",
+			"sin contraseña"
+		],
+		"verstecktes Netzwerk": [
+			"hidden network",
+			"red oculta"
+		],
+		"WLAN ": [
+			"Wi-Fi ",
+			"Wifi "
+		],
+		"Visitenkarte": [
+			"Contact card",
+			"Tarjeta de contacto"
+		],
+		"Vorname": [
+			"First name",
+			"Nombre"
+		],
+		"Nachname": [
+			"Last name",
+			"Apellidos"
+		],
+		"Organisation oder Schule": [
+			"Organization or school",
+			"Organización o colegio"
+		],
+		"Funktion": [
+			"Job title",
+			"Cargo"
+		],
+		"Mobil": [
+			"Mobile",
+			"Celular"
+		],
+		"Telefon (dienstlich)": [
+			"Phone (work)",
+			"Teléfono (trabajo)"
+		],
+		"E-Mail": [
+			"Email",
+			"Correo electrónico"
+		],
+		"Webseite": [
+			"Website",
+			"Sitio web"
+		],
+		"Straße und Hausnummer": [
+			"Street address",
+			"Calle y número"
+		],
+		"PLZ": [
+			"ZIP code",
+			"Código postal"
+		],
+		"Ort": [
+			"Location",
+			"Ubicación"
+		],
+		"Ort#Anschrift": [
+			"City",
+			"Ciudad"
+		],
+		"Land": [
+			"Country",
+			"País"
+		],
+		"Notiz": [
+			"Note",
+			"Nota"
+		],
+		"Kontakt ": [
+			"Contact ",
+			"Contacto "
+		],
+		"An (E-Mail-Adresse)": [
+			"To (email address)",
+			"Para (correo electrónico)"
+		],
+		"Betreff": [
+			"Subject",
+			"Asunto"
+		],
+		"E-Mail ": [
+			"Email ",
+			"Correo "
+		],
+		"Telefon": [
+			"Phone",
+			"Teléfono"
+		],
+		"Telefonnummer (am besten mit +49 …)": [
+			"Phone number (preferably with +1 …)",
+			"Número de teléfono (mejor con +51 …)"
+		],
+		"Telefon ": [
+			"Phone ",
+			"Teléfono "
+		],
+		"Telefonnummer": [
+			"Phone number",
+			"Número de teléfono"
+		],
+		"Nachricht": [
+			"Message",
+			"Mensaje"
+		],
+		"Koordinaten (Breite, Länge), z. B. aus OpenStreetMap oder Google Maps kopiert": [
+			"Coordinates (latitude, longitude), e.g. copied from OpenStreetMap or Google Maps",
+			"Coordenadas (latitud, longitud), p. ej. copiadas de OpenStreetMap o Google Maps"
+		],
+		"Bitte zwei Zahlen angeben: Breite (−90 bis 90) und Länge (−180 bis 180).": [
+			"Please enter two numbers: latitude (−90 to 90) and longitude (−180 to 180).",
+			"Indica dos números: latitud (−90 a 90) y longitud (−180 a 180)."
+		],
+		"Viele Links → ZIP": [
+			"Many links → ZIP",
+			"Muchos enlaces → ZIP"
+		],
+		"Ein Link oder Text je Zeile": [
+			"One link or text per line",
+			"Un enlace o texto por línea"
+		],
+		"fehlendes https:// ergänzen": [
+			"add missing https://",
+			"añadir https:// si falta"
+		],
+		"Dateien im ZIP": [
+			"Files in the ZIP",
+			"Archivos en el ZIP"
+		],
+		"SVG und PNG": [
+			"SVG and PNG",
+			"SVG y PNG"
+		],
+		"nur SVG": [
+			"SVG only",
+			"solo SVG"
+		],
+		"nur PNG": [
+			"PNG only",
+			"solo PNG"
+		],
+		"Bild nicht lesbar": [
+			"Image not readable",
+			"Imagen ilegible"
+		],
+		"Aus der Zwischenablage einfügen": [
+			"Paste from clipboard",
+			"Pegar del portapapeles"
+		],
+		"Der Browser erlaubt das Einlesen nicht. Klicke ins Feld und füge mit Strg+V (Mac: ⌘+V) ein.": [
+			"The browser does not allow reading the clipboard. Click into the field and paste with Ctrl+V (Mac: ⌘+V).",
+			"El navegador no permite leer el portapapeles. Haz clic en el campo y pega con Ctrl+V (Mac: ⌘+V)."
+		],
+		"Logo entfernen": [
+			"Remove logo",
+			"Quitar logo"
+		],
+		"Das Bild ließ sich nicht lesen. Bitte PNG, JPG oder SVG verwenden.": [
+			"The image could not be read. Please use PNG, JPG or SVG.",
+			"No se pudo leer la imagen. Usa PNG, JPG o SVG."
+		],
+		"Gestaltung: Farben, Formen, Logo": [
+			"Design: colors, shapes, logo",
+			"Diseño: colores, formas, logo"
+		],
+		"Code": [
+			"Code",
+			"Código"
+		],
+		"Hintergrund": [
+			"Background",
+			"Fondo"
+		],
+		"Hintergrund durchsichtig": [
+			"Transparent background",
+			"Fondo transparente"
+		],
+		"Punkte": [
+			"Dots",
+			"Puntos"
+		],
+		"Quadrate": [
+			"squares",
+			"cuadrados"
+		],
+		"abgerundet": [
+			"rounded",
+			"redondeados"
+		],
+		"Kreise": [
+			"circles",
+			"círculos"
+		],
+		"Ecken": [
+			"Corners",
+			"Esquinas"
+		],
+		"eckig": [
+			"square",
+			"rectas"
+		],
+		"rund": [
+			"round",
+			"redondas"
+		],
+		"Logo in der Mitte": [
+			"Logo in the center",
+			"Logo en el centro"
+		],
+		"Logogröße": [
+			"Logo size",
+			"Tamaño del logo"
+		],
+		"Das Logo bleibt auf deinem Gerät. Mit Logo stellt das Werkzeug die Fehlerkorrektur auf H (30 %), damit der Code lesbar bleibt.": [
+			"The logo stays on your device. With a logo, the tool sets error correction to H (30 %) so the code stays readable.",
+			"El logo se queda en tu dispositivo. Con logo, la herramienta pone la corrección de errores en H (30 %) para que el código siga siendo legible."
+		],
+		"automatisch (M; lange Inhalte L; mit Logo H)": [
+			"automatic (M; long content L; with logo H)",
+			"automática (M; contenido largo L; con logo H)"
+		],
+		"Erweitert: Fehlerkorrektur, Größe, Rand": [
+			"Advanced: error correction, size, margin",
+			"Avanzado: corrección de errores, tamaño, margen"
+		],
+		"Fehlerkorrektur": [
+			"Error correction",
+			"Corrección de errores"
+		],
+		"PNG-Größe": [
+			"PNG size",
+			"Tamaño del PNG"
+		],
+		"ca. 500 px": [
+			"approx. 500 px",
+			"aprox. 500 px"
+		],
+		"ca. 1000 px": [
+			"approx. 1000 px",
+			"aprox. 1000 px"
+		],
+		"ca. 2000 px": [
+			"approx. 2000 px",
+			"aprox. 2000 px"
+		],
+		"SVG-Druckgröße": [
+			"SVG print size",
+			"Tamaño de impresión del SVG"
+		],
+		"Rand (Ruhezone)": [
+			"Margin (quiet zone)",
+			"Margen (zona de silencio)"
+		],
+		"Standard (4 Module)": [
+			"standard (4 modules)",
+			"estándar (4 módulos)"
+		],
+		"schmal (2 Module)": [
+			"narrow (2 modules)",
+			"estrecho (2 módulos)"
+		],
+		"ohne": [
+			"none",
+			"sin margen"
+		],
+		"Höhere Fehlerkorrektur: Der Code bleibt trotz Knick, Fleck oder Logo lesbar, wird aber dichter. Ohne Rand braucht der Code beim Einfügen einen hellen Bereich drumherum.": [
+			"Higher error correction: the code stays readable despite a crease, stain or logo, but becomes denser. Without a margin, the code needs a light area around it where you insert it.",
+			"Mayor corrección de errores: el código sigue siendo legible pese a dobleces, manchas o un logo, pero se vuelve más denso. Sin margen, el código necesita una zona clara alrededor donde lo insertes."
+		],
+		"Vorschau des QR-Codes": [
+			"QR code preview",
+			"Vista previa del código QR"
+		],
+		"SVG speichern": [
+			"Save SVG",
+			"Guardar SVG"
+		],
+		"PNG speichern": [
+			"Save PNG",
+			"Guardar PNG"
+		],
+		"SVG kopieren": [
+			"Copy SVG",
+			"Copiar SVG"
+		],
+		"Als Vektorgrafik kopieren: bleibt in jeder Größe scharf": [
+			"Copy as vector graphic: stays sharp at any size",
+			"Copiar como gráfico vectorial: nítido en cualquier tamaño"
+		],
+		"PNG kopieren": [
+			"Copy PNG",
+			"Copiar PNG"
+		],
+		"Als Rastergrafik (Pixelbild) kopieren": [
+			"Copy as raster graphic (pixel image)",
+			"Copiar como imagen de mapa de bits (píxeles)"
+		],
+		"ZIP herunterladen": [
+			"Download ZIP",
+			"Descargar ZIP"
+		],
+		"Füge oben deine Links ein, einen je Zeile.": [
+			"Paste your links above, one per line.",
+			"Pega tus enlaces arriba, uno por línea."
+		],
+		"Hier erscheint dein QR-Code.": [
+			"Your QR code appears here.",
+			"Aquí aparece tu código QR."
+		],
+		"Zu viel Inhalt für einen QR-Code.": [
+			"Too much content for one QR code.",
+			"Demasiado contenido para un código QR."
+		],
+		"Kürze den Text oder wähle unter „Erweitert“ eine niedrigere Fehlerkorrektur.": [
+			"Shorten the text or choose a lower error correction under “Advanced”.",
+			"Acorta el texto o elige una corrección de errores menor en «Avanzado»."
+		],
+		". Dichter Code: mindestens 4 cm groß drucken oder den Inhalt kürzen.": [
+			". Dense code: print it at least 4 cm (1.6 in) wide or shorten the content.",
+			". Código denso: imprímelo de al menos 4 cm o acorta el contenido."
+		],
+		"Heller Code auf dunklem Grund: Viele Scanner lesen das nicht. Besser dunkel auf hell.": [
+			"Light code on a dark background: many scanners cannot read that. Dark on light is better.",
+			"Código claro sobre fondo oscuro: muchos lectores no lo leen. Mejor oscuro sobre claro."
+		],
+		"Wenig Kontrast zwischen Code und Hintergrund. Bitte mit dem Handy testen.": [
+			"Low contrast between code and background. Please test with your phone.",
+			"Poco contraste entre código y fondo. Pruébalo con el celular."
+		],
+		"Als Vektorgrafik (SVG) kopiert. In PowerPoint, Word oder Inkscape mit Strg+V einfügen. Klappt das nicht, „SVG speichern“ nutzen.": [
+			"Copied as vector graphic (SVG). Paste into PowerPoint, Word or Inkscape with Ctrl+V. If that does not work, use “Save SVG”.",
+			"Copiado como gráfico vectorial (SVG). Pégalo en PowerPoint, Word o Inkscape con Ctrl+V. Si no funciona, usa «Guardar SVG»."
+		],
+		"Dieser Browser kann keine Vektorgrafik in die Zwischenablage legen. Kopiert ist der SVG-Quelltext (für Inkscape oder Webseiten). Für Office bitte „SVG speichern“ nutzen.": [
+			"This browser cannot put a vector graphic on the clipboard. The SVG source code was copied (for Inkscape or web pages). For Office, please use “Save SVG”.",
+			"Este navegador no puede poner un gráfico vectorial en el portapapeles. Se copió el código fuente SVG (para Inkscape o páginas web). Para Office usa «Guardar SVG»."
+		],
+		"Höchstens 1000 Zeilen auf einmal.": [
+			"At most 1000 lines at once.",
+			"Como máximo 1000 líneas a la vez."
+		],
+		"  (zu lang, kein Code erzeugt)": [
+			"  (too long, no code created)",
+			"  (demasiado largo, sin código)"
+		],
+		"Liste.txt": [
+			"List.txt",
+			"Lista.txt"
+		],
+		"Quellen und Lizenzen": [
+			"Sources and licenses",
+			"Fuentes y licencias"
+		],
+		"QR-Code-Erzeugung: „QR Code Generator for JavaScript“ (qrcode-generator 2.0.4) von Kazuhiko Arase, © 2009, ": [
+			"QR code generation: “QR Code Generator for JavaScript” (qrcode-generator 2.0.4) by Kazuhiko Arase, © 2009, ",
+			"Generación del código QR: «QR Code Generator for JavaScript» (qrcode-generator 2.0.4) de Kazuhiko Arase, © 2009, "
+		],
+		"MIT-Lizenz": [
+			"MIT License",
+			"licencia MIT"
+		],
+		"„QR Code“ ist eine eingetragene Marke der DENSO WAVE INCORPORATED.": [
+			"“QR Code” is a registered trademark of DENSO WAVE INCORPORATED.",
+			"«QR Code» es una marca registrada de DENSO WAVE INCORPORATED."
+		],
+		"Formate: Visitenkarte als vCard 3.0 nach ": [
+			"Formats: contact card as vCard 3.0 per ",
+			"Formatos: tarjeta de contacto como vCard 3.0 según "
+		],
+		"; WLAN nach der Formatbeschreibung des ZXing-Projekts (": [
+			"; Wi-Fi per the format description of the ZXing project (",
+			"; wifi según la descripción de formato del proyecto ZXing ("
+		],
+		"); Ort als geo-URI nach ": [
+			"); location as geo URI per ",
+			"); ubicación como URI geo según "
+		],
+		"; E-Mail nach ": [
+			"; email per ",
+			"; correo según "
+		],
+		"; Telefon nach ": [
+			"; phone per ",
+			"; teléfono según "
+		],
+		"Dieses Werkzeug: © 2026 Physikalis (physikalis.de), ": [
+			"This tool: © 2026 Physikalis (physikalis.de), ",
+			"Esta herramienta: © 2026 Physikalis (physikalis.de), "
+		],
+		". Die erzeugten QR-Codes gehören dir und sind frei verwendbar.": [
+			". The QR codes you create belong to you and are free to use.",
+			". Los códigos QR que generes son tuyos y puedes usarlos libremente."
+		],
+		"Tipp: Ein weiterer sehr guter, kostenloser und datenschutzfreundlicher QR-Code-Generator ist der ": [
+			"Tip: another very good, free and privacy-friendly QR code generator is the ",
+			"Consejo: otro generador de códigos QR muy bueno, gratuito y respetuoso con la privacidad es el "
+		],
+		"QR-Code-Generator der TU Chemnitz": [
+			"QR code generator of TU Chemnitz (in German)",
+			"generador de códigos QR de la TU Chemnitz (en alemán)"
+		],
+		"Art des Inhalts": [
+			"Type of content",
+			"Tipo de contenido"
+		],
+		"Inhalt im Code (bei vielen Links: Liste)": [
+			"Content in the code (for many links: list)",
+			"Contenido del código (con muchos enlaces: lista)"
+		],
+		"Alles entsteht in deinem Browser. Es werden keine Daten übertragen oder gespeichert.": [
+			"Everything is created in your browser. No data is transmitted or stored.",
+			"Todo se genera en tu navegador. No se transmite ni se guarda ningún dato."
+		],
+		"{0} × {0} Module · Fehlerkorrektur {1} · {2} Zeichen": [
+			"{0} × {0} modules · error correction {1} · {2} characters",
+			"{0} × {0} módulos · corrección de errores {1} · {2} caracteres"
+		],
+		"Vorschau: Code 1 von {0}": [
+			"Preview: code 1 of {0}",
+			"Vista previa: código 1 de {0}"
+		],
+		"Als Rastergrafik (PNG, {0} × {0} px) kopiert. In Word, PowerPoint oder OneNote mit Strg+V einfügen.": [
+			"Copied as raster graphic (PNG, {0} × {0} px). Paste into Word, PowerPoint or OneNote with Ctrl+V.",
+			"Copiado como imagen de mapa de bits (PNG, {0} × {0} px). Pégalo en Word, PowerPoint u OneNote con Ctrl+V."
+		],
+		"Kopieren ist hier nicht möglich. Bitte „{0} speichern“ nutzen.": [
+			"Copying is not possible here. Please use “Save {0}”.",
+			"Aquí no se puede copiar. Usa «Guardar {0}»."
+		],
+		"Erzeuge Code {0} von {1} …": [
+			"Creating code {0} of {1} …",
+			"Generando código {0} de {1} …"
+		],
+		"Fertig. Zu lang für einen QR-Code waren die Zeilen {0}; sie stehen ohne Code in der Liste.": [
+			"Done. Lines {0} were too long for a QR code; they are in the list without a code.",
+			"Listo. Las líneas {0} eran demasiado largas para un código QR; figuran en la lista sin código."
+		],
+		"Fertig: {0} Code und Liste.txt im ZIP.": [
+			"Done: {0} code and List.txt in the ZIP.",
+			"Listo: {0} código y Lista.txt en el ZIP."
+		],
+		"Fertig: {0} Codes und Liste.txt im ZIP.": [
+			"Done: {0} codes and List.txt in the ZIP.",
+			"Listo: {0} códigos y Lista.txt en el ZIP."
+		],
+		"{0} Code": [
+			"{0} code",
+			"{0} código"
+		],
+		"{0} Codes": [
+			"{0} codes",
+			"{0} códigos"
+		]
+	};
+	let SPRACHE = 'de';
+	function _( s ) {
+		if ( SPRACHE === 'de' || ! UEBERSETZUNG[ s ] ) {
+			return s.split( '#' )[ 0 ]; /* „Text#Zusammenhang“ trennt gleich lautende deutsche Texte */
+		}
+		return UEBERSETZUNG[ s ][ SPRACHE === 'es' ? 1 : 0 ];
+	}
+	function f( vorlage, ...werte ) {
+		return vorlage.replace( /\{(\d)\}/g, ( m, i ) => werte[ +i ] );
+	}
+
 	/* ================= Inhalte ================= */
 
 	/* Sonderzeichen im WLAN-Format maskieren (ZXing „Barcode Contents“: \ ; , : ") */
@@ -50,26 +558,27 @@
 		return s.slice( 0, n || 40 ).trim();
 	}
 
-	const TYPEN = [
+	let TYPEN = [];
+	const typenBauen = () => [
 		{
-			id: 'link', name: 'Link',
-			felder: [ { n: 'url', label: 'Webadresse', typ: 'url', ph: 'physikalis.de', voll: true } ],
+			id: 'link', name: _( 'Link' ),
+			felder: [ { n: 'url', label: _( 'Webadresse' ), typ: 'url', ph: 'physikalis.de', voll: true } ],
 			inhalt: ( w ) => linkErgaenzen( w.url || '' ),
-			datei: ( w ) => kurz( w.url ) || 'Link',
+			datei: ( w ) => kurz( w.url ) || _( 'Link' ),
 		},
 		{
-			id: 'text', name: 'Text',
-			felder: [ { n: 'text', label: 'Text', typ: 'textarea', voll: true } ],
+			id: 'text', name: _( 'Text' ),
+			felder: [ { n: 'text', label: _( 'Text' ), typ: 'textarea', voll: true } ],
 			inhalt: ( w ) => w.text || '',
-			datei: () => 'Text',
+			datei: () => _( 'Text' ),
 		},
 		{
-			id: 'wlan', name: 'WLAN',
+			id: 'wlan', name: _( 'WLAN' ),
 			felder: [
-				{ n: 'ssid', label: 'Netzwerkname (SSID)' },
-				{ n: 'pw', label: 'Passwort' },
-				{ n: 'sich', label: 'Verschlüsselung', typ: 'select', opt: [ [ 'WPA', 'WPA, WPA2 oder WPA3' ], [ 'WEP', 'WEP (veraltet)' ], [ 'nopass', 'ohne Passwort' ] ] },
-				{ n: 'versteckt', label: 'verstecktes Netzwerk', typ: 'check' },
+				{ n: 'ssid', label: _( 'Netzwerkname (SSID)' ) },
+				{ n: 'pw', label: _( 'Passwort' ) },
+				{ n: 'sich', label: _( 'Verschlüsselung' ), typ: 'select', opt: [ [ 'WPA', _( 'WPA, WPA2 oder WPA3' ) ], [ 'WEP', _( 'WEP (veraltet)' ) ], [ 'nopass', _( 'ohne Passwort' ) ] ] },
+				{ n: 'versteckt', label: _( 'verstecktes Netzwerk' ), typ: 'check' },
 			],
 			inhalt: ( w ) => {
 				if ( ! w.ssid ) {
@@ -80,18 +589,18 @@
 					( t !== 'nopass' && w.pw ? 'P:' + wlanMaske( w.pw ) + ';' : '' ) +
 					( w.versteckt ? 'H:true;' : '' ) + ';';
 			},
-			datei: ( w ) => 'WLAN ' + kurz( w.ssid || '' ),
+			datei: ( w ) => _( 'WLAN ' ) + kurz( w.ssid || '' ),
 		},
 		{
-			id: 'kontakt', name: 'Visitenkarte',
+			id: 'kontakt', name: _( 'Visitenkarte' ),
 			felder: [
-				{ n: 'vor', label: 'Vorname' }, { n: 'nach', label: 'Nachname' },
-				{ n: 'org', label: 'Organisation oder Schule' }, { n: 'titel', label: 'Funktion' },
-				{ n: 'mobil', label: 'Mobil', typ: 'tel' }, { n: 'tel', label: 'Telefon (dienstlich)', typ: 'tel' },
-				{ n: 'mail', label: 'E-Mail', typ: 'email' }, { n: 'web', label: 'Webseite', typ: 'url' },
-				{ n: 'str', label: 'Straße und Hausnummer' }, { n: 'plz', label: 'PLZ' },
-				{ n: 'ort', label: 'Ort' }, { n: 'land', label: 'Land' },
-				{ n: 'notiz', label: 'Notiz', typ: 'textarea', voll: true },
+				{ n: 'vor', label: _( 'Vorname' ) }, { n: 'nach', label: _( 'Nachname' ) },
+				{ n: 'org', label: _( 'Organisation oder Schule' ) }, { n: 'titel', label: _( 'Funktion' ) },
+				{ n: 'mobil', label: _( 'Mobil' ), typ: 'tel' }, { n: 'tel', label: _( 'Telefon (dienstlich)' ), typ: 'tel' },
+				{ n: 'mail', label: _( 'E-Mail' ), typ: 'email' }, { n: 'web', label: _( 'Webseite' ), typ: 'url' },
+				{ n: 'str', label: _( 'Straße und Hausnummer' ) }, { n: 'plz', label: _( 'PLZ' ) },
+				{ n: 'ort', label: _( 'Ort#Anschrift' ) }, { n: 'land', label: _( 'Land' ) },
+				{ n: 'notiz', label: _( 'Notiz' ), typ: 'textarea', voll: true },
 			],
 			inhalt: ( w ) => {
 				const name = [ w.vor, w.nach ].filter( Boolean ).join( ' ' );
@@ -114,13 +623,13 @@
 				z.push( 'END:VCARD' );
 				return z.join( '\r\n' );
 			},
-			datei: ( w ) => 'Kontakt ' + kurz( [ w.vor, w.nach ].filter( Boolean ).join( ' ' ) || w.org || '' ),
+			datei: ( w ) => _( 'Kontakt ' ) + kurz( [ w.vor, w.nach ].filter( Boolean ).join( ' ' ) || w.org || '' ),
 		},
 		{
-			id: 'mail', name: 'E-Mail',
+			id: 'mail', name: _( 'E-Mail' ),
 			felder: [
-				{ n: 'an', label: 'An (E-Mail-Adresse)', typ: 'email' }, { n: 'betreff', label: 'Betreff' },
-				{ n: 'text', label: 'Text', typ: 'textarea', voll: true },
+				{ n: 'an', label: _( 'An (E-Mail-Adresse)' ), typ: 'email' }, { n: 'betreff', label: _( 'Betreff' ) },
+				{ n: 'text', label: _( 'Text' ), typ: 'textarea', voll: true },
 			],
 			inhalt: ( w ) => {
 				if ( ! w.an ) {
@@ -131,36 +640,36 @@
 				if ( w.text ) p.push( 'body=' + encodeURIComponent( w.text.replace( /\r?\n/g, '\r\n' ) ) ); /* RFC 6068: Zeilenumbruch als %0D%0A */
 				return 'mailto:' + w.an.trim() + ( p.length ? '?' + p.join( '&' ) : '' );
 			},
-			datei: ( w ) => 'E-Mail ' + kurz( w.an || '' ),
+			datei: ( w ) => _( 'E-Mail ' ) + kurz( w.an || '' ),
 		},
 		{
-			id: 'tel', name: 'Telefon',
-			felder: [ { n: 'nr', label: 'Telefonnummer (am besten mit +49 …)', typ: 'tel' } ],
+			id: 'tel', name: _( 'Telefon' ),
+			felder: [ { n: 'nr', label: _( 'Telefonnummer (am besten mit +49 …)' ), typ: 'tel' } ],
 			inhalt: ( w ) => ( telefon( w.nr || '' ) ? 'tel:' + telefon( w.nr ) : '' ),
-			datei: ( w ) => 'Telefon ' + telefon( w.nr || '' ),
+			datei: ( w ) => _( 'Telefon ' ) + telefon( w.nr || '' ),
 		},
 		{
 			id: 'sms', name: 'SMS',
-			felder: [ { n: 'nr', label: 'Telefonnummer', typ: 'tel' }, { n: 'text', label: 'Nachricht', typ: 'textarea', voll: true } ],
+			felder: [ { n: 'nr', label: _( 'Telefonnummer' ), typ: 'tel' }, { n: 'text', label: _( 'Nachricht' ), typ: 'textarea', voll: true } ],
 			inhalt: ( w ) => ( telefon( w.nr || '' ) ? 'SMSTO:' + telefon( w.nr ) + ':' + ( w.text || '' ) : '' ),
 			datei: ( w ) => 'SMS ' + telefon( w.nr || '' ),
 		},
 		{
-			id: 'ort', name: 'Ort',
-			felder: [ { n: 'koord', label: 'Koordinaten (Breite, Länge), z. B. aus OpenStreetMap oder Google Maps kopiert', ph: '-12.0931, -77.0465', voll: true } ],
+			id: 'ort', name: _( 'Ort' ),
+			felder: [ { n: 'koord', label: _( 'Koordinaten (Breite, Länge), z. B. aus OpenStreetMap oder Google Maps kopiert' ), ph: '-12.0931, -77.0465', voll: true } ],
 			inhalt: ( w ) => {
 				const k = koordinaten( w.koord || '' );
 				return k ? 'geo:' + k[ 0 ] + ',' + k[ 1 ] : '';
 			},
-			pruefen: ( w ) => ( w.koord && ! koordinaten( w.koord ) ? 'Bitte zwei Zahlen angeben: Breite (−90 bis 90) und Länge (−180 bis 180).' : '' ),
-			datei: () => 'Ort',
+			pruefen: ( w ) => ( w.koord && ! koordinaten( w.koord ) ? _( 'Bitte zwei Zahlen angeben: Breite (−90 bis 90) und Länge (−180 bis 180).' ) : '' ),
+			datei: () => _( 'Ort' ),
 		},
 		{
-			id: 'stapel', name: 'Viele Links → ZIP', stapel: true,
+			id: 'stapel', name: _( 'Viele Links → ZIP' ), stapel: true,
 			felder: [
-				{ n: 'liste', label: 'Ein Link oder Text je Zeile', typ: 'textarea', zeilen: 9, voll: true, ph: 'https://physikalis.de/…\nhttps://www.youtube.com/@Physikalis\n…' },
-				{ n: 'https', label: 'fehlendes https:// ergänzen', typ: 'check', start: true },
-				{ n: 'format', label: 'Dateien im ZIP', typ: 'select', opt: [ [ 'beide', 'SVG und PNG' ], [ 'svg', 'nur SVG' ], [ 'png', 'nur PNG' ] ] },
+				{ n: 'liste', label: _( 'Ein Link oder Text je Zeile' ), typ: 'textarea', zeilen: 9, voll: true, ph: 'https://physikalis.de/…\nhttps://www.youtube.com/@Physikalis\n…' },
+				{ n: 'https', label: _( 'fehlendes https:// ergänzen' ), typ: 'check', start: true },
+				{ n: 'format', label: _( 'Dateien im ZIP' ), typ: 'select', opt: [ [ 'beide', _( 'SVG und PNG' ) ], [ 'svg', _( 'nur SVG' ) ], [ 'png', _( 'nur PNG' ) ] ] },
 			],
 			zeilen: ( w ) => String( w.liste || '' ).split( /\r?\n/ ).map( ( z ) => z.trim() ).filter( Boolean )
 				.map( ( z ) => ( w.https !== false ? linkErgaenzen( z ) : z ) ),
@@ -392,7 +901,7 @@
 			leser.onerror = fehler;
 			leser.onload = () => {
 				const roh = new Image();
-				roh.onerror = () => fehler( new Error( 'Bild nicht lesbar' ) );
+				roh.onerror = () => fehler( new Error( _( 'Bild nicht lesbar' ) ) );
 				roh.onload = () => {
 					const w = roh.naturalWidth || 512;
 					const h = roh.naturalHeight || 512;
@@ -504,7 +1013,7 @@
 				const ta = felder.querySelector( 'textarea' );
 				felder.append( h( 'div', { class: 'ph-qr-feld voll ph-qr-zeile' },
 					h( 'button', {
-						type: 'button', class: 'ph-qr-knopf ph-qr-zweit', text: 'Aus der Zwischenablage einfügen',
+						type: 'button', class: 'ph-qr-knopf ph-qr-zweit', text: _( 'Aus der Zwischenablage einfügen' ),
 						onclick: async () => {
 							try {
 								const t = await navigator.clipboard.readText();
@@ -512,7 +1021,7 @@
 								werte.stapel.liste = ta.value;
 								aktualisieren();
 							} catch ( err ) {
-								melden( 'Der Browser erlaubt das Einlesen nicht. Klicke ins Feld und füge mit Strg+V (Mac: ⌘+V) ein.', true );
+								melden( _( 'Der Browser erlaubt das Einlesen nicht. Klicke ins Feld und füge mit Strg+V (Mac: ⌘+V) ein.' ), true );
 								ta.focus();
 							}
 						},
@@ -542,7 +1051,7 @@
 				h( 'label', { for: fid, text } ) );
 		};
 		const logoName = h( 'span', { class: 'ph-qr-logoname' } );
-		const logoWeg = h( 'button', { type: 'button', class: 'ph-qr-knopf ph-qr-zweit', hidden: true, text: 'Logo entfernen', onclick: () => {
+		const logoWeg = h( 'button', { type: 'button', class: 'ph-qr-knopf ph-qr-zweit', hidden: true, text: _( 'Logo entfernen' ), onclick: () => {
 			g.logo = null;
 			logoEingabe.value = '';
 			logoName.textContent = '';
@@ -559,7 +1068,7 @@
 				logoName.textContent = d.name;
 				logoWeg.hidden = false;
 			} catch ( err ) {
-				melden( 'Das Bild ließ sich nicht lesen. Bitte PNG, JPG oder SVG verwenden.', true );
+				melden( _( 'Das Bild ließ sich nicht lesen. Bitte PNG, JPG oder SVG verwenden.' ), true );
 			}
 			aktualisieren();
 		} } );
@@ -569,29 +1078,29 @@
 		} } );
 
 		const gestaltung = h( 'details', { class: 'ph-qr-mehr' },
-			h( 'summary', { text: 'Gestaltung: Farben, Formen, Logo' } ),
+			h( 'summary', { text: _( 'Gestaltung: Farben, Formen, Logo' ) } ),
 			h( 'div', { class: 'ph-qr-gruppe' },
-				farbe( 'fg', 'Code' ), farbe( 'bg', 'Hintergrund' ),
+				farbe( 'fg', _( 'Code' ) ), farbe( 'bg', _( 'Hintergrund' ) ),
 				h( 'span', { class: 'ph-qr-haken' },
 					h( 'input', { type: 'checkbox', id: id + '-tr', onchange: ( e ) => {
 						g.transparent = e.target.checked;
 						aktualisieren();
 					} } ),
-					h( 'label', { for: id + '-tr', text: 'Hintergrund durchsichtig' } ) ) ),
-			auswahl( 'Punkte', [ [ 'quadrat', 'Quadrate' ], [ 'weich', 'abgerundet' ], [ 'kreis', 'Kreise' ] ], 'form' ),
-			auswahl( 'Ecken', [ [ 'eckig', 'eckig' ], [ 'weich', 'abgerundet' ], [ 'rund', 'rund' ] ], 'ecken' ),
+					h( 'label', { for: id + '-tr', text: _( 'Hintergrund durchsichtig' ) } ) ) ),
+			auswahl( _( 'Punkte' ), [ [ 'quadrat', _( 'Quadrate' ) ], [ 'weich', _( 'abgerundet' ) ], [ 'kreis', _( 'Kreise' ) ] ], 'form' ),
+			auswahl( _( 'Ecken' ), [ [ 'eckig', _( 'eckig' ) ], [ 'weich', _( 'abgerundet' ) ], [ 'rund', _( 'rund' ) ] ], 'ecken' ),
 			h( 'div', { class: 'ph-qr-gruppe' },
-				h( 'label', { for: id + '-logo', class: 'ph-qr-fett', text: 'Logo in der Mitte' } ),
+				h( 'label', { for: id + '-logo', class: 'ph-qr-fett', text: _( 'Logo in der Mitte' ) } ),
 				logoEingabe, logoName, logoWeg ),
 			h( 'div', { class: 'ph-qr-gruppe' },
-				h( 'label', { for: id + '-lg', class: 'ph-qr-fett', text: 'Logogröße' } ), logoGroesse ),
-			h( 'p', { class: 'ph-qr-hinweis', text: 'Das Logo bleibt auf deinem Gerät. Mit Logo stellt das Werkzeug die Fehlerkorrektur auf H (30 %), damit der Code lesbar bleibt.' } ) );
+				h( 'label', { for: id + '-lg', class: 'ph-qr-fett', text: _( 'Logogröße' ) } ), logoGroesse ),
+			h( 'p', { class: 'ph-qr-hinweis', text: _( 'Das Logo bleibt auf deinem Gerät. Mit Logo stellt das Werkzeug die Fehlerkorrektur auf H (30 %), damit der Code lesbar bleibt.' ) } ) );
 
 		const stufeWahl = h( 'select', { id: id + '-st', onchange: ( e ) => {
 			g.stufe = e.target.value;
 			aktualisieren();
 		} },
-		[ [ 'auto', 'automatisch (M; lange Inhalte L; mit Logo H)' ], [ 'L', 'L: 7 %' ], [ 'M', 'M: 15 %' ], [ 'Q', 'Q: 25 %' ], [ 'H', 'H: 30 %' ] ]
+		[ [ 'auto', _( 'automatisch (M; lange Inhalte L; mit Logo H)' ) ], [ 'L', 'L: 7 %' ], [ 'M', 'M: 15 %' ], [ 'Q', 'Q: 25 %' ], [ 'H', 'H: 30 %' ] ]
 			.map( ( [ v, t ] ) => h( 'option', { value: v, text: t } ) ) );
 		const auswahlListe = ( sid, liste, schluessel, zahl ) => h( 'select', { id: sid, onchange: ( e ) => {
 			g[ schluessel ] = zahl ? +e.target.value : e.target.value;
@@ -599,28 +1108,28 @@
 		} }, liste.map( ( [ v, t ] ) => h( 'option', { value: v, selected: g[ schluessel ] === v, text: t } ) ) );
 
 		const erweitert = h( 'details', { class: 'ph-qr-mehr' },
-			h( 'summary', { text: 'Erweitert: Fehlerkorrektur, Größe, Rand' } ),
+			h( 'summary', { text: _( 'Erweitert: Fehlerkorrektur, Größe, Rand' ) } ),
 			h( 'div', { class: 'ph-qr-felder' },
-				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-st', text: 'Fehlerkorrektur' } ), stufeWahl ),
-				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-px', text: 'PNG-Größe' } ),
-					auswahlListe( id + '-px', [ [ 512, 'ca. 500 px' ], [ 1024, 'ca. 1000 px' ], [ 2048, 'ca. 2000 px' ] ], 'px', true ) ),
-				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-mm', text: 'SVG-Druckgröße' } ),
+				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-st', text: _( 'Fehlerkorrektur' ) } ), stufeWahl ),
+				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-px', text: _( 'PNG-Größe' ) } ),
+					auswahlListe( id + '-px', [ [ 512, _( 'ca. 500 px' ) ], [ 1024, _( 'ca. 1000 px' ) ], [ 2048, _( 'ca. 2000 px' ) ] ], 'px', true ) ),
+				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-mm', text: _( 'SVG-Druckgröße' ) } ),
 					auswahlListe( id + '-mm', [ [ 25, '25 mm' ], [ 40, '40 mm' ], [ 60, '60 mm' ], [ 100, '100 mm' ] ], 'mm', true ) ),
-				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-rd', text: 'Rand (Ruhezone)' } ),
-					auswahlListe( id + '-rd', [ [ 4, 'Standard (4 Module)' ], [ 2, 'schmal (2 Module)' ], [ 0, 'ohne' ] ], 'rand', true ) ) ),
-			h( 'p', { class: 'ph-qr-hinweis', text: 'Höhere Fehlerkorrektur: Der Code bleibt trotz Knick, Fleck oder Logo lesbar, wird aber dichter. Ohne Rand braucht der Code beim Einfügen einen hellen Bereich drumherum.' } ) );
+				h( 'div', { class: 'ph-qr-feld' }, h( 'label', { for: id + '-rd', text: _( 'Rand (Ruhezone)' ) } ),
+					auswahlListe( id + '-rd', [ [ 4, _( 'Standard (4 Module)' ) ], [ 2, _( 'schmal (2 Module)' ) ], [ 0, _( 'ohne' ) ] ], 'rand', true ) ) ),
+			h( 'p', { class: 'ph-qr-hinweis', text: _( 'Höhere Fehlerkorrektur: Der Code bleibt trotz Knick, Fleck oder Logo lesbar, wird aber dichter. Ohne Rand braucht der Code beim Einfügen einen hellen Bereich drumherum.' ) } ) );
 
 		/* --- Ausgabe --- */
-		const vorschau = h( 'div', { class: 'ph-qr-vorschau', role: 'img', 'aria-label': 'Vorschau des QR-Codes' } );
+		const vorschau = h( 'div', { class: 'ph-qr-vorschau', role: 'img', 'aria-label': _( 'Vorschau des QR-Codes' ) } );
 		const info = h( 'p', { class: 'ph-qr-info', 'aria-live': 'polite' } );
 		const inhaltAnzeige = h( 'pre', { class: 'ph-qr-roh' } );
-		const knopfSvg = h( 'button', { type: 'button', class: 'ph-qr-knopf', text: 'SVG speichern', onclick: () => einzelSpeichern( 'svg' ) } );
-		const knopfPng = h( 'button', { type: 'button', class: 'ph-qr-knopf', text: 'PNG speichern', onclick: () => einzelSpeichern( 'png' ) } );
-		const knopfKopieSvg = h( 'button', { type: 'button', class: 'ph-qr-knopf ph-qr-zweit', text: 'SVG kopieren', title: 'Als Vektorgrafik kopieren: bleibt in jeder Größe scharf', onclick: () => kopieren( 'svg' ) } );
-		const knopfKopiePng = h( 'button', { type: 'button', class: 'ph-qr-knopf ph-qr-zweit', text: 'PNG kopieren', title: 'Als Rastergrafik (Pixelbild) kopieren', onclick: () => kopieren( 'png' ) } );
+		const knopfSvg = h( 'button', { type: 'button', class: 'ph-qr-knopf', text: _( 'SVG speichern' ), onclick: () => einzelSpeichern( 'svg' ) } );
+		const knopfPng = h( 'button', { type: 'button', class: 'ph-qr-knopf', text: _( 'PNG speichern' ), onclick: () => einzelSpeichern( 'png' ) } );
+		const knopfKopieSvg = h( 'button', { type: 'button', class: 'ph-qr-knopf ph-qr-zweit', text: _( 'SVG kopieren' ), title: _( 'Als Vektorgrafik kopieren: bleibt in jeder Größe scharf' ), onclick: () => kopieren( 'svg' ) } );
+		const knopfKopiePng = h( 'button', { type: 'button', class: 'ph-qr-knopf ph-qr-zweit', text: _( 'PNG kopieren' ), title: _( 'Als Rastergrafik (Pixelbild) kopieren' ), onclick: () => kopieren( 'png' ) } );
 		const kannPng = !! ( window.ClipboardItem && navigator.clipboard && navigator.clipboard.write );
 		const kannText = !! ( navigator.clipboard && navigator.clipboard.writeText );
-		const knopfZip = h( 'button', { type: 'button', class: 'ph-qr-knopf', text: 'ZIP herunterladen', onclick: zipSpeichern } );
+		const knopfZip = h( 'button', { type: 'button', class: 'ph-qr-knopf', text: _( 'ZIP herunterladen' ), onclick: zipSpeichern } );
 		const meldung = h( 'p', { class: 'ph-qr-meldung', role: 'status' } );
 
 		function melden( t, warnung ) {
@@ -656,12 +1165,12 @@
 			knopfKopieSvg.hidden = !! typ.stapel || ! kannText;
 			knopfKopiePng.hidden = !! typ.stapel || ! kannPng;
 			knopfZip.hidden = ! typ.stapel;
-			knopfZip.textContent = 'ZIP herunterladen' + ( anzahl ? ' (' + anzahl + ( anzahl === 1 ? ' Code)' : ' Codes)' ) : '' );
+			knopfZip.textContent = _( 'ZIP herunterladen' ) + ( anzahl ? ' (' + f( _( anzahl === 1 ? '{0} Code' : '{0} Codes' ), anzahl ) + ')' : '' );
 			vorschau.classList.toggle( 'durchsichtig', g.transparent );
 
 			if ( ! text ) {
 				aktuell = null;
-				vorschau.replaceChildren( h( 'span', { class: 'ph-qr-leer', text: typ.stapel ? 'Füge oben deine Links ein, einen je Zeile.' : 'Hier erscheint dein QR-Code.' } ) );
+				vorschau.replaceChildren( h( 'span', { class: 'ph-qr-leer', text: typ.stapel ? _( 'Füge oben deine Links ein, einen je Zeile.' ) : _( 'Hier erscheint dein QR-Code.' ) } ) );
 				info.textContent = '';
 				inhaltAnzeige.textContent = '';
 				[ knopfSvg, knopfPng, knopfKopieSvg, knopfKopiePng, knopfZip ].forEach( ( k ) => ( k.disabled = true ) );
@@ -673,8 +1182,8 @@
 				q = qrErzeugen( text, stufe );
 			} catch ( err ) {
 				aktuell = null;
-				vorschau.replaceChildren( h( 'span', { class: 'ph-qr-leer', text: 'Zu viel Inhalt für einen QR-Code.' } ) );
-				info.textContent = 'Kürze den Text oder wähle unter „Erweitert“ eine niedrigere Fehlerkorrektur.';
+				vorschau.replaceChildren( h( 'span', { class: 'ph-qr-leer', text: _( 'Zu viel Inhalt für einen QR-Code.' ) } ) );
+				info.textContent = _( 'Kürze den Text oder wähle unter „Erweitert“ eine niedrigere Fehlerkorrektur.' );
 				[ knopfSvg, knopfPng, knopfKopieSvg, knopfKopiePng, knopfZip ].forEach( ( k ) => ( k.disabled = true ) );
 				return;
 			}
@@ -682,21 +1191,21 @@
 			const geo = geometrie( q, g );
 			aktuell = { text, q, geo, stufe };
 			vorschau.innerHTML = svgText( geo, g, g.mm );
-			let t = geo.n + ' × ' + geo.n + ' Module · Fehlerkorrektur ' + stufe + ' · ' + text.length + ' Zeichen';
+			let t = f( _( '{0} × {0} Module · Fehlerkorrektur {1} · {2} Zeichen' ), geo.n, stufe, text.length );
 			if ( typ.stapel ) {
-				t = 'Vorschau: Code 1 von ' + anzahl + ' · ' + t;
+				t = f( _( 'Vorschau: Code 1 von {0}' ), anzahl ) + ' · ' + t;
 			}
 			if ( geo.n > 57 ) {
-				t += '. Dichter Code: mindestens 4 cm groß drucken oder den Inhalt kürzen.';
+				t += _( '. Dichter Code: mindestens 4 cm groß drucken oder den Inhalt kürzen.' );
 			}
 			info.textContent = t;
 			inhaltAnzeige.textContent = typ.stapel ? typ.zeilen( w ).map( ( z, i ) => ( i + 1 ) + ': ' + z ).join( '\n' ) : text;
 			const lf = leuchtdichte( g.fg );
 			const lb = g.transparent ? 1 : leuchtdichte( g.bg );
 			if ( lf > lb ) {
-				melden( 'Heller Code auf dunklem Grund: Viele Scanner lesen das nicht. Besser dunkel auf hell.', true );
+				melden( _( 'Heller Code auf dunklem Grund: Viele Scanner lesen das nicht. Besser dunkel auf hell.' ), true );
 			} else if ( ( lb + 0.05 ) / ( lf + 0.05 ) < 4 ) {
-				melden( 'Wenig Kontrast zwischen Code und Hintergrund. Bitte mit dem Handy testen.', true );
+				melden( _( 'Wenig Kontrast zwischen Code und Hintergrund. Bitte mit dem Handy testen.' ), true );
 			}
 		}
 
@@ -727,18 +1236,18 @@
 					const CI = window.ClipboardItem;
 					if ( CI && typeof CI.supports === 'function' && CI.supports( 'image/svg+xml' ) ) {
 						await navigator.clipboard.write( [ new CI( { 'image/svg+xml': new Blob( [ text ], { type: 'image/svg+xml' } ) } ) ] );
-						melden( 'Als Vektorgrafik (SVG) kopiert. In PowerPoint, Word oder Inkscape mit Strg+V einfügen. Klappt das nicht, „SVG speichern“ nutzen.' );
+						melden( _( 'Als Vektorgrafik (SVG) kopiert. In PowerPoint, Word oder Inkscape mit Strg+V einfügen. Klappt das nicht, „SVG speichern“ nutzen.' ) );
 					} else {
 						await navigator.clipboard.writeText( text );
-						melden( 'Dieser Browser kann keine Vektorgrafik in die Zwischenablage legen. Kopiert ist der SVG-Quelltext (für Inkscape oder Webseiten). Für Office bitte „SVG speichern“ nutzen.', true );
+						melden( _( 'Dieser Browser kann keine Vektorgrafik in die Zwischenablage legen. Kopiert ist der SVG-Quelltext (für Inkscape oder Webseiten). Für Office bitte „SVG speichern“ nutzen.' ), true );
 					}
 				} else {
 					const c = leinwand( aktuell.geo, g, g.px );
 					await navigator.clipboard.write( [ new window.ClipboardItem( { 'image/png': pngBlob( c ) } ) ] );
-					melden( 'Als Rastergrafik (PNG, ' + c.width + ' × ' + c.height + ' px) kopiert. In Word, PowerPoint oder OneNote mit Strg+V einfügen.' );
+					melden( f( _( 'Als Rastergrafik (PNG, {0} × {0} px) kopiert. In Word, PowerPoint oder OneNote mit Strg+V einfügen.' ), c.width ) );
 				}
 			} catch ( err ) {
-				melden( 'Kopieren ist hier nicht möglich. Bitte „' + ( art === 'svg' ? 'SVG' : 'PNG' ) + ' speichern“ nutzen.', true );
+				melden( f( _( 'Kopieren ist hier nicht möglich. Bitte „{0} speichern“ nutzen.' ), art === 'svg' ? 'SVG' : 'PNG' ), true );
 			}
 		}
 
@@ -749,7 +1258,7 @@
 				return;
 			}
 			if ( zeilen.length > 1000 ) {
-				melden( 'Höchstens 1000 Zeilen auf einmal.', true );
+				melden( _( 'Höchstens 1000 Zeilen auf einmal.' ), true );
 				return;
 			}
 			const format = w.format || 'beide';
@@ -760,13 +1269,13 @@
 			knopfZip.disabled = true;
 			for ( let i = 0; i < zeilen.length; i++ ) {
 				const nr = i + 1;
-				melden( 'Erzeuge Code ' + nr + ' von ' + zeilen.length + ' …' );
+				melden( f( _( 'Erzeuge Code {0} von {1} …' ), nr, zeilen.length ) );
 				let q;
 				try {
 					q = qrErzeugen( zeilen[ i ], stufeFuer( zeilen[ i ] ) );
 				} catch ( err ) {
 					fehler.push( nr );
-					liste.push( nr + ': ' + zeilen[ i ] + '  (zu lang, kein Code erzeugt)' );
+					liste.push( nr + ': ' + zeilen[ i ] + _( '  (zu lang, kein Code erzeugt)' ) );
 					continue;
 				}
 				const geo = geometrie( q, g );
@@ -779,42 +1288,42 @@
 				}
 				liste.push( nr + ': ' + zeilen[ i ] );
 			}
-			dateien.push( { name: 'Liste.txt', daten: enc.encode( liste.join( '\r\n' ) + '\r\n' ) } );
+			dateien.push( { name: _( 'Liste.txt' ), daten: enc.encode( liste.join( '\r\n' ) + '\r\n' ) } );
 			speichern( zipBauen( dateien ), 'QR-Codes.zip' );
 			knopfZip.disabled = false;
 			melden( fehler.length
-				? 'Fertig. Zu lang für einen QR-Code waren die Zeilen ' + fehler.join( ', ' ) + '; sie stehen ohne Code in der Liste.'
-				: 'Fertig: ' + zeilen.length + ( zeilen.length === 1 ? ' Code' : ' Codes' ) + ' und Liste.txt im ZIP.', fehler.length > 0 );
+				? f( _( 'Fertig. Zu lang für einen QR-Code waren die Zeilen {0}; sie stehen ohne Code in der Liste.' ), fehler.join( ', ' ) )
+				: f( _( zeilen.length === 1 ? 'Fertig: {0} Code und Liste.txt im ZIP.' : 'Fertig: {0} Codes und Liste.txt im ZIP.' ), zeilen.length ), fehler.length > 0 );
 		}
 
 		/* --- Quellen --- */
 		const a = ( href, text ) => h( 'a', { href, rel: 'noopener', text } );
 		const quellen = h( 'details', { class: 'ph-qr-quellen' },
-			h( 'summary', { text: 'Quellen und Lizenzen' } ),
+			h( 'summary', { text: _( 'Quellen und Lizenzen' ) } ),
 			h( 'ul', null,
-				h( 'li', null, 'QR-Code-Erzeugung: „QR Code Generator for JavaScript“ (qrcode-generator 2.0.4) von Kazuhiko Arase, © 2009, ',
-					a( 'https://opensource.org/license/mit', 'MIT-Lizenz' ), ', ', a( 'https://github.com/kazuhikoarase/qrcode-generator', 'github.com/kazuhikoarase/qrcode-generator' ), '.' ),
-				h( 'li', null, '„QR Code“ ist eine eingetragene Marke der DENSO WAVE INCORPORATED.' ),
-				h( 'li', null, 'Formate: Visitenkarte als vCard 3.0 nach ', a( 'https://www.rfc-editor.org/rfc/rfc2426', 'RFC 2426' ),
-					'; WLAN nach der Formatbeschreibung des ZXing-Projekts (', a( 'https://github.com/zxing/zxing/wiki/Barcode-Contents', 'Barcode Contents' ),
-					'); Ort als geo-URI nach ', a( 'https://www.rfc-editor.org/rfc/rfc5870', 'RFC 5870' ), '; E-Mail nach ',
-					a( 'https://www.rfc-editor.org/rfc/rfc6068', 'RFC 6068' ), '; Telefon nach ', a( 'https://www.rfc-editor.org/rfc/rfc3966', 'RFC 3966' ), '.' ),
-				h( 'li', null, 'Dieses Werkzeug: © 2026 Physikalis (physikalis.de), ', a( 'https://www.gnu.org/licenses/gpl-3.0.html', 'GPL-3.0-or-later' ),
-					'. Die erzeugten QR-Codes gehören dir und sind frei verwendbar.' ) ) );
-		const tipp = h( 'p', { class: 'ph-qr-hinweis ph-qr-tipp' }, 'Tipp: Ein weiterer sehr guter, kostenloser und datenschutzfreundlicher QR-Code-Generator ist der ',
-			a( 'https://www.tu-chemnitz.de/urz/apps/qrcode/', 'QR-Code-Generator der TU Chemnitz' ), '.' );
+				h( 'li', null, _( 'QR-Code-Erzeugung: „QR Code Generator for JavaScript“ (qrcode-generator 2.0.4) von Kazuhiko Arase, © 2009, ' ),
+					a( 'https://opensource.org/license/mit', _( 'MIT-Lizenz' ) ), ', ', a( 'https://github.com/kazuhikoarase/qrcode-generator', 'github.com/kazuhikoarase/qrcode-generator' ), '.' ),
+				h( 'li', null, _( '„QR Code“ ist eine eingetragene Marke der DENSO WAVE INCORPORATED.' ) ),
+				h( 'li', null, _( 'Formate: Visitenkarte als vCard 3.0 nach ' ), a( 'https://www.rfc-editor.org/rfc/rfc2426', 'RFC 2426' ),
+					_( '; WLAN nach der Formatbeschreibung des ZXing-Projekts (' ), a( 'https://github.com/zxing/zxing/wiki/Barcode-Contents', 'Barcode Contents' ),
+					_( '); Ort als geo-URI nach ' ), a( 'https://www.rfc-editor.org/rfc/rfc5870', 'RFC 5870' ), _( '; E-Mail nach ' ),
+					a( 'https://www.rfc-editor.org/rfc/rfc6068', 'RFC 6068' ), _( '; Telefon nach ' ), a( 'https://www.rfc-editor.org/rfc/rfc3966', 'RFC 3966' ), '.' ),
+				h( 'li', null, _( 'Dieses Werkzeug: © 2026 Physikalis (physikalis.de), ' ), a( 'https://www.gnu.org/licenses/gpl-3.0.html', 'GPL-3.0-or-later' ),
+					_( '. Die erzeugten QR-Codes gehören dir und sind frei verwendbar.' ) ) ) );
+		const tipp = h( 'p', { class: 'ph-qr-hinweis ph-qr-tipp' }, _( 'Tipp: Ein weiterer sehr guter, kostenloser und datenschutzfreundlicher QR-Code-Generator ist der ' ),
+			a( 'https://www.tu-chemnitz.de/urz/apps/qrcode/', _( 'QR-Code-Generator der TU Chemnitz' ) ), '.' );
 
 		wurzel.replaceChildren(
 			h( 'div', { class: 'ph-qr-eingabe' },
-				h( 'div', { class: 'ph-qr-typen', role: 'group', 'aria-label': 'Art des Inhalts' }, typKnoepfe ),
+				h( 'div', { class: 'ph-qr-typen', role: 'group', 'aria-label': _( 'Art des Inhalts' ) }, typKnoepfe ),
 				felder, gestaltung, erweitert ),
 			h( 'div', { class: 'ph-qr-ausgabe' },
 				vorschau, info,
 				h( 'div', { class: 'ph-qr-knoepfe' }, knopfSvg, knopfPng, knopfZip ),
 				h( 'div', { class: 'ph-qr-knoepfe ph-qr-kopie' }, knopfKopieSvg, knopfKopiePng ),
 				meldung,
-				h( 'details', { class: 'ph-qr-mehr ph-qr-klein' }, h( 'summary', { text: 'Inhalt im Code (bei vielen Links: Liste)' } ), inhaltAnzeige ),
-				h( 'p', { class: 'ph-qr-hinweis', text: 'Alles entsteht in deinem Browser. Es werden keine Daten übertragen oder gespeichert.' } ),
+				h( 'details', { class: 'ph-qr-mehr ph-qr-klein' }, h( 'summary', { text: _( 'Inhalt im Code (bei vielen Links: Liste)' ) } ), inhaltAnzeige ),
+				h( 'p', { class: 'ph-qr-hinweis', text: _( 'Alles entsteht in deinem Browser. Es werden keine Daten übertragen oder gespeichert.' ) } ),
 				tipp, quellen ) );
 		felderBauen();
 		aktualisieren();
@@ -828,7 +1337,13 @@
 			return;
 		}
 		window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs[ 'UTF-8' ];
-		document.querySelectorAll( '.ph-qr' ).forEach( aufbauen );
+		document.querySelectorAll( '.ph-qr' ).forEach( ( w ) => {
+			const l = ( w.getAttribute( 'data-sprache' ) || document.documentElement.lang || 'de' ).slice( 0, 2 ).toLowerCase();
+			SPRACHE = [ 'de', 'en', 'es' ].includes( l ) ? l : 'de';
+			TYPEN = typenBauen();
+			window.PhysikalisQR.TYPEN = TYPEN;
+			aufbauen( w );
+		} );
 	}
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', start );

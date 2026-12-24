@@ -75,7 +75,7 @@
 
 	const BESCHR = {
 		de: [ 'Mittelpunkt', 'Perspektive aus {a} Erdradien Abstand vom Erdmittelpunkt', 'orthografische Projektion', 'Drehung', 'Geodaten: Natural Earth (gemeinfrei) über world-atlas. Erstellt mit Physikalis – Erdausschnitt (physikalis.de).' ],
-		en: [ 'Centre', 'perspective from {a} Earth radii from the Earth’s centre', 'orthographic projection', 'rotation', 'Geodata: Natural Earth (public domain) via world-atlas. Made with Physikalis – Erdausschnitt (physikalis.de).' ],
+		en: [ 'Center', 'perspective from {a} Earth radii from the Earth’s center', 'orthographic projection', 'rotation', 'Geodata: Natural Earth (public domain) via world-atlas. Made with Physikalis – Erdausschnitt (physikalis.de).' ],
 		es: [ 'Centro', 'perspectiva desde {a} radios terrestres del centro de la Tierra', 'proyección ortográfica', 'rotación', 'Datos geográficos: Natural Earth (dominio público) mediante world-atlas. Creado con Physikalis – Erdausschnitt (physikalis.de).' ]
 	};
 
@@ -1028,11 +1028,11 @@
 			spracheWerkzeug: 'Tool language', spracheErde: 'Language of the labels',
 			teilAnsicht: 'View',
 			hilfeZiehen: 'Drag the globe with the mouse; zoom with the mouse wheel or two fingers. Click a country to select it.',
-			laenge: 'Centre longitude', breite: 'Centre latitude', drehung: 'Rotation', zoom: 'Zoom',
+			laenge: 'Center longitude', breite: 'Center latitude', drehung: 'Rotation', zoom: 'Zoom',
 			projektion: 'Projection', perspektive: 'Perspective (view from space)', ortho: 'orthographic (from a very great distance)',
-			abstand: 'Distance from the Earth’s centre', bildB: 'Image width (px)', bildH: 'Image height (px)', rand: 'Margin (px)',
+			abstand: 'Distance from the Earth’s center', bildB: 'Image width (px)', bildH: 'Image height (px)', rand: 'Margin (px)',
 			quadrat: 'Square', quer: 'Landscape', hoch: 'Portrait', norden: 'North up',
-			teilLaender: 'Colour countries', land: 'Land', grenzen: 'Borders', grenzBreite: 'Border width',
+			teilLaender: 'Color countries', land: 'Land', grenzen: 'Borders', grenzBreite: 'Border width',
 			suche: 'Find and select a country', suchePh: 'e.g. Peru, then Enter', kontinent: 'Continent',
 			kontinentWaehlen: '– select a whole continent –',
 			mitGebieten: 'also select a country’s overseas territories',
@@ -1041,14 +1041,14 @@
 			zuPol: 'of their state (political, e.g. French Guiana → Europe)',
 			zuHinweis: 'This applies to selecting continents and to the continent groups in the SVG.',
 			fuellung: 'Fill', umrandung: 'Border', breiteL: 'Width', wieAlle: 'as all', ausblenden: 'hide',
-			hinsehen: 'Centre view on selection', azurueck: 'Reset selected countries', aleer: 'Clear selection', allezurueck: 'reset all countries',
+			hinsehen: 'Center view on selection', azurueck: 'Reset selected countries', aleer: 'Clear selection', allezurueck: 'reset all countries',
 			nichts: 'Nothing selected. Click a country on the globe, search for it or choose a continent.',
-			ausgewaehlt: 'Selected', chipTitel: 'remove from selection', farbenFuerAlle: 'The colours below apply to all selected countries.',
-			gefunden: '{n} selected and turned to the centre.', nichtGefunden: 'No country found for “{q}”.',
+			ausgewaehlt: 'Selected', chipTitel: 'remove from selection', farbenFuerAlle: 'The colors below apply to all selected countries.',
+			gefunden: '{n} selected and turned to the center.', nichtGefunden: 'No country found for “{q}”.',
 			feinLaedt: 'The detailed map is still loading, please try again in a moment.', feinLaedtKurz: 'detailed map loading …',
 			laden: 'Loading map …', ladeFehler: 'The map could not be loaded',
-			mitte: 'Centre', fach: '×', erdradien: 'Earth radii',
-			teilOzean: 'Ocean, outline, background', farbe: 'Colour', ozeanZeigen: 'Show ocean', umrissZeigen: 'Show outline',
+			mitte: 'Center', fach: '×', erdradien: 'Earth radii',
+			teilOzean: 'Ocean, outline, background', farbe: 'Color', ozeanZeigen: 'Show ocean', umrissZeigen: 'Show outline',
 			hgFuellen: 'Fill background (otherwise transparent)',
 			teilLinien: 'Lines and graticule', aequator: 'Equator', wende: 'Tropics', polar: 'Polar circles',
 			nullm: 'Prime meridian', m180: '180th meridian', gestrichelt: 'dashed', netz: 'Graticule', netzAbstand: 'Spacing',
@@ -1057,12 +1057,12 @@
 			besLinien: 'Special lines:', netzDoppel: 'Graticule:', schriftgroesse: 'Font size (px)',
 			lageL: 'Position on the parallels', lageB: 'Position on the meridians',
 			hinweisSchrift: 'The label language also applies to the names of countries, continents and groups in the SVG and PNG. The font size refers to the image size in pixels. If a label does not fit at its position, it moves along its line.',
-			grund: 'Reset all settings', quellen: 'Sources and licences',
+			grund: 'Reset all settings', quellen: 'Sources and licenses',
 			quellenListe: [
 				'Geodata: ' + QUELLEN_LINKS.ne + ', scale 1:110 million (while rotating) and 1:50 million, public domain. Natural Earth shows de facto borders; disputed areas are partly separate areas. Overseas territories with their own ISO country code (e.g. French Guiana, Réunion) are separate areas.',
-				'Preparation: ' + QUELLEN_LINKS.wa + ' by Mike Bostock, ISC licence.',
-				'Projection and clipping at the horizon: ' + QUELLEN_LINKS.d3 + ' by Mike Bostock et al., ISC licence.',
-				'Data conversion: ' + QUELLEN_LINKS.tj + ' by Mike Bostock, ISC licence.',
+				'Preparation: ' + QUELLEN_LINKS.wa + ' by Mike Bostock, ISC license.',
+				'Projection and clipping at the horizon: ' + QUELLEN_LINKS.d3 + ' by Mike Bostock et al., ISC license.',
+				'Data conversion: ' + QUELLEN_LINKS.tj + ' by Mike Bostock, ISC license.',
 				'Country names: from the browser (Unicode CLDR).',
 				'Own code: GPL-3.0-or-later, © 2026 Physikalis (physikalis.de). Everything runs in your browser; nothing is transmitted.'
 			],
@@ -1126,7 +1126,8 @@
 	}
 
 	function startSprache() {
-		const kand = [].concat( navigator.languages || [ navigator.language ], [ document.documentElement.lang ] );
+		/* zuerst die Sprache der Seite (DE/EN/ES-Fassung), dann die des Browsers */
+		const kand = [].concat( [ document.documentElement.lang ], navigator.languages || [ navigator.language ] );
 		for ( const c of kand ) {
 			let l = String( c || '' ).toLowerCase().split( '-' )[ 0 ];
 			l = ERSATZ[ l ] || l;
@@ -1150,6 +1151,12 @@
 		try {
 			mischen( S, JSON.parse( localStorage.getItem( SPEICHER ) || '{}' ) );
 		} catch ( e ) {}
+		/* Auf der englischen oder spanischen Fassung der Seite gilt deren Sprache für das Werkzeug, auch wenn zuvor eine andere gespeichert war */
+		const seitenSprache = ( wurzel.getAttribute( 'data-sprache' ) || '' ).toLowerCase();
+		if ( ( seitenSprache === 'en' || seitenSprache === 'es' ) && S.ui !== seitenSprache ) {
+			S.ui = seitenSprache;
+			S.schrift.sprache = seitenSprache;
+		}
 		if ( ! LOCALE[ S.ui ] ) {
 			S.ui = startSprache();
 			S.schrift.sprache = S.ui;

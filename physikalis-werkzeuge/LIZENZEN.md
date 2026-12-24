@@ -35,6 +35,25 @@ Deutsch, Englisch und Spanisch (castellano peruano) stehen in erdausschnitt.js. 
 - geo-URI: RFC 5870; mailto: RFC 6068; tel: RFC 3966
 - ZIP-Dateiformat: PKWARE APPNOTE.TXT (eigene Umsetzung ohne Kompression)
 
+## SVG-Animator (werkzeuge/svg-animator/)
+
+Vollständig eigener Code (GPL-3.0-or-later), keine Fremdbibliotheken: Pfadrechnung und Morphen, Animationskern, SMIL-Ausgabe, Lottie-Ausgabe sowie die Kodierer für GIF, APNG, WebP, MP4 und ZIP. Eigene Umsetzung nach den Formatbeschreibungen, kein Code übernommen:
+
+- SVG 1.1/2 und SMIL Animation: W3C, https://www.w3.org/TR/SVG11/animate.html
+- GIF89a: CompuServe, https://www.w3.org/Graphics/GIF/spec-gif89a.txt (LZW-Verfahren; das Patent ist seit 2004 abgelaufen)
+- APNG: https://wiki.mozilla.org/APNG_Specification; PNG: W3C, https://www.w3.org/TR/png/
+- WebP-Container (RIFF, ANIM/ANMF): https://developers.google.com/speed/webp/docs/riff_container; die Einzelbilder kodiert der Browser selbst (canvas.toBlob)
+- MP4/ISO-BMFF (ISO/IEC 14496-12/-15); das Video (H.264) kodiert der Browser über die WebCodecs-Schnittstelle, ersatzweise WebM über MediaRecorder
+- Lottie (Bodymovin-JSON): Lottie Animation Community, https://lottie.github.io/lottie-spec/
+- Bewegungskurven nach CSS Easing Functions (W3C) und den bekannten Penner-Gleichungen (als Bézier-Näherung, eigene Werte)
+- Einlesen von CSS-animierten SVG (z. B. aus SVGator): eigene Auswertung von CSS-Keyframes; Markennamen dienen nur der Beschreibung der Kompatibilität
+
+Die Übersetzungen ins Englische und Spanische (werkzeuge/svg-animator/animator-texte.js) sind eigene Übersetzungen.
+
 ## Empfehlung im Werkzeug
 
 Das Werkzeug verlinkt als Tipp auf den kostenlosen, datenschutzfreundlichen QR-Code-Generator der TU Chemnitz: https://www.tu-chemnitz.de/urz/apps/qrcode/
+
+## Cardfold Leser
+
+werkzeuge/cardfold-leser/dateien/ enthält den fertig gebauten Cardfold Leser (GPL-3.0-or-later, © 2026 Physikalis). Er ist aus Rust nach WebAssembly übersetzt; die Lizenzen aller darin enthaltenen Bibliotheken (MIT, Apache-2.0, BSD-3-Clause, Zlib, Unicode-3.0) und Schriften (Manrope: SIL OFL 1.1; Material Icons: Apache-2.0; Kredit: CC0) stehen in werkzeuge/cardfold-leser/dateien/LIZENZEN.txt.

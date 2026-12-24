@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/cardfold-leser",
+	"version": "0.1.0",
+	"title": "Cardfold Leser",
+	"icon": "lock",
+	"description": "Cardfold- oder KeePass-Tresor (.kdbx) im Browser ansehen, nur lesen und offline. Herunterladen, Prüfsumme und Signatur prüfen, dann die geprüfte Kopie benutzen.",
+	"keywords": [ "cardfold", "keepass", "kdbx", "passwort", "tresor", "karten" ],
+	"attributes": {
+		"align": { "type": "string", "default": "wide" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"category": "physikalis-werkzeuge",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-werkzeuge-editor",
+	"editorStyle": "physikalis-werkzeuge-editor",
+	"style": "file:./cardfold-leser.css",
+	"render": "file:./render.php"
+}

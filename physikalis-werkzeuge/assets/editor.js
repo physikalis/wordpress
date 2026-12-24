@@ -84,8 +84,8 @@
 					value: meta.physikalis_zielgruppe || 'alle',
 					options: [
 						{ value: 'alle', label: 'alle' },
-						{ value: 'schueler', label: 'Schülerinnen und Schüler' },
-						{ value: 'lehrkraefte', label: 'Lehrkräfte' },
+						{ value: 'schueler', label: 'Schüler' },
+						{ value: 'lehrer', label: 'Lehrer' },
 					],
 					onChange: setz( 'physikalis_zielgruppe' ),
 					__nextHasNoMarginBottom: true,

@@ -46,6 +46,16 @@ add_action(
 		wp_register_script( 'physikalis-topojson-client', PHYSIKALIS_WERKZEUGE_URL . 'vendor/topojson-client/topojson-client.min.js', array(), '3.1.0', $fuss );
 		wp_register_script( 'physikalis-erde-laender', PHYSIKALIS_WERKZEUGE_URL . 'werkzeuge/erdausschnitt/laender.js', array(), $v, $fuss );
 
+		/* SVG-Animator: eigene Module (keine Fremdbibliotheken) */
+		$sva = PHYSIKALIS_WERKZEUGE_URL . 'werkzeuge/svg-animator/';
+		wp_register_script( 'physikalis-sva-pfade', $sva . 'pfade.js', array(), $v, $fuss );
+		wp_register_script( 'physikalis-sva-kodierer', $sva . 'kodierer.js', array(), $v, $fuss );
+		wp_register_script( 'physikalis-sva-kern', $sva . 'animator-kern.js', array( 'physikalis-sva-pfade' ), $v, $fuss );
+		wp_register_script( 'physikalis-sva-ausfuhr', $sva . 'animator-export.js', array( 'physikalis-sva-kern', 'physikalis-sva-kodierer' ), $v, $fuss );
+		wp_register_script( 'physikalis-sva-schrift', $sva . 'schrift.js', array(), $v, $fuss );
+		wp_register_script( 'physikalis-sva-lottie', $sva . 'lottie.js', array( 'physikalis-sva-ausfuhr', 'physikalis-sva-schrift' ), $v, $fuss );
+		wp_register_script( 'physikalis-sva-texte', $sva . 'animator-texte.js', array(), $v, $fuss );
+
 		wp_register_style( 'physikalis-werkzeuge', PHYSIKALIS_WERKZEUGE_URL . 'assets/werkzeuge.css', array(), $v );
 		wp_register_style( 'physikalis-werkzeuge-editor', PHYSIKALIS_WERKZEUGE_URL . 'assets/editor.css', array(), $v );
 		wp_register_script( 'physikalis-werkzeuge-uebersicht', PHYSIKALIS_WERKZEUGE_URL . 'assets/uebersicht.js', array(), $v, array( 'in_footer' => true ) );

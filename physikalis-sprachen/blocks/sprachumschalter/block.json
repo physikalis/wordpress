@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/sprachumschalter",
+	"version": "0.1.0",
+	"title": "Sprachumschalter",
+	"icon": "translation",
+	"description": "Weltsymbol mit Flagge und Kürzel der aktuellen Sprache; das Menü führt zur Übersetzung der Seite oder, wenn es sie noch nicht gibt, zur Startseite der Sprache. Für die Kopfzeile.",
+	"keywords": [ "sprache", "language", "idioma", "flagge" ],
+	"attributes": {
+		"stil": { "type": "string", "enum": [ "flach", "leicht", "stark", "mast" ], "default": "leicht" }
+	},
+	"supports": { "html": false, "reusable": false },
+	"category": "theme",
+	"textdomain": "physikalis",
+	"editorScript": "file:./editor.js",
+	"style": "file:./umschalter.css",
+	"viewScript": "file:./umschalter.js",
+	"render": "file:./render.php"
+}

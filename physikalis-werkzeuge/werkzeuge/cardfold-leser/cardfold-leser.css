@@ -1,0 +1,12 @@
+/* Physikalis-Werkzeug „Cardfold Leser“ (Downloadseite). GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de) */
+.ph-cf { max-width: 46rem; margin-inline: auto; color: var(--wp--preset--color--tinte, #2B2B2B); }
+.ph-cf h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
+.ph-cf-warnung { border-left: 6px solid #C0392B; background: #FBECEA; padding: .9rem 1.1rem; border-radius: 6px; }
+.ph-cf-warnung h2 { margin-top: 0; color: #9B2A1F; font-size: 1.2rem; }
+.ph-cf-info { border-left: 6px solid var(--wp--preset--color--physalis, #E8741E); background: #FFF4E6; padding: .9rem 1.1rem; border-radius: 6px; margin-top: 2rem; }
+.ph-cf table { border-collapse: collapse; width: 100%; }
+.ph-cf td, .ph-cf th { border-bottom: 1px solid var(--wp--preset--color--linie, #E5DED0); padding: .45rem .3rem; text-align: left; vertical-align: top; }
+.ph-cf code, .ph-cf pre { font-family: Consolas, "Courier New", monospace; font-size: .9rem; }
+.ph-cf pre { background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7); padding: .7rem .9rem; border-radius: 6px; overflow-x: auto; }
+.ph-cf-hash { word-break: break-all; }
+.ph-cf-fp { font-family: Consolas, "Courier New", monospace; letter-spacing: .03em; font-size: 1.05rem; }

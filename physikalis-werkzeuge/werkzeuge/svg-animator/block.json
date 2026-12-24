@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "physikalis/svg-animator",
+	"version": "0.1.0",
+	"title": "SVG-Animator",
+	"icon": "controls-play",
+	"description": "SVG-Grafiken mit Schlüsselbildern animieren: Position, Drehung, Skalierung, Farben, Verläufe, Morphen, Linie zeichnen, Bewegung entlang Pfad, Filter, Bewegungsgesetze und Stroboskop. Export als animiertes SVG, Lottie, MP4, GIF, APNG, WebP und PNG-Folge. Läuft vollständig im Browser.",
+	"keywords": [ "svg", "animation", "svgator", "lottie", "gif", "video", "schlüsselbild" ],
+	"attributes": {
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"category": "physikalis-werkzeuge",
+	"textdomain": "physikalis",
+	"editorScript": "physikalis-werkzeuge-editor",
+	"editorStyle": "physikalis-werkzeuge-editor",
+	"style": "file:./svg-animator.css",
+	"viewScript": "file:./svg-animator.js",
+	"render": "file:./render.php"
+}

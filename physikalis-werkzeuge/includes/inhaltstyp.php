@@ -34,6 +34,7 @@ function physikalis_werkzeug_registrieren() {
 				'menu_name'          => 'Online-Werkzeuge', /* WordPress hat schon „Werkzeuge“ */
 			),
 			'public'        => true,
+			'hierarchical'  => true, /* Unterwerkzeuge, z. B. Artikel zu einem Werkzeug: /werkzeuge/<werkzeug>/<artikel>/ */
 			'show_in_rest'  => true,
 			'menu_icon'     => 'dashicons-admin-tools',
 			'menu_position' => 6,
@@ -90,6 +91,22 @@ function physikalis_werkzeug_registrieren() {
 		register_post_meta( 'werkzeug', $schluessel, $args );
 	}
 
+	/* Gruppennamen in weiteren Sprachen (ohne Eintrag: deutscher Name) */
+	foreach ( array( 'physikalis_name_en', 'physikalis_name_es' ) as $schluessel ) {
+		register_term_meta(
+			'werkzeug_gruppe',
+			$schluessel,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'sanitize_text_field',
+				'auth_callback'     => $darf,
+			)
+		);
+	}
+
 	/* App-Ansicht: /werkzeuge/<name>/app/ */
 	add_rewrite_endpoint( 'app', EP_PERMALINK );
 
@@ -122,10 +139,10 @@ add_action(
 		}
 		$t = array();
 		$z = get_post_meta( $id, 'physikalis_zielgruppe', true );
-		if ( 'lehrkraefte' === $z ) {
-			$t[] = 'für Lehrkräfte';
+		if ( 'lehrer' === $z ) {
+			$t[] = 'für Lehrer';
 		} elseif ( 'schueler' === $z ) {
-			$t[] = 'für Schülerinnen und Schüler';
+			$t[] = 'für Schüler';
 		}
 		if ( get_post_meta( $id, 'physikalis_vollbild', true ) ) {
 			$t[] = 'Vollbild/App';
@@ -138,6 +155,60 @@ add_action(
 	10,
 	2
 );
+
+/**
+ * Sprache eines Werkzeugs bzw. der angezeigten Seite (mit Plugin „Physikalis – Sprachen“, sonst Deutsch).
+ *
+ * @param int|WP_Post|null $post Eintrag; null = angezeigte Seite.
+ * @return string de, en oder es.
+ */
+function physikalis_wz_sprache( $post = null ) {
+	if ( null === $post ) {
+		return function_exists( 'physikalis_aktuelle_sprache' ) ? physikalis_aktuelle_sprache() : 'de';
+	}
+	return function_exists( 'physikalis_sprache_von' ) ? physikalis_sprache_von( $post ) : 'de';
+}
+
+/**
+ * Feste Texte des Werkzeugbereichs in der Sprache der Seite.
+ *
+ * @param string $schluessel Textschlüssel.
+ * @param string $sprache    de, en oder es.
+ * @return string
+ */
+function physikalis_wz_text( $schluessel, $sprache = 'de' ) {
+	static $texte = array(
+		'alle_werkzeuge' => array( 'de' => '← Alle Werkzeuge', 'en' => '← All tools', 'es' => '← Todas las herramientas' ),
+		'vollbild'       => array( 'de' => 'Vollbild', 'en' => 'Full screen', 'es' => 'Pantalla completa' ),
+		'vollbild_ende'  => array( 'de' => 'Vollbild beenden', 'en' => 'Exit full screen', 'es' => 'Salir de pantalla completa' ),
+		'als_app'        => array( 'de' => 'Als App öffnen', 'en' => 'Open as app', 'es' => 'Abrir como app' ),
+		'app_schliessen' => array( 'de' => 'App-Ansicht schließen, zurück zur Seite', 'en' => 'Close app view, back to the page', 'es' => 'Cerrar la vista de app, volver a la página' ),
+		'alle'           => array( 'de' => 'Alle', 'en' => 'All', 'es' => 'Todas' ),
+		'filter'         => array( 'de' => 'Werkzeuge nach Gruppe filtern', 'en' => 'Filter tools by group', 'es' => 'Filtrar herramientas por grupo' ),
+		'fuer_lehrer'    => array( 'de' => 'für Lehrer', 'en' => 'for teachers', 'es' => 'para profesores' ),
+		'fuer_schueler'  => array( 'de' => 'für Schüler', 'en' => 'for students', 'es' => 'para alumnos' ),
+		'bald'           => array( 'de' => 'in Vorbereitung', 'en' => 'coming soon', 'es' => 'en preparación' ),
+		'entwurf'        => array( 'de' => 'Entwurf', 'en' => 'Draft', 'es' => 'Borrador' ),
+	);
+	return $texte[ $schluessel ][ $sprache ] ?? $texte[ $schluessel ]['de'] ?? $schluessel;
+}
+
+/**
+ * Name einer Werkzeuggruppe in einer Sprache.
+ *
+ * @param WP_Term $term    Gruppe.
+ * @param string  $sprache de, en oder es.
+ * @return string
+ */
+function physikalis_wz_gruppenname( $term, $sprache ) {
+	if ( 'de' !== $sprache ) {
+		$name = (string) get_term_meta( $term->term_id, 'physikalis_name_' . $sprache, true );
+		if ( '' !== $name ) {
+			return $name;
+		}
+	}
+	return $term->name;
+}
 
 /**
  * Kleine, selbst gezeichnete Symbole für Karten (24 × 24, Strich).
@@ -166,5 +237,6 @@ function physikalis_werkzeug_symbole() {
 		'film'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
 		'rechner'  => '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
 		'stift'    => '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M14 7l3 3"/>',
+		'schloss'  => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 	);
 }

@@ -67,7 +67,7 @@ add_action(
 							'name'             => $titel . ' – Physikalis',
 							'short_name'       => $titel,
 							'description'      => wp_strip_all_tags( get_the_excerpt( $post ) ),
-							'lang'             => 'de',
+							'lang'             => physikalis_wz_sprache( $post ),
 							'start_url'        => $start,
 							'scope'            => $start,
 							'display'          => 'standalone',

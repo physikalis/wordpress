@@ -39,7 +39,7 @@ wp_enqueue_style( 'physikalis-werkzeuge' );
 <?php wp_head(); ?>
 </head>
 <body class="ph-app">
-<a class="ph-app-zurueck" href="<?php echo esc_url( 'publish' === $werkzeug->post_status ? get_permalink( $werkzeug ) : get_preview_post_link( $werkzeug ) ); ?>" aria-label="App-Ansicht schließen, zurück zur Seite <?php echo esc_attr( $titel ); ?>">×</a>
+<a class="ph-app-zurueck" href="<?php echo esc_url( 'publish' === $werkzeug->post_status ? get_permalink( $werkzeug ) : get_preview_post_link( $werkzeug ) ); ?>" aria-label="<?php echo esc_attr( physikalis_wz_text( 'app_schliessen', physikalis_wz_sprache( $werkzeug ) ) . ' ' . $titel ); ?>">×</a>
 <main class="ph-app-flaeche">
 <?php echo $inhalt; // phpcs:ignore WordPress.Security.EscapeOutput -- gerenderte Blöcke ?>
 </main>

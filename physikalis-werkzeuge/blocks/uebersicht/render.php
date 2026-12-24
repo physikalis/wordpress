@@ -10,16 +10,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$darf      = current_user_can( 'edit_posts' );
-$werkzeuge = get_posts(
-	array(
-		'post_type'      => 'werkzeug',
-		'post_status'    => $darf ? array( 'publish', 'draft', 'pending', 'future' ) : 'publish',
-		'posts_per_page' => 200,
-		'orderby'        => array(
-			'menu_order' => 'ASC',
-			'title'      => 'ASC',
+$darf    = current_user_can( 'edit_posts' );
+$seite   = (int) ( $block->context['postId'] ?? 0 );
+$sprache = $seite ? physikalis_wz_sprache( $seite ) : physikalis_wz_sprache();
+/* Nur Werkzeuge der obersten Ebene (Unterwerkzeuge wie Artikel stehen beim Werkzeug) und nur in der Sprache der Seite. */
+$werkzeuge = array_values(
+	array_filter(
+		get_posts(
+			array(
+				'post_type'      => 'werkzeug',
+				'post_status'    => $darf ? array( 'publish', 'draft', 'pending', 'future' ) : 'publish',
+				'post_parent'    => 0,
+				'posts_per_page' => 200,
+				'orderby'        => array(
+					'menu_order' => 'ASC',
+					'title'      => 'ASC',
+				),
+			)
 		),
+		static function ( $w ) use ( $sprache ) {
+			return physikalis_wz_sprache( $w ) === $sprache;
+		}
 	)
 );
 
@@ -38,21 +49,21 @@ foreach ( $werkzeuge as $w ) {
 }
 uasort(
 	$gruppen,
-	static function ( $a, $b ) {
-		return strcoll( $a->name, $b->name );
+	static function ( $a, $b ) use ( $sprache ) {
+		return strcoll( physikalis_wz_gruppenname( $a, $sprache ), physikalis_wz_gruppenname( $b, $sprache ) );
 	}
 );
 $zielgruppen = array(
-	'lehrkraefte' => 'für Lehrkräfte',
-	'schueler'    => 'für Schülerinnen und Schüler',
+	'lehrer'   => physikalis_wz_text( 'fuer_lehrer', $sprache ),
+	'schueler' => physikalis_wz_text( 'fuer_schueler', $sprache ),
 );
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'ph-werkzeuge-block' ) ); ?>>
 	<?php if ( ! empty( $attributes['filter'] ) && count( $gruppen ) > 1 ) : ?>
-		<div class="ph-wz-filter" role="group" aria-label="Werkzeuge nach Gruppe filtern">
-			<button type="button" aria-pressed="true" data-gruppe="">Alle</button>
+		<div class="ph-wz-filter" role="group" aria-label="<?php echo esc_attr( physikalis_wz_text( 'filter', $sprache ) ); ?>">
+			<button type="button" aria-pressed="true" data-gruppe=""><?php echo esc_html( physikalis_wz_text( 'alle', $sprache ) ); ?></button>
 			<?php foreach ( $gruppen as $t ) : ?>
-				<button type="button" aria-pressed="false" data-gruppe="<?php echo esc_attr( $t->slug ); ?>"><?php echo esc_html( $t->name ); ?></button>
+				<button type="button" aria-pressed="false" data-gruppe="<?php echo esc_attr( $t->slug ); ?>"><?php echo esc_html( physikalis_wz_gruppenname( $t, $sprache ) ); ?></button>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
@@ -81,10 +92,10 @@ $zielgruppen = array(
 							<span class="ph-werkzeug-marke ph-marke-ziel"><?php echo esc_html( $ziel ); ?></span>
 						<?php endif; ?>
 						<?php if ( $bald ) : ?>
-							<span class="ph-werkzeug-marke">in Vorbereitung</span>
+							<span class="ph-werkzeug-marke"><?php echo esc_html( physikalis_wz_text( 'bald', $sprache ) ); ?></span>
 						<?php endif; ?>
 						<?php if ( $entwurf ) : ?>
-							<span class="ph-werkzeug-marke ph-marke-entwurf">Entwurf</span>
+							<span class="ph-werkzeug-marke ph-marke-entwurf"><?php echo esc_html( physikalis_wz_text( 'entwurf', $sprache ) ); ?></span>
 						<?php endif; ?>
 					</span>
 				<?php endif; ?>

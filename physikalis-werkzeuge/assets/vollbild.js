@@ -31,17 +31,21 @@
 			location.href = app;
 		}
 	} );
+	function text( k, art ) {
+		return k.getAttribute( 'data-text-' + art ) || ( 'an' === art ? 'Vollbild' : 'Vollbild beenden' );
+	}
 	function wechsel() {
 		var el = aktiv();
+		var erster = document.querySelector( '.ph-wz-vollbild' );
 		document.querySelectorAll( '.ph-wz-vollbild' ).forEach( function ( k ) {
-			k.textContent = el ? 'Vollbild beenden' : 'Vollbild';
+			k.textContent = text( k, el ? 'aus' : 'an' );
 		} );
 		var ende = document.querySelector( '.ph-wz-vollbild-ende' );
 		if ( el && ! ende ) {
 			ende = document.createElement( 'button' );
 			ende.type = 'button';
 			ende.className = 'ph-wz-vollbild-ende';
-			ende.setAttribute( 'aria-label', 'Vollbild beenden' );
+			ende.setAttribute( 'aria-label', erster ? text( erster, 'aus' ) : 'Vollbild beenden' );
 			ende.textContent = '×';
 			el.appendChild( ende );
 		} else if ( ! el && ende ) {
