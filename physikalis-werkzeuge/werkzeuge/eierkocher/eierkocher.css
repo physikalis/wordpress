@@ -1,0 +1,17 @@
+/* Physikalis-Werkzeug „Galil-Ei“ (Eieruhr). GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de) */
+.ph-ei { max-width: 46rem; margin-inline: auto; color: var(--wp--preset--color--tinte, #2B2B2B); }
+.ph-ei-hinweis { border-left: 6px solid var(--wp--preset--color--physalis, #E8741E); background: #FFF4E6; padding: .8rem 1.1rem; border-radius: 6px; margin-bottom: 1.2rem; }
+.ph-ei-hinweis h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.ph-ei-hinweis p { margin: .3rem 0; }
+.ph-ei-app { width: 100%; max-width: 600px; margin-inline: auto; }
+.ph-ei-rahmen { display: block; width: 100%; height: min(92vh, 920px); height: min(92dvh, 920px); min-height: 560px; border: 0; border-radius: 12px; background: #FBF8F1; box-shadow: 0 1px 6px rgba(0, 0, 0, .12); }
+
+/* Vollbild: App füllt die ganze Fläche */
+.ph-ei-app:fullscreen { max-width: none; background: #FBF8F1; }
+.ph-ei-app:fullscreen .ph-ei-rahmen { height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
+
+/* App-Ansicht (/app/, „Zum Home-Bildschirm“): nur die App, ohne Hinweis */
+body.ph-app .ph-ei { max-width: none; margin: 0; }
+body.ph-app .ph-ei-hinweis { display: none; }
+body.ph-app .ph-ei-app { max-width: none; }
+body.ph-app .ph-ei-rahmen { height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }

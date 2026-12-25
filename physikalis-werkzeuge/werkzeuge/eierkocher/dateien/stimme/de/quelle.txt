@@ -1,0 +1,3 @@
+Stimme: Gemini-TTS (Fola), Variante de, Opus 24 kbit/s, erzeugt mit tool/ansagen_vertonen.py aus assets/texte/ansagen_de.json.
+KI-erzeugt (Google Gemini); die Dateien tragen ein unhörbares SynthID-Wasserzeichen.
+Gemini liefert dazu einen C2PA-Herkunftsnachweis; er liegt als <name>.c2pa bei den Rohaufnahmen (_tools/gemini/aufnahmen/<variante>/), ein Hinweis steht im Kommentar jeder Ogg-Datei.

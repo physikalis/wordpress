@@ -34,12 +34,14 @@
 	padding: .4rem 0;
 	list-style: none;
 	min-width: 15rem;
+	max-width: calc(100vw - 1rem);
 	background: var(--wp--preset--color--tafel, #2F3B35);
 	color: var(--wp--preset--color--kreide, #F3F1E7);
 	border: 1px solid rgba(255, 255, 255, .18);
 	border-radius: 10px;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
 }
+.ph-sprachen-menue.ph-sprachen-links { right: auto; left: 0; }
 .ph-sprachen-menue li > a,
 .ph-sprachen-menue li > span {
 	display: flex;

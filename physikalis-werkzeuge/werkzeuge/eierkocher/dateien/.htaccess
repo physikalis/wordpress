@@ -1,0 +1,3 @@
+# WebAssembly mit richtigem Typ ausliefern (schneller Start)
+AddType application/wasm .wasm
+

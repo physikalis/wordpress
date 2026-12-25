@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Galil-Ei</title>
+<meta name="description" content="Galil-Ei">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF7E3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Galil-Ei">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #FFF7E3; overflow: hidden; overscroll-behavior: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #rahmen { position: fixed; inset: 0; display: flex; justify-content: center; align-items: stretch; }
+  /* Wie ein Telefon im Hochformat; auf dem iPad im Querformat bleibt die App lesbar in der Mitte. */
+  /* !important: Slint/winit setzt beim Start eine feste Größe in den style der Leinwand; die Seite
+     soll aber immer das ganze Fenster füllen (winit meldet die neue Größe an die App). */
+  canvas#canvas { width: min(100vw, 600px) !important; height: 100vh !important; height: 100dvh !important;
+                  display: block; outline: none; touch-action: none; }
+  #laden { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           font: 17px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; color: #5b4a1e; background: #FFF7E3; text-align: center; padding: 24px; }
+  #laden img { width: 96px; height: 96px; margin-bottom: 16px; }
+  #laden.fehler { color: #8a1c1c; }
+</style>
+</head>
+<body>
+<div id="rahmen"><canvas id="canvas" tabindex="0"></canvas></div>
+<div id="laden"><img src="icon.png" alt=""><div id="ladetext"></div></div>
+<!-- Ohne JavaScript ist die Sprache der Seite unbekannt: nur sprachfreie Fachwörter. -->
+<noscript><p style="padding:24px">⚠ JavaScript · WebAssembly</p></noscript>
+<script type="module">
+  import init, { galil_post } from "./pkg/galil_ei.js";
+  const laden = document.getElementById("laden");
+  const text = document.getElementById("ladetext");
+  // Sprache wie die App (web/bruecke.js): zuerst die der Seite (?sprache=de|en|es),
+  // sonst die in der App gewählte, sonst die des Browsers; die App kennt de, en, es.
+  function seitenSprache() {
+    const p = new URL(location.href).searchParams.get("sprache");
+    if (p) return p;
+    try {
+      const w = JSON.parse(localStorage.getItem("galil-ei/einstellungen.json") || "{}").settings_app_language_v1;
+      if (w) return w;
+    } catch (e) {}
+    return (navigator.languages && navigator.languages[0]) || navigator.language || "de";
+  }
+  const roh = seitenSprache().toLowerCase().slice(0, 2);
+  const sprache = ["de", "en", "es"].includes(roh) ? roh : "en";
+  const T = {
+    de: { titel: "Galil-Ei – Eieruhr", laden: "Galil-Ei wird geladen …", fehler: "Galil-Ei konnte nicht starten: " },
+    en: { titel: "Galil-Ei – Egg timer", laden: "Loading Galil-Ei …", fehler: "Galil-Ei could not start: " },
+    es: { titel: "Galil-Ei – Temporizador de huevos", laden: "Cargando Galil-Ei …", fehler: "Galil-Ei no pudo iniciar: " },
+  }[sprache];
+  document.documentElement.lang = sprache;
+  document.title = T.titel;
+  document.querySelector('meta[name="description"]').content = T.titel;
+  text.textContent = T.laden;
+  function fertig() {
+    window.galilPost = galil_post;
+    if (window.galilBereit) window.galilBereit();
+    laden.remove();
+  }
+  // Die Oberfläche (Slint/winit) übernimmt die Ereignisschleife des Browsers und beendet
+  // den Start mit einer Ausnahme „Using exceptions for control flow“. Das ist kein Fehler.
+  init().then(fertig, (e) => {
+    if (String(e && e.message || e).includes("control flow")) return fertig();
+    console.error(e);
+    laden.classList.add("fehler");
+    text.textContent = T.fehler + e;
+  });
+</script>
+</body>
+</html>

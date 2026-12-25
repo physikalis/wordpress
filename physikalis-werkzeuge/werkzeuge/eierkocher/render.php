@@ -1,0 +1,60 @@
+<?php
+/**
+ * Galil-Ei (Eieruhr) als Browser-App. Die App selbst (WebAssembly, Stimmen, Töne)
+ * liegt unverändert in dateien/ und wird per iframe eingebettet; die Sprache der
+ * Seite geht als ?sprache= an die App. Darüber ein kurzer Hinweis, was im Browser
+ * anders ist als in der Android-App (in der App-Ansicht ausgeblendet).
+ *
+ * @package physikalis
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$ph_ei_l = function_exists( 'physikalis_wz_sprache' ) ? physikalis_wz_sprache() : 'de';
+$ph_ei_l = in_array( $ph_ei_l, array( 'de', 'en', 'es' ), true ) ? $ph_ei_l : 'de';
+$ph_ei_v = file_exists( __DIR__ . '/dateien/VERSION.txt' ) ? trim( (string) file_get_contents( __DIR__ . '/dateien/VERSION.txt' ) ) : PHYSIKALIS_WERKZEUGE_VERSION; // phpcs:ignore WordPress.WP.AlternativeFunctions
+$ph_ei_src = add_query_arg(
+	array(
+		'sprache' => $ph_ei_l,
+		'v'       => rawurlencode( $ph_ei_v ),
+	),
+	plugins_url( 'dateien/index.html', __FILE__ )
+);
+
+/* ENTWURF – Texte vor dem Freischalten vom Autor freigeben lassen */
+$ph_ei_t = array(
+	'de' => array(
+		'titel'  => 'Gut zu wissen',
+		'p1'     => '<strong>Lass diese Seite geöffnet und den Bildschirm eingeschaltet</strong>, solange die Eier kochen. Im Hintergrund oder bei gesperrtem Bildschirm kann der Browser nicht wecken.',
+		'p2'     => 'Gegenüber der Android-App fehlen im Browser: eigene Aufnahmen, Sprachpakete und der Import eigener Motive. Die App gibt es hier auf Deutsch, Englisch und Spanisch.',
+		'rahmen' => 'Eieruhr Galil-Ei',
+		'ohne'   => 'Die Eieruhr braucht JavaScript und WebAssembly. Sie läuft vollständig in deinem Browser.',
+	),
+	'en' => array(
+		'titel'  => 'Good to know',
+		'p1'     => '<strong>Keep this page open and the screen on</strong> while the eggs are cooking. In the background or with the screen locked, the browser cannot sound the alarm.',
+		'p2'     => 'Compared with the Android app, the browser version does not offer your own recordings, language packs or importing your own designs. Here the app is available in German, English and Spanish.',
+		'rahmen' => 'Galil-Ei egg timer',
+		'ohne'   => 'The egg timer needs JavaScript and WebAssembly. It runs entirely in your browser.',
+	),
+	'es' => array(
+		'titel'  => 'Bueno saberlo',
+		'p1'     => '<strong>Deja esta página abierta y la pantalla encendida</strong> mientras se cocinan los huevos. En segundo plano o con la pantalla bloqueada, el navegador no puede hacer sonar la alarma.',
+		'p2'     => 'A diferencia de la app para Android, en el navegador no hay grabaciones propias, paquetes de idioma ni importación de motivos propios. Aquí la app está disponible en alemán, inglés y español.',
+		'rahmen' => 'Temporizador de huevos Galil-Ei',
+		'ohne'   => 'El temporizador necesita JavaScript y WebAssembly. Funciona completamente en tu navegador.',
+	),
+);
+$ph_ei = $ph_ei_t[ $ph_ei_l ];
+?>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'ph-ei' ) ); ?>>
+	<aside class="ph-ei-hinweis">
+		<h2><?php echo esc_html( $ph_ei['titel'] ); ?></h2>
+		<p><?php echo wp_kses( $ph_ei['p1'], array( 'strong' => array() ) ); ?></p>
+		<p><?php echo esc_html( $ph_ei['p2'] ); ?></p>
+	</aside>
+	<div class="ph-ei-app" data-werkzeug="eierkocher">
+		<iframe class="ph-ei-rahmen" src="<?php echo esc_url( $ph_ei_src ); ?>" title="<?php echo esc_attr( $ph_ei['rahmen'] ); ?>" allow="geolocation; screen-wake-lock; autoplay; fullscreen" allowfullscreen loading="eager" referrerpolicy="same-origin"></iframe>
+		<noscript><p><?php echo esc_html( $ph_ei['ohne'] ); ?></p></noscript>
+	</div>
+</div>

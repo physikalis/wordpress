@@ -57,3 +57,7 @@ Das Werkzeug verlinkt als Tipp auf den kostenlosen, datenschutzfreundlichen QR-C
 ## Cardfold Leser
 
 werkzeuge/cardfold-leser/dateien/ enthält den fertig gebauten Cardfold Leser (GPL-3.0-or-later, © 2026 Physikalis). Er ist aus Rust nach WebAssembly übersetzt; die Lizenzen aller darin enthaltenen Bibliotheken (MIT, Apache-2.0, BSD-3-Clause, Zlib, Unicode-3.0) und Schriften (Manrope: SIL OFL 1.1; Material Icons: Apache-2.0; Kredit: CC0) stehen in werkzeuge/cardfold-leser/dateien/LIZENZEN.txt.
+
+## Galil-Ei (Eieruhr)
+
+werkzeuge/eierkocher/dateien/ enthält die fertig gebaute Browser-Fassung der Eieruhr Galil-Ei (© 2026 Physikalis), aus Rust nach WebAssembly übersetzt und unverändert übernommen; die Seite bettet sie per iframe ein. Eigener Code GPL-3.0-or-later; weil die Oberflächenbibliothek Slint unter GPL-3.0-only genutzt wird, gilt für die gebaute App als Ganzes GPL-3.0-only. Herkunft und Lizenzen aller Bestandteile (Bibliotheken, Stimmen, Töne, Schriften) stehen in werkzeuge/eierkocher/dateien/LIZENZEN.txt, der Lizenztext in dateien/LICENSE.
