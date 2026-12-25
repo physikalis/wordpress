@@ -8,3 +8,5 @@
 *.wav binary
 *.jpg binary
 *.ico binary
+# Fertige App-Dateien (Builds, signierte Prüfsummen) bytegenau speichern
+**/dateien/** -text
