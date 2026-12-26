@@ -13,12 +13,12 @@ defined( 'ABSPATH' ) || exit;
 $ph_ei_l = function_exists( 'physikalis_wz_sprache' ) ? physikalis_wz_sprache() : 'de';
 $ph_ei_l = in_array( $ph_ei_l, array( 'de', 'en', 'es' ), true ) ? $ph_ei_l : 'de';
 $ph_ei_v = file_exists( __DIR__ . '/dateien/VERSION.txt' ) ? trim( (string) file_get_contents( __DIR__ . '/dateien/VERSION.txt' ) ) : PHYSIKALIS_WERKZEUGE_VERSION; // phpcs:ignore WordPress.WP.AlternativeFunctions
-$ph_ei_src = add_query_arg(
-	array(
-		'sprache' => $ph_ei_l,
-		'v'       => rawurlencode( $ph_ei_v ),
-	),
-	plugins_url( 'dateien/index.html', __FILE__ )
+/* Versionierter Pfad (dateien/.htaccess leitet v-<Version>/ auf dateien/ um): jede App-Fassung
+   hat eigene Adressen für HTML, JS, WASM und Töne, kein Browser mischt alte Teile aus dem Cache. */
+$ph_ei_pfad = 'v-' . preg_replace( '/[^A-Za-z0-9._-]/', '-', $ph_ei_v );
+$ph_ei_src  = add_query_arg(
+	array( 'sprache' => $ph_ei_l ),
+	plugins_url( 'dateien/' . $ph_ei_pfad . '/index.html', __FILE__ )
 );
 
 /* ENTWURF – Texte vor dem Freischalten vom Autor freigeben lassen */

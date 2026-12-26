@@ -1,3 +1,19 @@
+
 # WebAssembly mit richtigem Typ ausliefern (schneller Start)
 AddType application/wasm .wasm
 
+# Versionierte Adressen: render.php bettet die App als dateien/v-<Version>/index.html ein.
+# Jede neue App-Fassung bekommt so neue Adressen für alle Dateien (HTML, JS, WASM, Töne),
+# kein Browser mischt alte und neue Teile aus seinem Cache.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{REQUEST_URI} ^(.*/)v-[A-Za-z0-9._-]+/(.*)$
+	RewriteRule ^v-[A-Za-z0-9._-]+/ %1%2 [L]
+</IfModule>
+
+# Programmteile immer beim Server nachfragen (304, wenn unverändert).
+<IfModule mod_headers.c>
+	<FilesMatch "\.(html|js|wasm|json|txt)$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+</IfModule>
