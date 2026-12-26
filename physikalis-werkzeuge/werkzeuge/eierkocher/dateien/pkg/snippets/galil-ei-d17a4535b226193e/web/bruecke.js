@@ -282,6 +282,8 @@ function hoehe() {
     navigator.permissions.query({ name: "geolocation" }).then((s) => { if (s.state === "denied") melden(""); }, () => {});
   }
   navigator.geolocation.getCurrentPosition(
+    // Nur GPS-Höhe (wie Android, seine Wahl 25.12.2026). Safari auf dem iPhone gibt sie weiter,
+    // sobald iOS eine Höhengenauigkeit hat; ohne Höhe fragt die App wie bisher von Hand.
     (p) => melden(p.coords.altitude == null ? "" : String(p.coords.altitude)),
     () => melden(""),
     { enableHighAccuracy: true, timeout: 20000, maximumAge: 600000 },
@@ -332,6 +334,9 @@ export function galil_cmd(name, arg) {
     case "wake": wach(arg === "1"); return "";
     case "vibrate": try { navigator.vibrate && navigator.vibrate(arg === "heavy" ? 30 : 10); } catch (e) {} return "";
     case "altitude": hoehe(); return "";
+    // Beim App-Start: Standort gleich erfragen und die Höhe holen (wie Android, sein Wunsch
+    // 12.12.2026); „ort“ fehlt, wenn die Höhe fest eingestellt ist.
+    case "requestPermissions": if (arg === "ort") hoehe(); return "";
     case "playTone": glocke(); return "";
     case "stopTone": tonStoppen(); return "";
     case "hasSystemPicker": return "0";
@@ -356,7 +361,6 @@ export function galil_cmd(name, arg) {
     case "schedule":
     case "fg":
     case "channels":
-    case "requestPermissions":
     case "requestMic":
     case "playFile":
     case "pickTone":
