@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Physikalis – Werkzeuge
  * Description:       Eigener Bereich „Werkzeuge“ (Inhaltstyp mit Gruppen) für Werkzeuge, die vollständig im Browser laufen, mit Übersicht, Vollbild und App-Ansicht. Erstes Werkzeug: QR-Code-Generator.
- * Version:           0.7.3
+ * Version:           0.7.4
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Physikalis
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PHYSIKALIS_WERKZEUGE_VERSION', '0.7.3' );
+define( 'PHYSIKALIS_WERKZEUGE_VERSION', '0.7.4' );
 define( 'PHYSIKALIS_WERKZEUGE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PHYSIKALIS_WERKZEUGE_URL', plugin_dir_url( __FILE__ ) );
 
