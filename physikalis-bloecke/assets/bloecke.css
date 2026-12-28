@@ -211,7 +211,7 @@
 .ph-reihe-liste li::before { content: counter(baustein); flex: 0 0 1.7em; height: 1.7em; line-height: 1.7em; border-radius: 50%; background: var(--ph-linie); text-align: center; font-size: .8em; font-weight: 700; }
 .ph-reihe-liste li.ph-aktuell { background: var(--ph-lampion); }
 .ph-reihe-liste li.ph-aktuell::before { background: var(--ph-akzent-text); color: #fff; }
-.ph-reihe-liste a { color: var(--ph-tinte); text-decoration: none; }
+.ph-reihe-liste a { color: var(--ph-tinte); text-decoration: none; min-width: 0; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .ph-reihe-liste a:hover, .ph-reihe-liste a:focus-visible { text-decoration: underline; }
 .ph-reihe-liste .ph-aktuell a { font-weight: 700; }
 .ph-reihe-liste .ph-moodle { margin: .75rem 0 0; }
