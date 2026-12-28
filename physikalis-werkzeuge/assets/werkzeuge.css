@@ -68,7 +68,7 @@ a.ph-werkzeug:focus-visible { outline: 3px solid var(--wp--preset--color--physal
 .ph-wz-appdialog::backdrop { background: rgba(0, 0, 0, .5); }
 .ph-wz-appdialog-inhalt { padding: 1.25rem 1.4rem; }
 .ph-wz-appdialog-inhalt p { margin: 0 0 .9rem; }
-.ph-wz-appdialog-inhalt ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+.ph-wz-appdialog-inhalt ol, .ph-wz-appdialog-inhalt ul { margin: 0 0 1rem; padding-left: 1.4rem; }
 .ph-wz-appdialog-inhalt li { margin: .5rem 0; }
 .ph-wz-appdialog-inhalt li svg { vertical-align: -.3em; color: #0A7AFF; }
 .ph-wz-appdialog-inhalt .ph-wz-appdialog-titel { display: flex; align-items: center; gap: .8rem; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }

@@ -49,7 +49,25 @@ if ( $eltern ) {
 					<li><?php echo esc_html( physikalis_wz_text( 'app_ios_3', $sprache ) ); ?></li>
 				</ol>
 				<p data-system="android" hidden><?php echo esc_html( physikalis_wz_text( 'app_android', $sprache ) ); ?></p>
-				<p data-system="sonst" hidden><?php echo esc_html( physikalis_wz_text( 'app_sonst', $sprache ) ); ?></p>
+				<ol data-system="firefox-ios" hidden>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ffios_1', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ffios_2', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ios_3', $sprache ) ); ?></li>
+				</ol>
+				<ol data-system="firefox-android" hidden>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ffandroid_1', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ffandroid_2', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ffandroid_3', $sprache ) ); ?></li>
+				</ol>
+				<ol data-system="firefox" hidden>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ffpc_1', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ffpc_2', $sprache ) ); ?></li>
+				</ol>
+				<ul data-system="sonst" hidden>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_sonst_ff', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_sonst_ch', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_sonst_sa', $sprache ) ); ?></li>
+				</ul>
 				<p class="ph-wz-appdialog-fuss">
 					<button type="button" class="ph-wz-appdialog-zu"><?php echo esc_html( physikalis_wz_text( 'schliessen', $sprache ) ); ?></button>
 					<a href="<?php echo esc_url( physikalis_app_adresse( $id ) ); ?>"><?php echo esc_html( physikalis_wz_text( 'app_browser', $sprache ) ); ?></a>
