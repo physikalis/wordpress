@@ -21,7 +21,7 @@ $ph_ei_src  = add_query_arg(
 	plugins_url( 'dateien/' . $ph_ei_pfad . '/index.html', __FILE__ )
 );
 
-/* App-Ansicht: ohne Internet startbar (sw.js, offline.js). Gespeichert werden nur Programm, Töne und die Stimmen dieser Sprache. */
+/* App-Ansicht: ohne Internet startbar (assets/offline.js). Gespeichert werden nur Programm, Töne und die Stimmen dieser Sprache. */
 if ( function_exists( 'physikalis_ist_app_ansicht' ) && physikalis_ist_app_ansicht() ) {
 	$ph_ei_ordner  = __DIR__ . '/dateien/';
 	$ph_ei_basis   = plugins_url( 'dateien/', __FILE__ );
@@ -33,17 +33,20 @@ if ( function_exists( 'physikalis_ist_app_ansicht' ) && physikalis_ist_app_ansic
 			$ph_ei_dateien[] = $ph_ei_basis . $ph_ei_pfad . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $ph_ei_rel ) ) );
 		}
 	}
-	wp_enqueue_script( 'physikalis-eierkocher-offline', plugins_url( 'offline.js', __FILE__ ), array(), PHYSIKALIS_WERKZEUGE_VERSION, array( 'in_footer' => true ) );
-	wp_add_inline_script(
-		'physikalis-eierkocher-offline',
-		'window.physikalisOffline = ' . wp_json_encode(
-			array(
-				'sw'      => home_url( '/?physikalis_sw=eierkocher', 'relative' ),
-				'bereich' => wp_parse_url( $ph_ei_basis, PHP_URL_PATH ),
-				'dateien' => $ph_ei_dateien,
-			)
-		) . ';',
-		'before'
+	add_filter(
+		'physikalis_app_fassung',
+		static function ( $fassung ) use ( $ph_ei_pfad ) {
+			return $ph_ei_pfad . '-' . $fassung;
+		}
+	);
+	add_filter(
+		'physikalis_offline',
+		static function ( $daten ) use ( $ph_ei_dateien, $ph_ei_basis ) {
+			$daten['dateien']  = $ph_ei_dateien;
+			$daten['bereiche'] = array( wp_parse_url( $ph_ei_basis, PHP_URL_PATH ) ); // die App läuft in einem iframe
+			$daten['timer']    = 'galil-ei/stand.json'; // bei laufendem Timer nie neu laden
+			return $daten;
+		}
 	);
 }
 

@@ -1,34 +1,45 @@
 /*!
- * Galil-Ei als Web-App: ohne Internet startbar, mit Internet immer aktuell. Nur in der App-Ansicht (/…/app/).
+ * Werkzeuge als Web-App: ohne Internet startbar, mit Internet immer aktuell. Nur in der App-Ansicht (/…/app/).
+ * Einstellungen je Werkzeug: window.physikalisOffline (includes/app.php, Filter physikalis_offline).
  * GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de)
  */
 ( function () {
 	'use strict';
 	var d = window.physikalisOffline;
-	var rahmen = document.querySelector( '.ph-ei-rahmen' );
-	if ( ! d || ! rahmen || ! ( 'serviceWorker' in navigator ) || ! window.caches ) {
+	if ( ! d || ! ( 'serviceWorker' in navigator ) || ! window.caches ) {
 		return;
 	}
 	var pfad = location.pathname;
-	var reihe = 'galil-ei|' + pfad + '|'; // Speicher dieser Seite, dahinter die Fassung
-	var fassung = ( rahmen.src.match( /\/dateien\/(v-[^/]+)\// ) || [] )[ 1 ];
+	var reihe = 'ph-app|' + pfad + '|'; // Speicher dieser Seite, dahinter die Fassung
+	var fassung = d.fassung;
 	var geprueft = 0;
+	var benutzt = false; // seit dem Laden etwas eingegeben oder angetippt?
 
-	navigator.serviceWorker.register( d.sw, { scope: pfad } ).catch( leise );
-	navigator.serviceWorker.register( d.sw, { scope: d.bereich } ).catch( leise );
+	[ pfad ].concat( d.bereiche ).forEach( function ( bereich ) {
+		navigator.serviceWorker.register( d.sw, { scope: bereich } ).catch( leise );
+	} );
+	[ 'pointerdown', 'keydown', 'drop' ].forEach( function ( art ) {
+		document.addEventListener( art, function () {
+			benutzt = true;
+		}, { capture: true, passive: true } );
+	} );
 
 	function leise() {} // z. B. privates Fenster: dann läuft die App wie bisher nur mit Internet
 
-	function laeuft() { // Timer oder Abkühlzeit aktiv?
+	/* Würde Neuladen etwas zerstören? Eieruhr: laufender Timer; sonst: jede begonnene Arbeit. */
+	function stoert() {
+		if ( ! d.timer ) {
+			return benutzt;
+		}
 		try {
-			var s = ( JSON.parse( localStorage.getItem( 'galil-ei/stand.json' ) || '{}' ).stand ) || {};
+			var s = ( JSON.parse( localStorage.getItem( d.timer ) || '{}' ).stand ) || {};
 			return !! ( s.sitzung || s.abk_ende );
 		} catch ( e ) {
 			return false;
 		}
 	}
 
-	function endung() { // wie in der App (web/bruecke.js)
+	function endung() { // wie in der Galil-Ei-App (web/bruecke.js)
 		var a = document.createElement( 'audio' );
 		if ( a.canPlayType( 'audio/ogg; codecs="opus"' ) ) {
 			return 'ogg';
@@ -43,7 +54,7 @@
 		} );
 		performance.getEntriesByType( 'resource' ).forEach( function ( r ) {
 			var u = new URL( r.name );
-			if ( u.origin === location.origin && /\.(css|js|woff2?|png|svg|jpe?g|webp)$/.test( u.pathname ) ) {
+			if ( u.origin === location.origin && /\.(css|js|json|woff2?|png|svg|jpe?g|webp)$/.test( u.pathname ) ) {
 				liste.push( u.href );
 			}
 		} );
@@ -65,7 +76,8 @@
 		async function holen() {
 			while ( offen.length ) {
 				var u = offen.shift();
-				var a = await fetch( u );
+				var fest = /[?&]ver=|\/v-/.test( u ); // Adresse mit Fassung: Inhalt ändert sich nie
+				var a = ( fest && await caches.match( u ) ) || await fetch( u, fest ? {} : { cache: 'no-store' } );
 				if ( 200 !== a.status ) {
 					throw new Error( a.status + ' ' + u );
 				}
@@ -76,7 +88,7 @@
 		// Erst jetzt ist alles da: Seite ablegen, dann Altes entfernen.
 		await c.put( pfad, new Response( html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } } ) );
 		for ( var n of await caches.keys() ) {
-			if ( 0 === n.indexOf( reihe ) && n !== name ) {
+			if ( n.indexOf( '|' + pfad + '|' ) > 0 && n !== name ) {
 				await caches.delete( n );
 			}
 		}
@@ -99,16 +111,16 @@
 			return;
 		}
 		var html = await a.text();
-		var neu = ( html.match( /\/dateien\/(v-[^/"']+)\// ) || [] )[ 1 ];
+		var neu = ( html.match( /<meta name="ph-fassung" content="([^"]+)"/ ) || [] )[ 1 ];
 		if ( ! neu ) {
 			return;
 		}
 		if ( neu !== fassung ) {
-			// Neue Fassung: laden, aber nie einen laufenden Timer stören und je Fassung nur einmal versuchen.
-			if ( laeuft() ) {
+			// Neue Fassung: laden, aber nie einen laufenden Timer oder begonnene Arbeit stören und je Fassung nur einmal versuchen.
+			if ( stoert() ) {
 				geprueft = 0;
-			} else if ( sessionStorage.getItem( 'galil-ei-neu' ) !== neu ) {
-				sessionStorage.setItem( 'galil-ei-neu', neu );
+			} else if ( sessionStorage.getItem( 'ph-app-neu' ) !== neu ) {
+				sessionStorage.setItem( 'ph-app-neu', neu );
 				location.reload();
 			}
 			return;

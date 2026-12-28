@@ -48,6 +48,25 @@ add_filter(
 );
 
 /**
+ * Ordnername des Werkzeugs, das in einem Beitrag steckt (erster Block aus werkzeuge/).
+ *
+ * @param int|WP_Post $post Werkzeug.
+ * @return string Leer, wenn es keins gibt.
+ */
+function physikalis_werkzeug_name( $post ) {
+	$post = get_post( $post );
+	foreach ( parse_blocks( $post ? $post->post_content : '' ) as $block ) {
+		if ( 0 === strpos( (string) $block['blockName'], 'physikalis/' ) ) {
+			$name = sanitize_key( substr( $block['blockName'], 11 ) );
+			if ( is_file( PHYSIKALIS_WERKZEUGE_DIR . 'werkzeuge/' . $name . '/block.json' ) ) {
+				return $name;
+			}
+		}
+	}
+	return '';
+}
+
+/**
  * App-Symbol eines Werkzeugs: das eigene Logo (werkzeuge/<name>/app-symbol-<größe>.png), sonst das der Webseite.
  *
  * @param int|WP_Post $post    Werkzeug.
@@ -55,36 +74,52 @@ add_filter(
  * @return string
  */
 function physikalis_app_symbol( $post, $groesse ) {
-	$post  = get_post( $post );
 	$datei = 'assets/app-symbol-' . (int) $groesse . '.png';
-	foreach ( parse_blocks( $post ? $post->post_content : '' ) as $block ) {
-		if ( 0 === strpos( (string) $block['blockName'], 'physikalis/' ) ) {
-			$eigen = 'werkzeuge/' . sanitize_key( substr( $block['blockName'], 11 ) ) . '/app-symbol-' . (int) $groesse . '.png';
-			if ( is_file( PHYSIKALIS_WERKZEUGE_DIR . $eigen ) ) {
-				$datei = $eigen;
-				break;
-			}
-		}
+	$name  = physikalis_werkzeug_name( $post );
+	$eigen = 'werkzeuge/' . $name . '/app-symbol-' . (int) $groesse . '.png';
+	if ( $name && is_file( PHYSIKALIS_WERKZEUGE_DIR . $eigen ) ) {
+		$datei = $eigen;
 	}
 	// Kennung aus dem Bild selbst: ändert sich nur mit dem Logo, nicht mit jeder Plugin-Version.
 	return add_query_arg( 'ver', substr( (string) md5_file( PHYSIKALIS_WERKZEUGE_DIR . $datei ), 0, 8 ), PHYSIKALIS_WERKZEUGE_URL . $datei );
 }
 
 /**
- * Läuft das Werkzeug als installierte App auch ohne Internet (eigener Service Worker)?
+ * Fassung der App-Ansicht. Ändert sie sich, legt offline.js einen neuen Speicher an.
  *
- * @param int|WP_Post $post Werkzeug.
- * @return bool
+ * @return string
  */
-function physikalis_app_offline( $post ) {
-	$post = get_post( $post );
-	foreach ( parse_blocks( $post ? $post->post_content : '' ) as $block ) {
-		if ( 0 === strpos( (string) $block['blockName'], 'physikalis/' ) && is_file( PHYSIKALIS_WERKZEUGE_DIR . 'werkzeuge/' . sanitize_key( substr( $block['blockName'], 11 ) ) . '/sw.js' ) ) {
-			return true;
-		}
-	}
-	return false;
+function physikalis_app_fassung() {
+	return (string) apply_filters( 'physikalis_app_fassung', 'w-' . PHYSIKALIS_WERKZEUGE_VERSION );
 }
+
+/* App-Ansicht: jedes Werkzeug startet nach dem ersten Mal auch ohne Internet (assets/offline.js, assets/sw.js).
+   Was die Seite selbst lädt, wird von allein gespeichert. Dateien, die ein Werkzeug erst später nachlädt,
+   meldet seine render.php über den Filter physikalis_offline an (dateien, bereiche, timer). */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! physikalis_ist_app_ansicht() || ! physikalis_ist_app_werkzeug() ) {
+			return;
+		}
+		$name = physikalis_werkzeug_name( get_queried_object_id() );
+		if ( ! $name ) {
+			return;
+		}
+		$daten = apply_filters(
+			'physikalis_offline',
+			array(
+				'sw'       => home_url( '/?physikalis_sw=' . $name, 'relative' ),
+				'fassung'  => physikalis_app_fassung(),
+				'bereiche' => array(),
+				'dateien'  => array(),
+				'timer'    => '',
+			)
+		);
+		wp_enqueue_script( 'physikalis-werkzeuge-offline', PHYSIKALIS_WERKZEUGE_URL . 'assets/offline.js', array(), PHYSIKALIS_WERKZEUGE_VERSION, array( 'in_footer' => true ) );
+		wp_add_inline_script( 'physikalis-werkzeuge-offline', 'window.physikalisOffline = ' . wp_json_encode( $daten ) . ';', 'before' );
+	}
+);
 
 /**
  * Ist die angefragte Seite ein veröffentlichtes Werkzeug, das es als Web-App gibt?
@@ -137,8 +172,8 @@ add_action(
 		if ( empty( $_GET['physikalis_sw'] ) || ! is_string( $_GET['physikalis_sw'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			return;
 		}
-		$datei = PHYSIKALIS_WERKZEUGE_DIR . 'werkzeuge/' . sanitize_key( $_GET['physikalis_sw'] ) . '/sw.js'; // phpcs:ignore WordPress.Security.NonceVerification
-		if ( ! is_file( $datei ) ) {
+		$datei = PHYSIKALIS_WERKZEUGE_DIR . 'assets/sw.js';
+		if ( ! is_file( PHYSIKALIS_WERKZEUGE_DIR . 'werkzeuge/' . sanitize_key( $_GET['physikalis_sw'] ) . '/block.json' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			status_header( 404 );
 			exit;
 		}

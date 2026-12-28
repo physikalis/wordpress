@@ -114,3 +114,13 @@ body.ph-app {
 	background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7);
 	text-decoration: none; font-size: 1.5rem; line-height: 1;
 }
+
+/* Vom Home-Bildschirm oder als installierte App: kein × (führte aus der App hinaus), dunkler Grund hinter der Statusleiste */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+	body.ph-app .ph-app-zurueck { display: none; }
+	body.ph-app::before {
+		content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 9;
+		background: var(--wp--preset--color--tafel, #2F3B35);
+	}
+	.ph-app-flaeche { padding-top: calc(.75rem + env(safe-area-inset-top, 0px)); }
+}

@@ -1,8 +1,8 @@
 /*!
- * Galil-Ei ohne Internet: Service Worker. GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de)
+ * Physikalis-Werkzeuge ohne Internet: Service Worker für alle Werkzeuge. GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de)
  * Gefüllt wird der Speicher von offline.js, erst vollständig, dann mit der Seite selbst als letztem Eintrag.
  * Seite der App: immer zuerst vom Server, nur ohne (brauchbare) Verbindung aus dem Speicher.
- * Alles andere hat Adressen mit Fassung (v-… oder ?ver=…): zuerst aus dem Speicher, sonst vom Server.
+ * Alles andere zuerst aus dem Speicher, sonst vom Server; je Fassung füllt offline.js einen neuen Speicher.
  */
 'use strict';
 const GEDULD = 5000; // ms: so lange auf den Server warten, wenn es eine gespeicherte Seite gibt

@@ -30,6 +30,7 @@ remove_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2F3B35">
+<meta name="ph-fassung" content="<?php echo esc_attr( physikalis_app_fassung() ); ?>">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
