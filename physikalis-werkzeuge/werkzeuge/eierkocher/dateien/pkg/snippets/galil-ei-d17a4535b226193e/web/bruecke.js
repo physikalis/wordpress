@@ -124,6 +124,9 @@ for (const ev of ["pointerdown", "touchend", "keydown"]) {
 // ---------------------------------------------------------------- Ansagen
 
 let generation = 0;
+// Beendet die laufende Ansage sofort. Ein angehaltener Ton meldet kein „ended“; ohne das hier
+// wartete die nächste Ansage bis zu 90 s („Kocht schon“ oder STOP mitten im Satz, 28.12.2026).
+let abbrechen = null;
 
 function format() {
   // Opus in Ogg (Firefox, Chrome, neueres Safari), sonst Opus in WebM (Safari ab iOS 17.5), sonst MP3.
@@ -165,10 +168,12 @@ function spielen(src, gen) {
       if (ende) return;
       ende = true;
       spielt = false;
+      if (abbrechen === schluss) abbrechen = null;
       audio.onended = audio.onerror = null;
       clearTimeout(t);
       fertig();
     };
+    abbrechen = schluss;
     audio.onended = schluss;
     audio.onerror = schluss;
     t = setTimeout(schluss, 90000);
@@ -200,7 +205,14 @@ function sprechen(text, bcp47, gen) {
     if (v) u.voice = v;
     let ende = false;
     let t = 0;
-    const schluss = () => { if (!ende) { ende = true; clearTimeout(t); fertig(); } };
+    const schluss = () => {
+      if (ende) return;
+      ende = true;
+      if (abbrechen === schluss) abbrechen = null;
+      clearTimeout(t);
+      fertig();
+    };
+    abbrechen = schluss;
     u.onend = schluss;
     u.onerror = (e) => { if (e.error === "not-allowed") gesperrt = true; schluss(); };
     // Wie Android: höchstens so lange warten, wie der Text dauert.
@@ -215,6 +227,7 @@ function stoppen() {
   verpasst = null;
   try { audio.pause(); } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
+  if (abbrechen) abbrechen();
 }
 
 let kette = Promise.resolve();
