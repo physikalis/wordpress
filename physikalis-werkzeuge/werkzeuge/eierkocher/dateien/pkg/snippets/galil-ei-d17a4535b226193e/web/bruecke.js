@@ -31,6 +31,7 @@ export function galil_log(text) {
 export function galil_lesen(key) {
   let wert = "";
   try { wert = localStorage.getItem(SPEICHER + key) || ""; } catch (e) { return ""; }
+  if (key === STAND) uhr = kennung(wert);
   // Die Sprache bestimmt die Seite (physikalis.de übergibt ?sprache=de|en|es, seine Vorgabe
   // 25.12.2026): eine früher in der App gewählte Sprache gilt dann nicht.
   if (key === "einstellungen.json" && wert && new URL(location.href).searchParams.has("sprache")) {
@@ -40,8 +41,35 @@ export function galil_lesen(key) {
 }
 
 export function galil_schreiben(key, wert) {
-  try { localStorage.setItem(SPEICHER + key, wert); } catch (e) { console.warn("Speichern nicht möglich", e); }
+  try {
+    localStorage.setItem(SPEICHER + key, wert);
+    if (key === STAND) uhr = kennung(wert);
+  } catch (e) {
+    console.warn("Speichern nicht möglich", e);
+    if (key === STAND) uhr = null; // nichts zum Vergleichen: abgleichen() lässt die Seite in Ruhe
+  }
 }
+
+// ---------------------------------------------------------------- Laufende Uhr über Seitenwechsel
+
+// Die App sichert ihren Stand (app.rs, stand_sichern) und setzt eine laufende Uhr nach dem
+// Neuladen fort. Bleibt eine Seite daneben am Leben (Zurück-Taste, zweiter Tab), kann dort noch
+// eine Uhr laufen, die auf der anderen Seite schon gestoppt ist, oder umgekehrt. Deshalb beim
+// Sichtbarwerden vergleichen und bei Abweichung neu laden; der gesicherte Stand gilt.
+const STAND = "stand.json";
+let uhr = null; // Kennung der Uhr, die diese Seite zuletzt gelesen oder gesichert hat
+function kennung(text) {
+  try { return JSON.parse(text).kennung || ""; } catch (e) { return ""; }
+}
+function abgleichen() {
+  if (uhr === null) return;
+  let text = null;
+  try { text = localStorage.getItem(SPEICHER + STAND); } catch (e) { return; }
+  // Leerer Speicher (vom Nutzer gelöscht) ist kein Grund, eine laufende Uhr anzuhalten.
+  if (text !== null && kennung(text) !== uhr) location.reload();
+}
+window.addEventListener("pageshow", (e) => { if (e.persisted) abgleichen(); });
+window.addEventListener("storage", (e) => { if (e.key === SPEICHER + STAND && document.hidden) abgleichen(); });
 
 // ---------------------------------------------------------------- Ton freischalten
 
@@ -59,12 +87,27 @@ function audioKontext() {
   return ctx;
 }
 
+// Vom Browser gesperrte Ansage (nach dem Neuladen gab es noch keine Berührung): Die letzte wird
+// bei der ersten Berührung nachgeholt, wenn sie höchstens 2 Minuten alt ist.
+let gesperrt = false;
+let verpasst = null;
+let spielt = false;
+
 function freischalten() {
-  if (freigeschaltet) return;
-  freigeschaltet = true;
+  if (freigeschaltet || spielt) return;
+  if (wachGewuenscht) wach(true);
+  // Erst als freigeschaltet merken, wenn der Browser wirklich spielt: „pointerdown“ gilt beim
+  // Tippen mit dem Finger noch nicht als Berührung, erst „touchend“.
+  const frei = () => {
+    if (freigeschaltet) return;
+    freigeschaltet = true;
+    const v = verpasst;
+    verpasst = null;
+    if (v && Date.now() - v.zeit < 120000) play(v.json);
+  };
   try {
     audio.src = STILLE;
-    audio.play().catch(() => {});
+    audio.play().then(frei, (e) => { if (e.name !== "NotAllowedError" && e.name !== "AbortError") frei(); });
   } catch (e) {}
   audioKontext();
   try {
@@ -117,9 +160,11 @@ function spielen(src, gen) {
     if (gen !== generation) return fertig();
     let ende = false;
     let t = 0;
+    spielt = true;
     const schluss = () => {
       if (ende) return;
       ende = true;
+      spielt = false;
       audio.onended = audio.onerror = null;
       clearTimeout(t);
       fertig();
@@ -128,7 +173,8 @@ function spielen(src, gen) {
     audio.onerror = schluss;
     t = setTimeout(schluss, 90000);
     audio.src = src;
-    audio.play().catch((e) => {
+    audio.play().then(() => { freigeschaltet = true; }, (e) => {
+      if (e.name === "NotAllowedError") gesperrt = true;
       console.warn("Ton nicht abspielbar", src, e);
       schluss();
     });
@@ -156,7 +202,7 @@ function sprechen(text, bcp47, gen) {
     let t = 0;
     const schluss = () => { if (!ende) { ende = true; clearTimeout(t); fertig(); } };
     u.onend = schluss;
-    u.onerror = schluss;
+    u.onerror = (e) => { if (e.error === "not-allowed") gesperrt = true; schluss(); };
     // Wie Android: höchstens so lange warten, wie der Text dauert.
     t = setTimeout(schluss, Math.max(4000, Math.min(60000, 4000 + 110 * text.length)));
     speechSynthesis.cancel();
@@ -166,6 +212,7 @@ function sprechen(text, bcp47, gen) {
 
 function stoppen() {
   generation++;
+  verpasst = null;
   try { audio.pause(); } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
 }
@@ -175,7 +222,11 @@ function play(json) {
   let o;
   try { o = JSON.parse(json); } catch (e) { return; }
   const gen = generation;
-  kette = kette.then(() => abspielen(o, gen)).catch((e) => console.warn(e));
+  kette = kette.then(async () => {
+    gesperrt = false;
+    await abspielen(o, gen);
+    if (gesperrt && gen === generation) verpasst = { json, zeit: Date.now() };
+  }).catch((e) => console.warn(e));
 }
 
 async function abspielen(o, gen) {
@@ -264,6 +315,7 @@ async function wach(an) {
 }
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
+    abgleichen();
     if (wachGewuenscht) wach(true);
     post("resumed", "");
   }

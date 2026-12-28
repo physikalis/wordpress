@@ -67,6 +67,13 @@ a.ph-werkzeug:focus-visible { outline: 3px solid var(--wp--preset--color--physal
 .ph-werkzeug-flaeche:fullscreen, .ph-werkzeug-flaeche [data-werkzeug]:fullscreen {
 	background: var(--wp--preset--color--papier, #FBF8F1); overflow: auto; padding: clamp(1rem, 3vw, 2.5rem); box-sizing: border-box; max-width: none;
 }
+/* Ersatzansicht ohne Vollbild-API (iPhone): Werkzeug über die ganze Fläche, Seite dahinter steht still */
+.ph-werkzeug-flaeche.ph-wz-ersatzvollbild, .ph-werkzeug-flaeche [data-werkzeug].ph-wz-ersatzvollbild {
+	position: fixed; inset: 0; z-index: 2147483000; width: auto; max-width: none; height: auto; margin: 0;
+	background: var(--wp--preset--color--papier, #FBF8F1); overflow: auto; overscroll-behavior: contain;
+	padding: clamp(1rem, 3vw, 2.5rem); box-sizing: border-box;
+}
+html.ph-wz-ersatz-offen, html.ph-wz-ersatz-offen body { overflow: hidden; }
 .ph-wz-vollbild-ende {
 	position: fixed; top: .75rem; right: .75rem; z-index: 10;
 	width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; cursor: pointer;

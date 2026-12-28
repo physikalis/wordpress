@@ -1,40 +1,97 @@
 /*!
  * Physikalis-Werkzeuge: Vollbild-Knopf. GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de)
- * Echtes Vollbild, wo der Browser es kann (Computer, Android, iPad); sonst (iPhone) App-Ansicht.
+ * Echtes Vollbild, wo der Browser es kann (Computer, Android, iPad). Sonst (iPhone) eine Ersatzansicht
+ * auf derselben Seite: Das Werkzeug wird per CSS über die ganze Fläche gelegt, ohne Seitenwechsel und
+ * ohne das Element im DOM zu verschieben. So laufen Werkzeuge in iframes (z. B. die Eieruhr) einfach weiter.
  */
 ( function () {
 	'use strict';
+	var ersatz = null; // Element in der Ersatzansicht oder null
+
 	function ziel() {
 		return document.querySelector( '.ph-werkzeug-flaeche [data-werkzeug]' ) || document.querySelector( '.ph-werkzeug-flaeche' );
 	}
-	function aktiv() {
-		return document.fullscreenElement || document.webkitFullscreenElement;
+	function echt() {
+		return document.fullscreenElement || document.webkitFullscreenElement || null;
 	}
+	function aktiv() {
+		return echt() || ersatz;
+	}
+	function ersatzAn( el ) {
+		if ( ersatz || ! el ) {
+			return;
+		}
+		ersatz = el;
+		el.classList.add( 'ph-wz-ersatzvollbild' );
+		document.documentElement.classList.add( 'ph-wz-ersatz-offen' );
+		wechsel();
+	}
+	function ersatzAus() {
+		if ( ! ersatz ) {
+			return;
+		}
+		ersatz.classList.remove( 'ph-wz-ersatzvollbild' );
+		document.documentElement.classList.remove( 'ph-wz-ersatz-offen' );
+		ersatz = null;
+		wechsel();
+	}
+
 	document.addEventListener( 'click', function ( e ) {
 		var knopf = e.target.closest( '.ph-wz-vollbild, .ph-wz-vollbild-ende' );
 		if ( ! knopf ) {
 			return;
 		}
-		if ( aktiv() ) {
+		if ( echt() ) {
 			( document.exitFullscreen || document.webkitExitFullscreen ).call( document );
 			return;
 		}
+		if ( ersatz ) {
+			ersatzAus();
+			return;
+		}
 		var el = ziel();
-		var app = document.querySelector( '.ph-wz-vollbild' ).getAttribute( 'data-app' );
-		if ( el && el.requestFullscreen && document.fullscreenEnabled ) {
-			el.requestFullscreen().catch( function () {
-				location.href = app;
-			} );
-		} else if ( el && el.webkitRequestFullscreen ) {
+		if ( ! el ) {
+			return;
+		}
+		var versuch = false;
+		if ( el.requestFullscreen && document.fullscreenEnabled ) {
+			versuch = true;
+			var p = el.requestFullscreen();
+			if ( p && p.catch ) {
+				p.catch( function () {
+					ersatzAn( el );
+				} );
+			}
+		} else if ( el.webkitRequestFullscreen && document.webkitFullscreenEnabled ) {
+			versuch = true;
 			el.webkitRequestFullscreen();
-		} else {
-			location.href = app;
+		}
+		if ( ! versuch ) {
+			ersatzAn( el );
+			return;
+		}
+		// Manche Browser melden Unterstützung, schalten aber weder um noch lehnen sie ab: dann Ersatzansicht.
+		setTimeout( function () {
+			if ( ! echt() ) {
+				ersatzAn( el );
+			}
+		}, 1000 );
+	} );
+	document.addEventListener( 'keydown', function ( e ) {
+		if ( ersatz && 'Escape' === e.key ) {
+			ersatzAus();
 		}
 	} );
+
 	function text( k, art ) {
 		return k.getAttribute( 'data-text-' + art ) || ( 'an' === art ? 'Vollbild' : 'Vollbild beenden' );
 	}
 	function wechsel() {
+		if ( echt() && ersatz ) { // echtes Vollbild kam doch noch: Ersatzansicht still beenden
+			ersatz.classList.remove( 'ph-wz-ersatzvollbild' );
+			document.documentElement.classList.remove( 'ph-wz-ersatz-offen' );
+			ersatz = null;
+		}
 		var el = aktiv();
 		var erster = document.querySelector( '.ph-wz-vollbild' );
 		document.querySelectorAll( '.ph-wz-vollbild' ).forEach( function ( k ) {

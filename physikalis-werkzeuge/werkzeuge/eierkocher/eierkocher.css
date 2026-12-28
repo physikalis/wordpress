@@ -7,8 +7,9 @@
 .ph-ei-rahmen { display: block; width: 100%; height: min(92vh, 920px); height: min(92dvh, 920px); min-height: 560px; border: 0; border-radius: 12px; background: #FBF8F1; box-shadow: 0 1px 6px rgba(0, 0, 0, .12); }
 
 /* Vollbild: App füllt die ganze Fläche */
-.ph-ei-app:fullscreen { max-width: none; background: #FBF8F1; }
-.ph-ei-app:fullscreen .ph-ei-rahmen { height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
+.ph-ei-app:fullscreen, .ph-werkzeug-flaeche .ph-ei-app:fullscreen,
+.ph-ei-app.ph-wz-ersatzvollbild, .ph-werkzeug-flaeche .ph-ei-app.ph-wz-ersatzvollbild { max-width: none; background: #FBF8F1; padding: 0; overflow: hidden; }
+.ph-ei-app:fullscreen .ph-ei-rahmen, .ph-ei-app.ph-wz-ersatzvollbild .ph-ei-rahmen { height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
 
 /* App-Ansicht (/app/, „Zum Home-Bildschirm“): nur die App, ohne Hinweis */
 body.ph-app .ph-ei { max-width: none; margin: 0; }
