@@ -106,3 +106,21 @@ add_action(
 	},
 	2
 );
+
+/* Startseiten /en/ und /es/: Titel wie die deutsche Startseite „Name – Untertitel“ statt doppeltem Namen */
+add_filter(
+	'document_title_parts',
+	static function ( $teile ) {
+		if ( is_page() && 'start' === get_post_meta( get_queried_object_id(), 'physikalis_uebersetzung', true ) && ! is_front_page() ) {
+			$unter = array(
+				'en' => 'All about physics at school',
+				'es' => 'Todo sobre la física en el colegio',
+			);
+			$teile = array(
+				'title'   => get_bloginfo( 'name', 'display' ),
+				'tagline' => $unter[ physikalis_aktuelle_sprache() ] ?? get_bloginfo( 'description', 'display' ),
+			);
+		}
+		return $teile;
+	}
+);
