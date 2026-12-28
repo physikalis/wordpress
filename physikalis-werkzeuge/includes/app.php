@@ -37,6 +37,9 @@ add_filter(
 	static function ( $vorlage ) {
 		if ( physikalis_ist_app_ansicht() && get_post_meta( get_queried_object_id(), 'physikalis_vollbild', true ) ) {
 			show_admin_bar( false );
+			if ( ! headers_sent() ) {
+				header( 'Cache-Control: no-cache' ); // installierte Web-Apps laden beim Start immer die aktuelle Fassung
+			}
 			return PHYSIKALIS_WERKZEUGE_DIR . 'includes/app-ansicht.php';
 		}
 		return $vorlage;
@@ -63,7 +66,8 @@ function physikalis_app_symbol( $post, $groesse ) {
 			}
 		}
 	}
-	return add_query_arg( 'ver', PHYSIKALIS_WERKZEUGE_VERSION, PHYSIKALIS_WERKZEUGE_URL . $datei );
+	// Kennung aus dem Bild selbst: ändert sich nur mit dem Logo, nicht mit jeder Plugin-Version.
+	return add_query_arg( 'ver', substr( (string) md5_file( PHYSIKALIS_WERKZEUGE_DIR . $datei ), 0, 8 ), PHYSIKALIS_WERKZEUGE_URL . $datei );
 }
 
 /**
