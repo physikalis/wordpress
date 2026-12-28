@@ -16,10 +16,11 @@
   html, body { margin: 0; height: 100%; background: #FFF7E3; overflow: hidden; overscroll-behavior: none; }
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
   #rahmen { position: fixed; inset: 0; display: flex; justify-content: center; align-items: stretch; }
-  /* Wie ein Telefon im Hochformat; auf dem iPad im Querformat bleibt die App lesbar in der Mitte. */
+  /* Immer das ganze Fenster; wie groß Schrift und Bilder darin sind, rechnet die App aus der
+     Fenstergröße (vergroesserung in src/core/anzeige.rs). */
   /* !important: Slint/winit setzt beim Start eine feste Größe in den style der Leinwand; die Seite
      soll aber immer das ganze Fenster füllen (winit meldet die neue Größe an die App). */
-  canvas#canvas { width: min(100vw, 600px) !important; height: 100vh !important; height: 100dvh !important;
+  canvas#canvas { width: 100vw !important; height: 100vh !important; height: 100dvh !important;
                   display: block; outline: none; touch-action: none; }
   #laden { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
            font: 17px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; color: #5b4a1e; background: #FFF7E3; text-align: center; padding: 24px; }
