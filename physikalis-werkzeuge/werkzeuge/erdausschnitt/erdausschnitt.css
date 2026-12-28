@@ -25,6 +25,10 @@
 .ph-erde-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin: 0 0 .6rem; }
 .ph-erde-regler { display: grid; grid-template-columns: 9.5rem minmax(6rem, 1fr) 6.5rem; align-items: center; gap: .5rem; margin: 0 0 .45rem; font-size: .9rem; }
 .ph-erde-regler output { font-variant-numeric: tabular-nums; color: var(--erde-grau); font-size: .85rem; }
+@media (max-width: 30rem) { /* Handy: Name und Wert oben, Regler darunter in voller Breite */
+	.ph-erde-regler { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .5rem; margin-bottom: .7rem; }
+	.ph-erde-regler input { grid-column: 1 / -1; grid-row: 2; }
+}
 .ph-erde input[type="range"] { accent-color: var(--erde-dunkel); width: 100%; }
 .ph-erde-haken { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
 .ph-erde-haken input { width: 1.1rem; height: 1.1rem; accent-color: var(--erde-dunkel); margin: 0; }
