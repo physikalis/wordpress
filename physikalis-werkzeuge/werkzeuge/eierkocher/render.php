@@ -38,7 +38,7 @@ if ( function_exists( 'physikalis_ist_app_ansicht' ) && physikalis_ist_app_ansic
 		'physikalis-eierkocher-offline',
 		'window.physikalisOffline = ' . wp_json_encode(
 			array(
-				'sw'      => plugins_url( 'sw.js', __FILE__ ),
+				'sw'      => home_url( '/?physikalis_sw=eierkocher', 'relative' ),
 				'bereich' => wp_parse_url( $ph_ei_basis, PHP_URL_PATH ),
 				'dateien' => $ph_ei_dateien,
 			)

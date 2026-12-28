@@ -129,6 +129,27 @@ add_filter(
 	}
 );
 
+/* Service Worker eines Werkzeugs: /?physikalis_sw=<name>. Unter der Hauptadresse darf er für App-Ansicht und
+   Werkzeugdateien gelten; die sonst nötige Kopfzeile Service-Worker-Allowed lässt der Webserver bei .js-Dateien weg. */
+add_action(
+	'init',
+	static function () {
+		if ( empty( $_GET['physikalis_sw'] ) || ! is_string( $_GET['physikalis_sw'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$datei = PHYSIKALIS_WERKZEUGE_DIR . 'werkzeuge/' . sanitize_key( $_GET['physikalis_sw'] ) . '/sw.js'; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! is_file( $datei ) ) {
+			status_header( 404 );
+			exit;
+		}
+		header( 'Content-Type: text/javascript; charset=utf-8' );
+		header( 'Cache-Control: no-cache' );
+		header( 'X-Content-Type-Options: nosniff' );
+		readfile( $datei ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		exit;
+	}
+);
+
 /* Manifest je Werkzeug: /wp-json/physikalis/v1/app/<id> */
 add_action(
 	'rest_api_init',

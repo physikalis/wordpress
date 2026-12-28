@@ -1,7 +1,0 @@
-# Der Service Worker gilt für die App-Ansicht (/…/app/) und für dateien/: Beides liegt nicht unter diesem Ordner.
-<IfModule mod_headers.c>
-	<Files "sw.js">
-		Header set Service-Worker-Allowed "/"
-		Header set Cache-Control "no-cache"
-	</Files>
-</IfModule>
