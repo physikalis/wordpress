@@ -185,6 +185,26 @@ add_action(
 	}
 );
 
+/* /cardfold/fassung.json: Prüfsummen der aktuellen Leser-Fassung. Die Web-App auf GitHub vergleicht sie vor jeder
+   Aktualisierung mit ihren eigenen. Die Datei kommt unverändert aus dem Cardfold-Bau; ohne sie bleibt es beim 404. */
+add_action(
+	'init',
+	static function () {
+		$pfad  = isset( $_SERVER['REQUEST_URI'] ) ? strtok( (string) wp_unslash( $_SERVER['REQUEST_URI'] ), '?' ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- nur Vergleich
+		$datei = PHYSIKALIS_WERKZEUGE_DIR . 'werkzeuge/cardfold-leser/dateien/fassung.json';
+		if ( '/cardfold/fassung.json' !== $pfad || ! is_readable( $datei ) ) {
+			return;
+		}
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Access-Control-Allow-Origin: *' );
+		header( 'Cache-Control: max-age=60' );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'X-Robots-Tag: noindex' );
+		readfile( $datei ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		exit;
+	}
+);
+
 /* Manifest je Werkzeug: /wp-json/physikalis/v1/app/<id> */
 add_action(
 	'rest_api_init',

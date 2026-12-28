@@ -17,6 +17,21 @@ $ph_cf_l      = in_array( $ph_cf_l, array( 'de', 'en', 'es' ), true ) ? $ph_cf_l
 /* Texte: HTML ist erlaubt (fest im Code, keine Eingaben) */
 $ph_cf_t = array(
 	'de' => array(
+		'pc_wozu'     => 'Hier siehst du, ob deine heruntergeladene Datei die echte ist. Prüfe immer auf der Seite, von der du die Datei nicht hast: Datei von GitHub auf physikalis.de prüfen und umgekehrt.',
+		'pc_soll'     => 'Prüfcode der aktuellen Fassung',
+		'pc_pruefen'  => 'Deine Datei',
+		'pc_waehlen'  => 'Datei auswählen',
+		'pc_ziehen'   => 'oder hierher ziehen. Sie bleibt auf deinem Gerät, nichts wird übertragen.',
+		'pc_rechnet'  => 'Wird berechnet …',
+		'pc_gut'      => '✔ Echt: Die Datei ist die aktuelle Fassung.',
+		'pc_schlecht' => '✖ Stimmt nicht überein. Diese Datei nicht benutzen.',
+		'pc_warum'    => 'Mögliche Gründe: eine ältere Fassung, eine andere Datei, mit „Seite speichern“ statt über den Download geholt oder verändert. Lade sie neu herunter und prüfe noch einmal.',
+		'pc_fehler'   => 'Die Datei ließ sich nicht lesen oder berechnen.',
+		'pc_grenzen'  => 'Was der Prüfcode nicht kann',
+		'pc_g1'       => 'Sind GitHub und physikalis.de gleichzeitig übernommen, hilft er nicht. Dann schützt nur die GnuPG-Signatur mit einem Schlüssel, den du schon vorher kanntest.',
+		'pc_g2'       => 'Er gilt für die heruntergeladene Datei. Beim direkten Öffnen im Browser kann ein gehackter Server dir eine andere Datei geben als allen anderen.',
+		'pc_g3'       => 'Für deinen echten Tresor deshalb: herunterladen, prüfen und genau diese Datei behalten.',
+		'pc_g4'       => 'Der Reader selbst zeigt keinen Prüfcode an. Eine Datei, die ihren eigenen Code anzeigt, beweist damit nichts.',
 		'lies'      => 'Bitte zuerst lesen',
 		'p1'        => 'Der Leser ist eine einzige HTML-Datei. Er öffnet deine <code>.kdbx</code>-Datei nur in deinem Browser und schickt nichts ins Internet: Die Datei verbietet sich selbst jede Netzverbindung (Content-Security-Policy <code>connect-src \'none\'</code>).',
 		'p2'        => '<strong>Trotzdem kann auch ich nicht garantieren, dass niemand Codezeilen ausgetauscht hat</strong> – auf diesem Server, unterwegs oder auf deinem Rechner. Eine veränderte Datei könnte dein Hauptpasswort mitlesen. Deshalb:',
@@ -45,6 +60,21 @@ $ph_cf_t = array(
 		'lizenz_t'  => 'GPL-3.0-or-later. Die Lizenzen der verwendeten Bibliotheken und Schriften stehen in <code>LIZENZEN.txt</code>.',
 	),
 	'en' => array(
+		'pc_wozu'     => 'See whether the file you downloaded is the genuine one. Always check on the site you did not get the file from: check a file from GitHub on physikalis.de and vice versa.',
+		'pc_soll'     => 'Check code of the current version',
+		'pc_pruefen'  => 'Your file',
+		'pc_waehlen'  => 'Choose file',
+		'pc_ziehen'   => 'or drop it here. It stays on your device, nothing is uploaded.',
+		'pc_rechnet'  => 'Computing …',
+		'pc_gut'      => '✔ Genuine: this file is the current version.',
+		'pc_schlecht' => '✖ No match. Do not use this file.',
+		'pc_warum'    => 'Possible reasons: an older version, a different file, saved with “Save page as” instead of the download, or modified. Download it again and repeat the check.',
+		'pc_fehler'   => 'The file could not be read or computed.',
+		'pc_grenzen'  => 'What the check code cannot do',
+		'pc_g1'       => 'It does not help if GitHub and physikalis.de are both taken over at the same time. Then only the GnuPG signature protects you, with a key you already knew before.',
+		'pc_g2'       => 'It applies to the downloaded file. If you open the reader directly in the browser, a hacked server can give you a different file than everyone else.',
+		'pc_g3'       => 'So for your real vault: download, check and keep exactly this file.',
+		'pc_g4'       => 'The reader itself shows no check code. A file showing its own code proves nothing.',
 		'lies'      => 'Please read first',
 		'p1'        => 'The reader is a single HTML file. It opens your <code>.kdbx</code> file only in your browser and sends nothing to the internet: the file forbids itself any network connection (Content Security Policy <code>connect-src \'none\'</code>).',
 		'p2'        => '<strong>Even so, I cannot guarantee that nobody has swapped lines of code</strong> – on this server, in transit or on your computer. A modified file could capture your master password. Therefore:',
@@ -73,6 +103,21 @@ $ph_cf_t = array(
 		'lizenz_t'  => 'GPL-3.0-or-later. The licenses of the libraries and fonts used are listed in <code>LIZENZEN.txt</code>.',
 	),
 	'es' => array(
+		'pc_wozu'     => 'Aquí ves si el archivo que descargaste es el auténtico. Compruébalo siempre en la página de la que no lo descargaste: un archivo de GitHub en physikalis.de y al revés.',
+		'pc_soll'     => 'Código de comprobación de la versión actual',
+		'pc_pruefen'  => 'Tu archivo',
+		'pc_waehlen'  => 'Elegir archivo',
+		'pc_ziehen'   => 'o suéltalo aquí. Se queda en tu dispositivo, no se envía nada.',
+		'pc_rechnet'  => 'Calculando …',
+		'pc_gut'      => '✔ Auténtico: el archivo es la versión actual.',
+		'pc_schlecht' => '✖ No coincide. No uses este archivo.',
+		'pc_warum'    => 'Posibles motivos: una versión anterior, otro archivo, guardado con «Guardar página» en lugar de la descarga, o modificado. Descárgalo de nuevo y repite la comprobación.',
+		'pc_fehler'   => 'No se pudo leer o calcular el archivo.',
+		'pc_grenzen'  => 'Lo que el código no puede hacer',
+		'pc_g1'       => 'No ayuda si GitHub y physikalis.de están comprometidos al mismo tiempo. Entonces solo protege la firma GnuPG con una clave que ya conocías antes.',
+		'pc_g2'       => 'Vale para el archivo descargado. Si abres el lector directamente en el navegador, un servidor atacado puede darte un archivo distinto que a los demás.',
+		'pc_g3'       => 'Por eso, para tu bóveda real: descarga, comprueba y guarda exactamente ese archivo.',
+		'pc_g4'       => 'El propio lector no muestra ningún código. Un archivo que muestra su propio código no demuestra nada.',
 		'lies'      => 'Léelo primero',
 		'p1'        => 'El lector es un único archivo HTML. Abre tu archivo <code>.kdbx</code> solo en tu navegador y no envía nada a internet: el propio archivo se prohíbe cualquier conexión de red (Content Security Policy <code>connect-src \'none\'</code>).',
 		'p2'        => '<strong>Aun así, ni yo puedo garantizar que nadie haya cambiado líneas de código</strong>: en este servidor, por el camino o en tu computadora. Un archivo modificado podría leer tu contraseña maestra. Por eso:',
@@ -126,6 +171,19 @@ if ( is_readable( $ph_cf_ordner . 'SHA256SUMS.txt' ) ) {
 		}
 	}
 }
+/* Prüfcode: erscheint erst, wenn die Sollwerte (pruefcode.json aus dem Cardfold-Bau, aus der signierten Prüfsumme) hier liegen */
+$ph_cf_pc = is_readable( $ph_cf_ordner . 'pruefcode.json' ) ? json_decode( file_get_contents( $ph_cf_ordner . 'pruefcode.json' ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+if ( ! is_array( $ph_cf_pc ) || 1 !== ( $ph_cf_pc['verfahren'] ?? 0 ) || ! preg_match( '/^[0-9a-f]{64}$/', $ph_cf_pc['sha256'] ?? '' ) || 6 !== count( $ph_cf_pc['code'] ?? array() ) ) {
+	$ph_cf_pc = null;
+}
+if ( $ph_cf_pc ) {
+	wp_enqueue_script( 'physikalis-cardfold-pruefcode', plugins_url( 'pruefcode.js', __FILE__ ), array(), PHYSIKALIS_WERKZEUGE_VERSION, array( 'in_footer' => true ) );
+	wp_enqueue_script( 'physikalis-cardfold-pruefen', plugins_url( 'pruefen.js', __FILE__ ), array( 'physikalis-cardfold-pruefcode' ), PHYSIKALIS_WERKZEUGE_VERSION, array( 'in_footer' => true ) );
+	$ph_cf_js = array();
+	foreach ( array( 'rechnet', 'gut', 'schlecht', 'warum', 'fehler' ) as $ph_cf_k ) {
+		$ph_cf_js[ $ph_cf_k ] = $t[ 'pc_' . $ph_cf_k ];
+	}
+}
 $ph_cf_html = static function ( $s ) {
 	return wp_kses( $s, array( 'code' => array(), 'strong' => array() ) );
 };
@@ -164,6 +222,22 @@ $ph_cf_html = static function ( $s ) {
 	<?php endif; ?>
 
 	<h2><?php echo esc_html( $t['pruefen'] ); ?></h2>
+	<?php if ( $ph_cf_pc ) : ?>
+		<div class="ph-cf-pruefen" data-soll="<?php echo esc_attr( $ph_cf_pc['sha256'] ); ?>" data-sprache="<?php echo esc_attr( $ph_cf_l ); ?>" data-texte="<?php echo esc_attr( wp_json_encode( $ph_cf_js ) ); ?>">
+			<p><?php echo esc_html( $t['pc_wozu'] ); ?></p>
+			<h3><?php echo esc_html( $t['pc_soll'] ); ?></h3>
+			<ul class="ph-cf-code wp-exclude-emoji">
+				<?php foreach ( $ph_cf_pc['code'] as $ph_cf_c ) : ?>
+					<li><span><?php echo esc_html( $ph_cf_c['emoji'] ); ?></span><?php echo esc_html( $ph_cf_c[ $ph_cf_l ] ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<label class="ph-cf-feld" hidden><input type="file"><strong><?php echo esc_html( $t['pc_waehlen'] ); ?></strong> <?php echo esc_html( $t['pc_ziehen'] ); ?></label>
+			<div class="ph-cf-ergebnis" aria-live="polite"></div>
+			<details><summary><?php echo esc_html( $t['pc_grenzen'] ); ?></summary>
+				<ul><?php foreach ( array( 'g1', 'g2', 'g3', 'g4' ) as $ph_cf_k ) : ?><li><?php echo esc_html( $t[ 'pc_' . $ph_cf_k ] ); ?></li><?php endforeach; ?></ul>
+			</details>
+		</div>
+	<?php endif; ?>
 	<p><?php echo $ph_cf_html( $t['schritt1'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- wp_kses ?></p>
 	<p>Windows (PowerShell):</p>
 	<pre>Get-FileHash ".\Cardfold Leser.html" -Algorithm SHA256</pre>

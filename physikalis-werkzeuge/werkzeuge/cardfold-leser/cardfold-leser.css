@@ -10,3 +10,16 @@
 .ph-cf pre { background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7); padding: .7rem .9rem; border-radius: 6px; overflow-x: auto; }
 .ph-cf-hash { word-break: break-all; }
 .ph-cf-fp { font-family: Consolas, "Courier New", monospace; letter-spacing: .03em; font-size: 1.05rem; }
+/* Prüfcode aus sechs Emojis und Prüffeld */
+.ph-cf-code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; list-style: none; padding: 0; margin: .5rem 0 1rem; }
+.ph-cf-code li { background: #F3EEE3; border-radius: 10px; padding: .6rem .25rem; text-align: center; font-size: .85rem; line-height: 1.2; overflow-wrap: anywhere; }
+.ph-cf-code span { display: block; font: 2.2rem/1.25 "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+@media (max-width: 32rem) { .ph-cf-code { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ph-cf-feld { display: block; position: relative; border: 2px dashed #8a8375; border-radius: 12px; padding: 1.4rem 1rem; text-align: center; cursor: pointer; }
+.ph-cf-feld[hidden] { display: none; }
+.ph-cf-feld input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ph-cf-feld strong { display: block; width: fit-content; margin: 0 auto .5rem; padding: .5rem 1.2rem; border-radius: 8px; background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7); }
+.ph-cf-feld:focus-within, .ph-cf-drueber { border-color: var(--wp--preset--color--physalis, #E8741E); background: #FFF4E6; }
+.ph-cf-urteil { font-size: 1.2rem; font-weight: 700; }
+.ph-cf-gut { color: #0B6B2E; }
+.ph-cf-schlecht { color: #9B2A1F; }
