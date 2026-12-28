@@ -71,6 +71,22 @@ function physikalis_app_symbol( $post, $groesse ) {
 }
 
 /**
+ * Läuft das Werkzeug als installierte App auch ohne Internet (eigener Service Worker)?
+ *
+ * @param int|WP_Post $post Werkzeug.
+ * @return bool
+ */
+function physikalis_app_offline( $post ) {
+	$post = get_post( $post );
+	foreach ( parse_blocks( $post ? $post->post_content : '' ) as $block ) {
+		if ( 0 === strpos( (string) $block['blockName'], 'physikalis/' ) && is_file( PHYSIKALIS_WERKZEUGE_DIR . 'werkzeuge/' . sanitize_key( substr( $block['blockName'], 11 ) ) . '/sw.js' ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Ist die angefragte Seite ein veröffentlichtes Werkzeug, das es als Web-App gibt?
  *
  * @return bool

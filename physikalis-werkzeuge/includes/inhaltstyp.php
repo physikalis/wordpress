@@ -184,6 +184,7 @@ function physikalis_wz_text( $schluessel, $sprache = 'de' ) {
 		'als_app' => array( 'de' => 'Als App installieren', 'en' => 'Install as app', 'es' => 'Instalar como app' ),
 		'app_dialog' => array( 'de' => 'Als App auf dem Gerät', 'en' => 'As an app on your device', 'es' => 'Como app en tu dispositivo' ),
 		'app_vorteil' => array( 'de' => 'Startet mit eigenem Symbol und ohne die Leisten des Browsers.', 'en' => 'Starts from its own icon, without the browser bars.', 'es' => 'Se abre con su propio icono y sin las barras del navegador.' ),
+		'app_offline' => array( 'de' => 'Nach dem ersten Start läuft sie auch ohne Internet.', 'en' => 'After the first start it also works offline.', 'es' => 'Después del primer inicio funciona también sin internet.' ),
 		'app_ios_1' => array( 'de' => 'Teilen-Symbol antippen (manchmal erst nach Tippen auf ⋯)', 'en' => 'Tap the Share icon (sometimes behind ⋯)', 'es' => 'Toca el icono Compartir (a veces dentro de ⋯)' ),
 		'app_ios_2' => array( 'de' => '„Zum Home-Bildschirm“ wählen', 'en' => 'Choose “Add to Home Screen”', 'es' => 'Elige «Agregar a Inicio»' ),
 		'app_ios_3' => array( 'de' => '„Hinzufügen“ antippen und die App vom Home-Bildschirm starten', 'en' => 'Tap “Add” and start the app from the Home Screen', 'es' => 'Toca «Agregar» y abre la app desde la pantalla de inicio' ),

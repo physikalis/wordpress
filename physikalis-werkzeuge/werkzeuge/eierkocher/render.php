@@ -21,6 +21,32 @@ $ph_ei_src  = add_query_arg(
 	plugins_url( 'dateien/' . $ph_ei_pfad . '/index.html', __FILE__ )
 );
 
+/* App-Ansicht: ohne Internet startbar (sw.js, offline.js). Gespeichert werden nur Programm, Töne und die Stimmen dieser Sprache. */
+if ( function_exists( 'physikalis_ist_app_ansicht' ) && physikalis_ist_app_ansicht() ) {
+	$ph_ei_ordner  = __DIR__ . '/dateien/';
+	$ph_ei_basis   = plugins_url( 'dateien/', __FILE__ );
+	$ph_ei_dateien = array( $ph_ei_src );
+	$ph_ei_alle    = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $ph_ei_ordner, FilesystemIterator::SKIP_DOTS ) );
+	foreach ( $ph_ei_alle as $ph_ei_datei ) {
+		$ph_ei_rel = str_replace( '\\', '/', substr( $ph_ei_datei->getPathname(), strlen( $ph_ei_ordner ) ) );
+		if ( preg_match( '#^(icon\.png|pkg/.+\.(js|wasm)|sounds/.+|stimme/liste\.json|stimme/' . $ph_ei_l . '/.+)$#', $ph_ei_rel ) ) {
+			$ph_ei_dateien[] = $ph_ei_basis . $ph_ei_pfad . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $ph_ei_rel ) ) );
+		}
+	}
+	wp_enqueue_script( 'physikalis-eierkocher-offline', plugins_url( 'offline.js', __FILE__ ), array(), PHYSIKALIS_WERKZEUGE_VERSION, array( 'in_footer' => true ) );
+	wp_add_inline_script(
+		'physikalis-eierkocher-offline',
+		'window.physikalisOffline = ' . wp_json_encode(
+			array(
+				'sw'      => plugins_url( 'sw.js', __FILE__ ),
+				'bereich' => wp_parse_url( $ph_ei_basis, PHP_URL_PATH ),
+				'dateien' => $ph_ei_dateien,
+			)
+		) . ';',
+		'before'
+	);
+}
+
 /* ENTWURF – Texte vor dem Freischalten vom Autor freigeben lassen */
 $ph_ei_t = array(
 	'de' => array(
