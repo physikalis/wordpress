@@ -16,6 +16,6 @@
 	"editorScript": "physikalis-werkzeuge-editor",
 	"editorStyle": "physikalis-werkzeuge-editor",
 	"style": "physikalis-werkzeuge",
-	"viewScript": "physikalis-werkzeuge-vollbild",
+	"viewScript": [ "physikalis-werkzeuge-vollbild", "physikalis-werkzeuge-app" ],
 	"render": "file:./render.php"
 }

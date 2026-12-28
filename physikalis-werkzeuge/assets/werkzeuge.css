@@ -63,6 +63,20 @@ a.ph-werkzeug:focus-visible { outline: 3px solid var(--wp--preset--color--physal
 .ph-wz-app { font-size: .95rem; color: var(--wp--preset--color--physalis-dunkel, #9A4A0C); }
 .ph-wz-vollbild:focus-visible, .ph-wz-app:focus-visible { outline: 3px solid var(--wp--preset--color--physalis, #E8741E); outline-offset: 2px; }
 
+/* Hinweis „Als App installieren“ */
+.ph-wz-appdialog { width: min(26rem, calc(100vw - 2rem)); padding: 0; border: 0; border-radius: 14px; background: var(--wp--preset--color--papier, #FBF8F1); color: var(--wp--preset--color--tinte, #2B2B2B); box-shadow: 0 8px 40px rgba(0, 0, 0, .35); }
+.ph-wz-appdialog::backdrop { background: rgba(0, 0, 0, .5); }
+.ph-wz-appdialog-inhalt { padding: 1.25rem 1.4rem; }
+.ph-wz-appdialog-inhalt p { margin: 0 0 .9rem; }
+.ph-wz-appdialog-inhalt ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+.ph-wz-appdialog-inhalt li { margin: .5rem 0; }
+.ph-wz-appdialog-inhalt li svg { vertical-align: -.3em; color: #0A7AFF; }
+.ph-wz-appdialog-inhalt .ph-wz-appdialog-titel { display: flex; align-items: center; gap: .8rem; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+.ph-wz-appdialog-titel img { border-radius: 11px; flex: none; }
+.ph-wz-appdialog-inhalt .ph-wz-appdialog-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: 0; font-size: .95rem; }
+.ph-wz-appdialog-fuss a { color: var(--wp--preset--color--physalis-dunkel, #9A4A0C); }
+.ph-wz-appdialog-zu { font: inherit; font-weight: 700; cursor: pointer; padding: .5rem 1rem; border: 0; border-radius: 8px; background: var(--wp--preset--color--tafel, #2F3B35); color: var(--wp--preset--color--kreide, #F3F1E7); }
+
 /* Vollbild */
 .ph-werkzeug-flaeche:fullscreen, .ph-werkzeug-flaeche [data-werkzeug]:fullscreen {
 	background: var(--wp--preset--color--papier, #FBF8F1); overflow: auto; padding: clamp(1rem, 3vw, 2.5rem); box-sizing: border-box; max-width: none;

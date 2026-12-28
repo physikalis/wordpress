@@ -44,6 +44,71 @@ add_filter(
 	99
 );
 
+/**
+ * App-Symbol eines Werkzeugs: das eigene Logo (werkzeuge/<name>/app-symbol-<größe>.png), sonst das der Webseite.
+ *
+ * @param int|WP_Post $post    Werkzeug.
+ * @param int         $groesse 180, 192 oder 512.
+ * @return string
+ */
+function physikalis_app_symbol( $post, $groesse ) {
+	$post  = get_post( $post );
+	$datei = 'assets/app-symbol-' . (int) $groesse . '.png';
+	foreach ( parse_blocks( $post ? $post->post_content : '' ) as $block ) {
+		if ( 0 === strpos( (string) $block['blockName'], 'physikalis/' ) ) {
+			$eigen = 'werkzeuge/' . sanitize_key( substr( $block['blockName'], 11 ) ) . '/app-symbol-' . (int) $groesse . '.png';
+			if ( is_file( PHYSIKALIS_WERKZEUGE_DIR . $eigen ) ) {
+				$datei = $eigen;
+				break;
+			}
+		}
+	}
+	return add_query_arg( 'ver', PHYSIKALIS_WERKZEUGE_VERSION, PHYSIKALIS_WERKZEUGE_URL . $datei );
+}
+
+/**
+ * Ist die angefragte Seite ein veröffentlichtes Werkzeug, das es als Web-App gibt?
+ *
+ * @return bool
+ */
+function physikalis_ist_app_werkzeug() {
+	return is_singular( 'werkzeug' ) && 'publish' === get_post_status( get_queried_object_id() ) && get_post_meta( get_queried_object_id(), 'physikalis_vollbild', true );
+}
+
+/* Manifest, Name und Symbol schon auf der Werkzeugseite: So lässt sich die App direkt von dort installieren. */
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! physikalis_ist_app_werkzeug() ) {
+			return;
+		}
+		$id = get_queried_object_id();
+		printf(
+			'<link rel="manifest" href="%s">' . "\n" . '<meta name="apple-mobile-web-app-title" content="%s">' . "\n" . '<link rel="apple-touch-icon" href="%s">' . "\n",
+			esc_url( rest_url( 'physikalis/v1/app/' . $id ) ),
+			esc_attr( wp_strip_all_tags( get_the_title( $id ) ) ),
+			esc_url( physikalis_app_symbol( $id, 180 ) )
+		);
+	},
+	5
+);
+
+/* Das Symbol der Webseite würde auf iPhone und iPad sonst mit dem App-Logo konkurrieren. */
+add_filter(
+	'site_icon_meta_tags',
+	static function ( $tags ) {
+		if ( ! physikalis_ist_app_werkzeug() ) {
+			return $tags;
+		}
+		return array_filter(
+			$tags,
+			static function ( $tag ) {
+				return false === strpos( $tag, 'apple-touch-icon' );
+			}
+		);
+	}
+);
+
 /* Manifest je Werkzeug: /wp-json/physikalis/v1/app/<id> */
 add_action(
 	'rest_api_init',
@@ -60,7 +125,6 @@ add_action(
 						return new WP_Error( 'physikalis_keine_app', 'Keine App', array( 'status' => 404 ) );
 					}
 					$start  = physikalis_app_adresse( $post );
-					$symbol = PHYSIKALIS_WERKZEUGE_URL . 'assets/app-symbol-';
 					$titel  = wp_strip_all_tags( get_the_title( $post ) );
 					$antwort = new WP_REST_Response(
 						array(
@@ -68,14 +132,15 @@ add_action(
 							'short_name'       => $titel,
 							'description'      => wp_strip_all_tags( get_the_excerpt( $post ) ),
 							'lang'             => physikalis_wz_sprache( $post ),
+							'id'               => $start,
 							'start_url'        => $start,
-							'scope'            => $start,
+							'scope'            => trailingslashit( get_permalink( $post ) ), // Werkzeugseite und App-Ansicht
 							'display'          => 'standalone',
 							'background_color' => '#FBF8F1',
 							'theme_color'      => '#2F3B35',
 							'icons'            => array(
-								array( 'src' => $symbol . '192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any maskable' ),
-								array( 'src' => $symbol . '512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+								array( 'src' => physikalis_app_symbol( $post, 192 ), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+								array( 'src' => physikalis_app_symbol( $post, 512 ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable' ),
 							),
 						)
 					);

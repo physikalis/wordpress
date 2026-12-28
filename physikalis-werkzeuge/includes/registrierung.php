@@ -60,6 +60,7 @@ add_action(
 		wp_register_style( 'physikalis-werkzeuge-editor', PHYSIKALIS_WERKZEUGE_URL . 'assets/editor.css', array(), $v );
 		wp_register_script( 'physikalis-werkzeuge-uebersicht', PHYSIKALIS_WERKZEUGE_URL . 'assets/uebersicht.js', array(), $v, array( 'in_footer' => true ) );
 		wp_register_script( 'physikalis-werkzeuge-vollbild', PHYSIKALIS_WERKZEUGE_URL . 'assets/vollbild.js', array(), $v, array( 'in_footer' => true ) );
+		wp_register_script( 'physikalis-werkzeuge-app', PHYSIKALIS_WERKZEUGE_URL . 'assets/app.js', array(), $v, array( 'in_footer' => true ) );
 		wp_register_script(
 			'physikalis-werkzeuge-editor',
 			PHYSIKALIS_WERKZEUGE_URL . 'assets/editor.js',

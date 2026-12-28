@@ -29,15 +29,10 @@ remove_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<?php if ( 'publish' === $werkzeug->post_status ) : ?>
-<link rel="manifest" href="<?php echo esc_url( rest_url( 'physikalis/v1/app/' . $werkzeug->ID ) ); ?>">
-<?php endif; ?>
 <meta name="theme-color" content="#2F3B35">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="<?php echo esc_attr( $titel ); ?>">
-<link rel="apple-touch-icon" href="<?php echo esc_url( PHYSIKALIS_WERKZEUGE_URL . 'assets/app-symbol-180.png' ); ?>">
 <?php wp_head(); ?>
 </head>
 <body class="ph-app">

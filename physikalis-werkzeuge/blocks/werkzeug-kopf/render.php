@@ -38,4 +38,23 @@ if ( $eltern ) {
 			</div>
 		<?php endif; ?>
 	</div>
+	<?php if ( $vollbild ) : ?>
+		<dialog class="ph-wz-appdialog" aria-labelledby="ph-wz-appdialog-titel">
+			<div class="ph-wz-appdialog-inhalt">
+				<p class="ph-wz-appdialog-titel" id="ph-wz-appdialog-titel"><img src="<?php echo esc_url( physikalis_app_symbol( $id, 192 ) ); ?>" alt="" width="48" height="48" loading="lazy"> <?php echo esc_html( physikalis_wz_text( 'app_dialog', $sprache ) ); ?></p>
+				<p><?php echo esc_html( physikalis_wz_text( 'app_vorteil', $sprache ) ); ?></p>
+				<ol data-system="ios" hidden>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ios_1', $sprache ) ); ?> <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6v10h12V10h-2M12 15V3M8.5 6.5 12 3l3.5 3.5"/></svg></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ios_2', $sprache ) ); ?></li>
+					<li><?php echo esc_html( physikalis_wz_text( 'app_ios_3', $sprache ) ); ?></li>
+				</ol>
+				<p data-system="android" hidden><?php echo esc_html( physikalis_wz_text( 'app_android', $sprache ) ); ?></p>
+				<p data-system="sonst" hidden><?php echo esc_html( physikalis_wz_text( 'app_sonst', $sprache ) ); ?></p>
+				<p class="ph-wz-appdialog-fuss">
+					<button type="button" class="ph-wz-appdialog-zu"><?php echo esc_html( physikalis_wz_text( 'schliessen', $sprache ) ); ?></button>
+					<a href="<?php echo esc_url( physikalis_app_adresse( $id ) ); ?>"><?php echo esc_html( physikalis_wz_text( 'app_browser', $sprache ) ); ?></a>
+				</p>
+			</div>
+		</dialog>
+	<?php endif; ?>
 </div>
