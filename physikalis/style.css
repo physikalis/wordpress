@@ -4,7 +4,7 @@ Theme URI: https://physikalis.de
 Description: „Kreide trifft Lampion“ – Kind-Theme von Twenty Twenty-Five für physikalis.de. Schulbuch-Raster mit Text und Rand, Tafel-Kopfzeile mit Logo. Alle Farben und Schriften stehen als Variablen in theme.json, Stilvariationen unter styles/.
 Author: Physikalis
 Template: twentytwentyfive
-Version: 0.3.0
+Version: 0.4.0
 Requires at least: 6.6
 Requires PHP: 8.1
 License: GPL-3.0-or-later
@@ -118,3 +118,22 @@ Text Domain: physikalis
 .ph-fuss-innen { gap: .25rem 2rem; }
 .ph-fuss p { margin: .25rem 0; }
 .ph-fuss a { color: inherit; }
+
+/* Suche im Kopf (nur auf den deutschen Seiten, die Lerninhalte gibt es auf Deutsch) */
+.ph-suche { display: flex; align-items: center; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; }
+.ph-suche:focus-within { border-color: var(--wp--preset--color--physalis); }
+.ph-suche input { width: 7.5rem; min-width: 0; padding: .3rem 0 .3rem .85rem; border: 0; background: none; color: var(--wp--preset--color--kreide); font: inherit; font-size: .95rem; outline: none; }
+.ph-suche input::placeholder { color: inherit; opacity: .8; }
+.ph-suche button { display: grid; place-items: center; min-width: 2.4rem; min-height: 2.2rem; padding: 0; border: 0; background: none; color: var(--wp--preset--color--kreide); cursor: pointer; border-radius: 999px; }
+.ph-suche button:focus-visible { outline: 3px solid var(--wp--preset--color--physalis); }
+html:not(:lang(de)) .ph-suche { display: none; }
+
+/* Suchergebnisse */
+.ph-treffer { list-style: none; padding: 0; }
+.ph-treffer > li { padding: .9rem 0; border-bottom: 1px solid var(--wp--preset--color--linie, #E5DED0); }
+.ph-treffer h2 { margin: 0; font-size: 1.2rem; }
+.ph-treffer p { margin: .25rem 0 0; }
+.ph-treffer .taxonomy-reihe { font-size: .9rem; color: var(--wp--preset--color--grau, #5F5E5A); }
+
+/* Lange zusammengesetzte Wörter in Verweisen am Handy umbrechen */
+.ph-haupt a, .ph-haupt h1, .ph-haupt h2 { overflow-wrap: anywhere; }

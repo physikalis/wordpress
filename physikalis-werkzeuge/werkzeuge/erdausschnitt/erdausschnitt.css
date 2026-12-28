@@ -6,10 +6,12 @@
 	--erde-grau: var(--wp--preset--color--grau, #5F5E5A);
 	--erde-tinte: var(--wp--preset--color--tinte, #2B2B2B);
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1.5rem 2rem;
 	align-items: start;
 	color: var(--erde-tinte);
 }
+.ph-erde select { max-width: 100%; }
 @media (max-width: 59.99rem) {
 	.ph-erde-ausgabe { order: -1; } /* Handy: erst der Globus, dann die Regler */
 }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Physikalis – Bausteine und Blöcke
  * Description:       Inhaltstyp „Baustein“ mit Reihe, Stufe und Themengebiet sowie die Physikalis-Blöcke (Merksatz, Formel, Wortschatz, Rechenaufgabe, Video, Tipp, Übersichten). Das Aussehen kommt aus dem Theme.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Physikalis
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PHYSIKALIS_BLOECKE_VERSION', '0.3.0' );
+define( 'PHYSIKALIS_BLOECKE_VERSION', '0.4.0' );
 define( 'PHYSIKALIS_BLOECKE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PHYSIKALIS_BLOECKE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -26,6 +26,7 @@ require_once PHYSIKALIS_BLOECKE_DIR . 'includes/inhaltstyp.php';
 require_once PHYSIKALIS_BLOECKE_DIR . 'includes/ausgabe.php';
 require_once PHYSIKALIS_BLOECKE_DIR . 'includes/bloecke.php';
 require_once PHYSIKALIS_BLOECKE_DIR . 'includes/suchmaschinen.php';
+require_once PHYSIKALIS_BLOECKE_DIR . 'includes/vorschau.php';
 
 register_activation_hook(
 	__FILE__,
