@@ -10,6 +10,9 @@
 	align-items: start;
 	color: var(--erde-tinte);
 }
+@media (max-width: 59.99rem) {
+	.ph-erde-ausgabe { order: -1; } /* Handy: erst der Globus, dann die Regler */
+}
 @media (min-width: 60rem) {
 	.ph-erde { grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr); }
 	.ph-erde-ausgabe { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 1rem); order: 2; }

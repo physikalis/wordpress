@@ -97,8 +97,8 @@ html.ph-wz-ersatz-offen, html.ph-wz-ersatz-offen body { overflow: hidden; }
 .ph-wz-ohne-leisten { display: none; } /* nur Werkzeuge mit freiem Streifen blenden ihn ein */
 
 /* App-Ansicht */
-.ph-app-tipp { margin: 0 3rem .75rem 0; font-size: .85rem; line-height: 1.3; }
-.ph-app-tipp[hidden] { display: none; }
+.ph-app-tipp { display: flex; align-items: center; min-height: 2.25rem; margin: 0 3rem .5rem 0; font-size: .85rem; line-height: 1.3; }
+.ph-app-tipp[hidden] { display: flex; visibility: hidden; overflow: hidden; height: 2.25rem; } /* freier Streifen für das × */
 body.ph-app {
 	margin: 0; min-height: 100vh; min-height: 100dvh;
 	background: var(--wp--preset--color--papier, #FBF8F1); color: var(--wp--preset--color--tinte, #2B2B2B);
@@ -117,7 +117,7 @@ body.ph-app {
 
 /* Vom Home-Bildschirm oder als installierte App: kein × (führte aus der App hinaus), dunkler Grund hinter der Statusleiste */
 @media (display-mode: standalone), (display-mode: fullscreen) {
-	body.ph-app .ph-app-zurueck { display: none; }
+	body.ph-app .ph-app-zurueck, .ph-app-tipp, .ph-app-tipp[hidden] { display: none; }
 	body.ph-app::before {
 		content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 9;
 		background: var(--wp--preset--color--tafel, #2F3B35);
