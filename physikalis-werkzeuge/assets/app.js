@@ -22,6 +22,13 @@
 		return /Android/i.test( navigator.userAgent ) ? 'android' : 'sonst';
 	}
 
+	function zeigen( hinweis ) {
+		hinweis.querySelectorAll( '[data-system]' ).forEach( function ( teil ) {
+			teil.hidden = teil.dataset.system !== system();
+		} );
+		hinweis.showModal();
+	}
+
 	document.addEventListener( 'click', function ( e ) {
 		var knopf = e.target.closest && e.target.closest( '.ph-wz-app, .ph-wz-ohne-leisten' );
 		var hinweis = document.querySelector( '.ph-wz-appdialog' );
@@ -32,13 +39,15 @@
 		if ( angebot ) {
 			var a = angebot;
 			angebot = null; // jedes Angebot gilt nur einmal, der Browser schickt bei Bedarf ein neues
-			a.prompt();
+			var p = a.prompt();
+			if ( p && p.catch ) {
+				p.catch( function () { // Browser lehnt ab: dann die Schritte zeigen
+					zeigen( hinweis );
+				} );
+			}
 			return;
 		}
-		hinweis.querySelectorAll( '[data-system]' ).forEach( function ( teil ) {
-			teil.hidden = teil.dataset.system !== system();
-		} );
-		hinweis.showModal();
+		zeigen( hinweis );
 	} );
 	document.addEventListener( 'click', function ( e ) {
 		if ( e.target.matches && e.target.matches( 'dialog.ph-wz-appdialog, .ph-wz-appdialog-zu' ) ) {
