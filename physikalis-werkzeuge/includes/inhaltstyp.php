@@ -183,6 +183,8 @@ function physikalis_wz_text( $schluessel, $sprache = 'de' ) {
 		'vollbild_ende'  => array( 'de' => 'Vollbild beenden', 'en' => 'Exit full screen', 'es' => 'Salir de pantalla completa' ),
 		'als_app'        => array( 'de' => 'Als App öffnen', 'en' => 'Open as app', 'es' => 'Abrir como app' ),
 		'app_schliessen' => array( 'de' => 'App-Ansicht schließen, zurück zur Seite', 'en' => 'Close app view, back to the page', 'es' => 'Cerrar la vista de app, volver a la página' ),
+		'ohne_leisten'   => array( 'de' => 'Ganz ohne Safari-Leisten', 'en' => 'Hide the Safari bars completely', 'es' => 'Sin las barras de Safari' ),
+		'app_tipp'       => array( 'de' => 'Ohne Leisten: Teilen → „Zum Home-Bildschirm“, dann von dort öffnen', 'en' => 'No bars: Share → “Add to Home Screen”, then open it from there', 'es' => 'Sin barras: Compartir → «Agregar a Inicio» y abrir desde ahí' ),
 		'alle'           => array( 'de' => 'Alle', 'en' => 'All', 'es' => 'Todas' ),
 		'filter'         => array( 'de' => 'Werkzeuge nach Gruppe filtern', 'en' => 'Filter tools by group', 'es' => 'Filtrar herramientas por grupo' ),
 		'fuer_lehrer'    => array( 'de' => 'für Lehrer', 'en' => 'for teachers', 'es' => 'para profesores' ),

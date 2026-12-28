@@ -7,6 +7,7 @@
 ( function () {
 	'use strict';
 	var ersatz = null; // Element in der Ersatzansicht oder null
+	var stelle = 0; // Rollposition vor der Ersatzansicht (Safari springt sonst an den Seitenanfang)
 
 	function ziel() {
 		return document.querySelector( '.ph-werkzeug-flaeche [data-werkzeug]' ) || document.querySelector( '.ph-werkzeug-flaeche' );
@@ -22,6 +23,7 @@
 			return;
 		}
 		ersatz = el;
+		stelle = window.pageYOffset;
 		el.classList.add( 'ph-wz-ersatzvollbild' );
 		document.documentElement.classList.add( 'ph-wz-ersatz-offen' );
 		wechsel();
@@ -34,6 +36,7 @@
 		document.documentElement.classList.remove( 'ph-wz-ersatz-offen' );
 		ersatz = null;
 		wechsel();
+		window.scrollTo( { top: stelle, behavior: 'instant' } );
 	}
 
 	document.addEventListener( 'click', function ( e ) {
@@ -105,8 +108,20 @@
 			ende.setAttribute( 'aria-label', erster ? text( erster, 'aus' ) : 'Vollbild beenden' );
 			ende.textContent = '×';
 			el.appendChild( ende );
+			// iPhone in Safari: Webseiten dürfen die Leisten nicht ausblenden, vom Home-Bildschirm gestartet gibt es keine.
+			if ( ersatz && false === navigator.standalone && erster && erster.dataset.app && erster.dataset.textLeisten ) {
+				var weg = document.createElement( 'a' );
+				weg.className = 'ph-wz-ohne-leisten';
+				weg.href = erster.dataset.app;
+				weg.textContent = erster.dataset.textLeisten + ' →';
+				el.appendChild( weg );
+			}
 		} else if ( ! el && ende ) {
 			ende.remove();
+			var leisten = document.querySelector( '.ph-wz-ohne-leisten' );
+			if ( leisten ) {
+				leisten.remove();
+			}
 		}
 	}
 	document.addEventListener( 'fullscreenchange', wechsel );

@@ -33,7 +33,7 @@ if ( $eltern ) {
 		<h1 class="ph-wz-titel"><?php echo esc_html( get_the_title( $id ) ); ?></h1>
 		<?php if ( $vollbild ) : ?>
 			<div class="ph-wz-aktionen">
-				<button type="button" class="ph-wz-vollbild" data-app="<?php echo esc_url( physikalis_app_adresse( $id ) ); ?>" data-text-an="<?php echo esc_attr( physikalis_wz_text( 'vollbild', $sprache ) ); ?>" data-text-aus="<?php echo esc_attr( physikalis_wz_text( 'vollbild_ende', $sprache ) ); ?>"><?php echo esc_html( physikalis_wz_text( 'vollbild', $sprache ) ); ?></button>
+				<button type="button" class="ph-wz-vollbild" data-app="<?php echo esc_url( physikalis_app_adresse( $id ) ); ?>" data-text-leisten="<?php echo esc_attr( physikalis_wz_text( 'ohne_leisten', $sprache ) ); ?>" data-text-an="<?php echo esc_attr( physikalis_wz_text( 'vollbild', $sprache ) ); ?>" data-text-aus="<?php echo esc_attr( physikalis_wz_text( 'vollbild_ende', $sprache ) ); ?>"><?php echo esc_html( physikalis_wz_text( 'vollbild', $sprache ) ); ?></button>
 				<a class="ph-wz-app" href="<?php echo esc_url( physikalis_app_adresse( $id ) ); ?>"><?php echo esc_html( physikalis_wz_text( 'als_app', $sprache ) ); ?></a>
 			</div>
 		<?php endif; ?>

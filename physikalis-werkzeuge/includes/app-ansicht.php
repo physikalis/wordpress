@@ -22,6 +22,8 @@ if ( '' === $inhalt ) {
 }
 $titel = wp_strip_all_tags( get_the_title( $werkzeug ) );
 wp_enqueue_style( 'physikalis-werkzeuge' );
+// Das zweite viewport-Tag von WordPress würde viewport-fit=cover (Darstellung bis zum Rand) wieder aufheben.
+remove_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -41,6 +43,8 @@ wp_enqueue_style( 'physikalis-werkzeuge' );
 <body class="ph-app">
 <a class="ph-app-zurueck" href="<?php echo esc_url( 'publish' === $werkzeug->post_status ? get_permalink( $werkzeug ) : get_preview_post_link( $werkzeug ) ); ?>" aria-label="<?php echo esc_attr( physikalis_wz_text( 'app_schliessen', physikalis_wz_sprache( $werkzeug ) ) . ' ' . $titel ); ?>">×</a>
 <main class="ph-app-flaeche">
+<p class="ph-app-tipp" hidden><?php echo esc_html( physikalis_wz_text( 'app_tipp', physikalis_wz_sprache( $werkzeug ) ) ); ?></p>
+<script>/* nur iPhone/iPad in Safari: dort ist navigator.standalone false, vom Home-Bildschirm aus true */ if ( false === navigator.standalone ) { document.querySelector( '.ph-app-tipp' ).hidden = false; }</script>
 <?php echo $inhalt; // phpcs:ignore WordPress.Security.EscapeOutput -- gerenderte Blöcke ?>
 </main>
 <?php wp_footer(); ?>

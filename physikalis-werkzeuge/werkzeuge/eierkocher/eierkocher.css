@@ -6,13 +6,32 @@
 .ph-ei-app { width: 100%; max-width: 600px; margin-inline: auto; }
 .ph-ei-rahmen { display: block; width: 100%; height: min(92vh, 920px); height: min(92dvh, 920px); min-height: 560px; border: 0; border-radius: 12px; background: #FBF8F1; box-shadow: 0 1px 6px rgba(0, 0, 0, .12); }
 
+/* Freier Streifen für das ×, damit es keine Taste der App verdeckt: oben, bei flachen Bildschirmen (Handy quer) rechts */
+.ph-ei-app { --ph-ei-oben: calc(3rem + env(safe-area-inset-top, 0px)); --ph-ei-rechts: 0px; }
+@media (orientation: landscape) and (max-height: 600px) {
+	.ph-ei-app { --ph-ei-oben: 0px; --ph-ei-rechts: calc(3.5rem + env(safe-area-inset-right, 0px)); }
+}
+
 /* Vollbild: App füllt die ganze Fläche */
 .ph-ei-app:fullscreen, .ph-werkzeug-flaeche .ph-ei-app:fullscreen,
-.ph-ei-app.ph-wz-ersatzvollbild, .ph-werkzeug-flaeche .ph-ei-app.ph-wz-ersatzvollbild { max-width: none; background: #FBF8F1; padding: 0; overflow: hidden; }
-.ph-ei-app:fullscreen .ph-ei-rahmen, .ph-ei-app.ph-wz-ersatzvollbild .ph-ei-rahmen { height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
+.ph-ei-app.ph-wz-ersatzvollbild, .ph-werkzeug-flaeche .ph-ei-app.ph-wz-ersatzvollbild { max-width: none; background: #FBF8F1; padding: var(--ph-ei-oben) var(--ph-ei-rechts) 0 0; box-sizing: border-box; overflow: hidden; }
+.ph-ei-app:fullscreen .ph-ei-rahmen, .ph-ei-app.ph-wz-ersatzvollbild .ph-ei-rahmen { height: calc(100vh - var(--ph-ei-oben)); height: calc(100dvh - var(--ph-ei-oben)); min-height: 0; border-radius: 0; box-shadow: none; }
+.ph-ei-app > .ph-wz-vollbild-ende, body.ph-app .ph-app-zurueck { top: calc(.25rem + env(safe-area-inset-top, 0px)); right: calc(.5rem + env(safe-area-inset-right, 0px)); width: 2.5rem; height: 2.5rem; }
+@media not all and (orientation: landscape) and (max-height: 600px) {
+	.ph-ei-app.ph-wz-ersatzvollbild > .ph-wz-ohne-leisten, body.ph-app .ph-app-tipp:not([hidden]) {
+		position: fixed; z-index: 10; top: env(safe-area-inset-top, 0px); left: calc(.75rem + env(safe-area-inset-left, 0px)); right: calc(3.5rem + env(safe-area-inset-right, 0px));
+		display: flex; align-items: center; height: 3rem; margin: 0; font-size: .85rem; line-height: 1.2; color: var(--wp--preset--color--tinte, #2B2B2B);
+	}
+}
 
 /* App-Ansicht (/app/, „Zum Home-Bildschirm“): nur die App, ohne Hinweis */
 body.ph-app .ph-ei { max-width: none; margin: 0; }
 body.ph-app .ph-ei-hinweis { display: none; }
-body.ph-app .ph-ei-app { max-width: none; }
-body.ph-app .ph-ei-rahmen { height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
+body.ph-app .ph-ei-app { position: fixed; inset: 0; width: auto; max-width: none; padding: var(--ph-ei-oben) var(--ph-ei-rechts) 0 0; box-sizing: border-box; }
+body.ph-app .ph-ei-rahmen { height: 100%; min-height: 0; border-radius: 0; box-shadow: none; }
+
+/* Vom Home-Bildschirm gestartet: echtes Vollbild, nur die App, weder Leisten noch × */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+	body.ph-app .ph-ei-app { --ph-ei-oben: env(safe-area-inset-top, 0px); --ph-ei-rechts: env(safe-area-inset-right, 0px); background: #2F3B35; }
+	body.ph-app .ph-app-zurueck { display: none; }
+}
