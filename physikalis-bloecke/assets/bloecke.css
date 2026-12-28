@@ -147,6 +147,18 @@
 .ph-raster thead th a { color: inherit; }
 .ph-raster tbody th { background: var(--ph-lampion); }
 .ph-raster ul { margin: 0; padding-left: 1.1em; }
+/* Handy: je Themengebiet eine Karte, darin die Stufen untereinander; leere Felder entfallen */
+@media (max-width: 40rem) {
+	.ph-raster table, .ph-raster tbody { display: block; }
+	.ph-raster thead { display: none; }
+	.ph-raster tr { display: block; margin-bottom: 1rem; border: 1px solid var(--ph-linie); border-radius: 10px; overflow: hidden; }
+	.ph-raster tbody th { display: block; border: 0; font-size: 1.1rem; }
+	.ph-raster td { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); border: 0; border-top: 1px solid var(--ph-linie); }
+	.ph-raster td::before { content: attr(data-stufe); font-weight: 700; color: var(--ph-grau); }
+	.ph-raster td.ph-ohne { display: none; }
+	.ph-raster ul { list-style: none; padding: 0; }
+	.ph-raster li + li { margin-top: .5rem; }
+}
 .ph-leer { color: var(--ph-grau); }
 .ph-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
 .ph-filter-knopf { font: inherit; cursor: pointer; background: #fff; border: 1px solid var(--ph-akzent); border-radius: 999px; padding: .2rem .9rem; color: var(--ph-tinte); }

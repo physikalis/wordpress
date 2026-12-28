@@ -4,7 +4,7 @@ Theme URI: https://physikalis.de
 Description: „Kreide trifft Lampion“ – Kind-Theme von Twenty Twenty-Five für physikalis.de. Schulbuch-Raster mit Text und Rand, Tafel-Kopfzeile mit Logo. Alle Farben und Schriften stehen als Variablen in theme.json, Stilvariationen unter styles/.
 Author: Physikalis
 Template: twentytwentyfive
-Version: 0.4.0
+Version: 0.4.1
 Requires at least: 6.6
 Requires PHP: 8.1
 License: GPL-3.0-or-later
@@ -75,6 +75,9 @@ Text Domain: physikalis
 .ph-kopf .ph-sprachen { padding-left: 1.5rem; border-left: 1px solid rgba(255, 255, 255, .25); }
 @media (max-width: 599px) {
 	.ph-kopf .ph-sprachen { padding-left: 0; border-left: 0; }
+	.ph-kopf-innen { column-gap: 1rem !important; }
+	.ph-kopf .ph-suche { order: 1; flex: 1 0 100%; }
+	.ph-kopf .ph-suche input { flex: 1; }
 }
 
 /* ---------- Inhalt ---------- */
@@ -136,4 +139,5 @@ html:not(:lang(de)) .ph-suche { display: none; }
 .ph-treffer .taxonomy-reihe { font-size: .9rem; color: var(--wp--preset--color--grau, #5F5E5A); }
 
 /* Lange zusammengesetzte Wörter in Verweisen am Handy umbrechen */
-.ph-haupt a, .ph-haupt h1, .ph-haupt h2 { overflow-wrap: anywhere; }
+.ph-haupt { overflow-wrap: break-word; }
+.ph-baustein-raster > *, .ph-pfad li, .ph-blaettern a, .ph-verweis { min-width: 0; }

@@ -169,7 +169,7 @@ function physikalis_render_raster( $attribute ) {
 		$html .= sprintf( '<tr><th scope="row"><a href="%1$s">%2$s</a></th>', esc_url( physikalis_term_link( $g ) ), esc_html( $g->name ) );
 		foreach ( $stufen as $s ) {
 			$reihen = physikalis_reihen( $s->slug, $g->slug );
-			$html  .= '<td>';
+			$html  .= $reihen ? '<td data-stufe="' . esc_attr( $s->name ) . '">' : '<td class="ph-ohne">';
 			if ( $reihen ) {
 				$html .= '<ul>';
 				foreach ( $reihen as $r ) {
