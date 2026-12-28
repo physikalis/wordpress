@@ -30,8 +30,15 @@ body.ph-app .ph-ei-hinweis { display: none; }
 body.ph-app .ph-ei-app { position: fixed; inset: 0; width: auto; max-width: none; padding: var(--ph-ei-oben) var(--ph-ei-rechts) 0 0; box-sizing: border-box; }
 body.ph-app .ph-ei-rahmen { height: 100%; min-height: 0; border-radius: 0; box-shadow: none; }
 
-/* Vom Home-Bildschirm gestartet: echtes Vollbild, nur die App, weder Leisten noch × */
+/* Vom Home-Bildschirm gestartet: echtes Vollbild, nur die App, weder Leisten noch ×.
+   100lvh statt inset: iOS meldet dort eine um die Statusleiste zu kleine Fensterhöhe, unten bliebe sonst ein leerer Rand. */
 @media (display-mode: standalone), (display-mode: fullscreen) {
-	body.ph-app .ph-ei-app { --ph-ei-oben: env(safe-area-inset-top, 0px); --ph-ei-rechts: env(safe-area-inset-right, 0px); background: #2F3B35; }
+	body.ph-app .ph-ei-app {
+		--ph-ei-oben: env(safe-area-inset-top, 0px); --ph-ei-rechts: env(safe-area-inset-right, 0px);
+		position: absolute; bottom: auto; height: 100vh; height: 100lvh;
+		padding-bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - 14px)); padding-left: env(safe-area-inset-left, 0px);
+		background: linear-gradient(#2F3B35, #2F3B35) top / 100% var(--ph-ei-oben) no-repeat #FBF8F1;
+	}
+	body.ph-app { min-height: 100vh; min-height: 100lvh; }
 	body.ph-app .ph-app-zurueck { display: none; }
 }
