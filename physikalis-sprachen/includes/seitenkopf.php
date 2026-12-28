@@ -124,3 +124,11 @@ add_filter(
 		return $teile;
 	}
 );
+
+/* Feed-Verweis der Reihen im Seitenkopf trägt den deutschen Namen „Reihe“: auf Englisch und Spanisch weglassen */
+add_filter(
+	'feed_links_extra_show_tax_feed',
+	static function ( $zeigen ) {
+		return 'de' === physikalis_aktuelle_sprache() ? $zeigen : false;
+	}
+);
