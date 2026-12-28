@@ -37,6 +37,8 @@ GalilSymbole.ttf
 MaterialIcons-Galil.otf
   Teilmenge der Material Icons von Google (Copyright 2019 Google LLC), Apache-2.0,
   https://github.com/google/material-design-icons
+  Geändert: Das Zeichen „sprechendes Ei“ (U+F8E1) kam dazu; das Ei ist eigen, seine
+  Schallwellen stammen aus einem Zeichen der Material Icons.
 
 
 Töne (daten/sounds)
