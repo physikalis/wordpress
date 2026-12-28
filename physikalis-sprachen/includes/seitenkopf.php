@@ -1,6 +1,6 @@
 <?php
 /**
- * Sprache der Seite nach außen: lang-Attribut, hreflang-Verweise, WordPress-Sprache und Menü je Sprache.
+ * Sprache der Seite nach außen: lang-Attribut, hreflang-Verweise und WordPress-Sprache. Menü, Kopf- und Fußzeile: vorlagen.php.
  *
  * @package physikalis
  */
@@ -57,6 +57,12 @@ function physikalis_eigene_uebersetzung( $uebersetzung, $text, $bereich ) {
 				'%1$s %2$s Feed'  => '%1$s %2$s Feed',
 				'%1$s %2$s Comments Feed' => '%1$s %2$s Feed de comentarios',
 				'Type here...'    => 'Escribe aquí…',
+				'Search results'  => 'Resultados de la búsqueda',
+				'Search results for: "%s"' => 'Resultados de la búsqueda: «%s»',
+				'Search Results for &#8220;%s&#8221;' => 'Resultados de la búsqueda: «%s»',
+				'Previous Page'   => 'Página anterior',
+				'Next Page'       => 'Página siguiente',
+				'Read more'       => 'Leer más',
 				'Page not found'  => 'Página no encontrada',
 				"The page you are looking for doesn't exist, or it has been moved. Please try searching using the form below." => 'La página que buscas no existe o se ha movido. Prueba a buscarla con el formulario de abajo.',
 				'Small totara tree on ridge above Long Point' => 'Pequeño árbol totara en la cresta sobre Long Point',
@@ -81,107 +87,22 @@ add_filter(
 	4
 );
 
-/* hreflang: alle veröffentlichten Fassungen, x-default = deutsche Fassung */
+/* hreflang: alle veröffentlichten Fassungen einer Seite oder Reihe, x-default = deutsche Fassung */
 add_action(
 	'wp_head',
 	static function () {
-		if ( ! is_singular() ) {
+		$adressen = physikalis_fassungen_adressen();
+		if ( count( $adressen ) < 2 ) {
 			return;
 		}
-		$post = get_queried_object();
-		if ( ! $post || 'publish' !== $post->post_status ) {
-			return;
-		}
-		$fassungen = physikalis_uebersetzungen( $post );
-		if ( count( $fassungen ) < 2 ) {
-			return;
-		}
-		$alle = physikalis_sprachen();
-		foreach ( $alle as $kuerzel => $sprache ) {
-			if ( isset( $fassungen[ $kuerzel ] ) ) {
-				printf( '<link rel="alternate" hreflang="%s" href="%s">' . "\n", esc_attr( $sprache['hreflang'] ), esc_url( get_permalink( $fassungen[ $kuerzel ] ) ) );
+		foreach ( physikalis_sprachen() as $kuerzel => $sprache ) {
+			if ( isset( $adressen[ $kuerzel ] ) ) {
+				printf( '<link rel="alternate" hreflang="%s" href="%s">' . "\n", esc_attr( $sprache['hreflang'] ), esc_url( $adressen[ $kuerzel ] ) );
 			}
 		}
-		if ( isset( $fassungen['de'] ) ) {
-			printf( '<link rel="alternate" hreflang="x-default" href="%s">' . "\n", esc_url( get_permalink( $fassungen['de'] ) ) );
+		if ( isset( $adressen['de'] ) ) {
+			printf( '<link rel="alternate" hreflang="x-default" href="%s">' . "\n", esc_url( $adressen['de'] ) );
 		}
 	},
-	2
-);
-
-/**
- * Hauptmenü je Sprache (Deutsch steht im Theme). Solange der Physikteil nicht übersetzt ist,
- * führt das Menü zu den Werkzeugen und zum deutschen Physikteil.
- *
- * @return array<string,string> Sprachkürzel => Block-Markup der Menüeinträge.
- */
-function physikalis_sprach_menues() {
-	return array(
-		'en' => '<!-- wp:navigation-link {"label":"Tools","url":"/en/tools/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Physics (in German)","url":"/","kind":"custom"} /-->',
-		'es' => '<!-- wp:navigation-link {"label":"Herramientas","url":"/es/herramientas/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Física (en alemán)","url":"/","kind":"custom"} /-->',
-	);
-}
-
-/* Das Hauptmenü des Themes (Klasse ph-hauptmenue) gegen das Menü der Seitensprache tauschen. */
-add_filter(
-	'render_block_core/navigation',
-	static function ( $html, $block ) {
-		$klassen = ' ' . ( $block['attrs']['className'] ?? '' ) . ' ';
-		if ( false === strpos( $klassen, ' ph-hauptmenue ' ) || is_admin() ) {
-			return $html;
-		}
-		$kuerzel = physikalis_aktuelle_sprache();
-		$menues  = physikalis_sprach_menues();
-		if ( ! isset( $menues[ $kuerzel ] ) ) {
-			return $html;
-		}
-		$attrs              = $block['attrs'];
-		$attrs['className'] = 'ph-hauptmenue-sprache';
-		unset( $attrs['ref'] );
-		return do_blocks( '<!-- wp:navigation ' . serialize_block_attributes( $attrs ) . ' -->' . "\n" . $menues[ $kuerzel ] . "\n" . '<!-- /wp:navigation -->' );
-	},
-	10,
-	2
-);
-
-/* Fußzeile des Themes in der Sprache der Seite. Datenschutz, Impressum und die Lima-Seite gibt es nur auf Deutsch (hreflang="de"). */
-add_filter(
-	'render_block_core/template-part',
-	static function ( $html, $block ) {
-		if ( is_admin() || 'footer' !== ( $block['attrs']['slug'] ?? '' ) ) {
-			return $html;
-		}
-		$texte = array(
-			'en' => array(
-				'Inhalte: '                => 'Content: ',
-				'Programmcode: GPL-3.0'    => 'Program code: GPL-3.0',
-				'>Lizenz und Nutzung<'     => '>License and use<',
-				'>Datenschutz<'            => '>Privacy policy<',
-				'>Impressum<'              => '>Legal notice<',
-				'>Für die DS Lima<'        => '>For DS Lima<',
-				'by-nc-sa/4.0/deed.de'     => 'by-nc-sa/4.0/deed.en',
-			),
-			'es' => array(
-				'Inhalte: '                => 'Contenidos: ',
-				'Programmcode: GPL-3.0'    => 'Código: GPL-3.0',
-				'>Lizenz und Nutzung<'     => '>Licencia y uso<',
-				'>Datenschutz<'            => '>Protección de datos<',
-				'>Impressum<'              => '>Aviso legal<',
-				'>Für die DS Lima<'        => '>Para la DS Lima<',
-				'by-nc-sa/4.0/deed.de'     => 'by-nc-sa/4.0/deed.es',
-			),
-		);
-		$kuerzel = physikalis_aktuelle_sprache();
-		if ( empty( $texte[ $kuerzel ] ) ) {
-			return $html;
-		}
-		foreach ( array( '/lizenz/', '/datenschutzerklaerung/', '/impressum/', '/lima/' ) as $ziel ) {
-			$html = str_replace( 'href="' . $ziel . '"', 'href="' . $ziel . '" hreflang="de"', $html );
-		}
-		return strtr( $html, $texte[ $kuerzel ] );
-	},
-	10,
 	2
 );

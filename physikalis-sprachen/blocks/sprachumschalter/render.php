@@ -14,8 +14,7 @@ $stil    = in_array( $attributes['stil'] ?? '', array( 'flach', 'leicht', 'stark
 $alle    = physikalis_sprachen();
 $aktuell = physikalis_aktuelle_sprache();
 $hier    = $alle[ $aktuell ];
-$post    = is_singular() ? get_queried_object() : null;
-$fassung = ( $post && 'publish' === $post->post_status ) ? physikalis_uebersetzungen( $post ) : array();
+$fassung = physikalis_fassungen_adressen();
 $welt    = '<svg class="ph-sprachen-welt" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></g></svg>';
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'ph-sprachen' ) ); ?>>
@@ -31,7 +30,7 @@ $welt    = '<svg class="ph-sprachen-welt" viewBox="0 0 24 24" width="20" height=
 			foreach ( $alle as $kuerzel => $sprache ) :
 				$an     = $kuerzel === $aktuell;
 				$da     = $an || isset( $fassung[ $kuerzel ] );
-				$ziel   = $an ? '' : ( isset( $fassung[ $kuerzel ] ) ? get_permalink( $fassung[ $kuerzel ] ) : physikalis_sprach_start( $kuerzel ) );
+				$ziel   = $an ? '' : ( isset( $fassung[ $kuerzel ] ) ? $fassung[ $kuerzel ] : physikalis_sprach_start( $kuerzel ) );
 				$klasse = 'ph-sprache' . ( $an ? ' ph-sprache-an' : '' ) . ( $da ? '' : ' ph-sprache-fehlt' );
 				$inhalt = physikalis_flagge( $sprache['flaggen'], $stil )
 					. '<b>' . esc_html( $sprache['kuerzel'] ) . '</b>'

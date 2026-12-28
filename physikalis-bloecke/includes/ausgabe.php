@@ -90,10 +90,12 @@ function physikalis_sichtbare_status() {
 /**
  * Bausteine einer Reihe in ihrer Reihenfolge.
  *
+ * @param int    $reihe_id Reihe.
+ * @param string $kuerzel  Sprache; leer = Sprache der angezeigten Seite.
  * @return WP_Post[]
  */
-function physikalis_bausteine( $reihe_id ) {
-	return get_posts(
+function physikalis_bausteine( $reihe_id, $kuerzel = '' ) {
+	$liste = get_posts(
 		array(
 			'post_type'   => 'baustein',
 			'post_status' => physikalis_sichtbare_status(),
@@ -110,6 +112,18 @@ function physikalis_bausteine( $reihe_id ) {
 			),
 		)
 	);
+	if ( ! function_exists( 'physikalis_sprache_von' ) ) {
+		return $liste;
+	}
+	$kuerzel = $kuerzel ?: physikalis_block_sprache();
+	return array_values(
+		array_filter(
+			$liste,
+			static function ( $p ) use ( $kuerzel ) {
+				return physikalis_sprache_von( $p ) === $kuerzel;
+			}
+		)
+	);
 }
 
 /**
@@ -118,7 +132,8 @@ function physikalis_bausteine( $reihe_id ) {
 function physikalis_term_link( $term ) {
 	$seite = get_page_by_path( $term->slug );
 	if ( $seite && in_array( $seite->post_status, physikalis_sichtbare_status(), true ) ) {
-		return get_permalink( $seite );
+		$pfad = function_exists( 'physikalis_pfad_in_sprache' ) ? physikalis_pfad_in_sprache( $term->slug, physikalis_block_sprache() ) : null;
+		return $pfad && 'de' !== physikalis_block_sprache() ? $pfad : get_permalink( $seite );
 	}
 	$link = get_term_link( $term );
 	return is_wp_error( $link ) ? '' : $link;
@@ -137,7 +152,7 @@ function physikalis_entwurf_marke( $status ) {
 function physikalis_baustein_liste( $reihe_id ) {
 	$bausteine = physikalis_bausteine( $reihe_id );
 	if ( ! $bausteine ) {
-		return '<p class="ph-leer">Hier entstehen gerade Bausteine.</p>';
+		return '<p class="ph-leer">' . esc_html( physikalis_t( 'Hier entstehen gerade Bausteine.' ) ) . '</p>';
 	}
 	$html = '<ol class="ph-baustein-liste">';
 	foreach ( $bausteine as $b ) {
@@ -160,7 +175,7 @@ function physikalis_render_raster( $attribute ) {
 	if ( ! $stufen || ! $gebiete ) {
 		return physikalis_editor_hinweis( 'Noch keine Stufen oder Themengebiete angelegt.' );
 	}
-	$html  = '<div ' . get_block_wrapper_attributes( array( 'class' => 'ph-raster alignwide' ) ) . '><table><thead><tr><th scope="col"><span class="screen-reader-text">Themengebiet</span></th>';
+	$html  = '<div ' . get_block_wrapper_attributes( array( 'class' => 'ph-raster alignwide' ) ) . '><table><thead><tr><th scope="col"><span class="screen-reader-text">' . esc_html( physikalis_t( 'Themengebiet' ) ) . '</span></th>';
 	foreach ( $stufen as $s ) {
 		$html .= sprintf( '<th scope="col"><a href="%1$s">%2$s</a></th>', esc_url( physikalis_term_link( $s ) ), esc_html( $s->name ) );
 	}
@@ -177,7 +192,7 @@ function physikalis_render_raster( $attribute ) {
 				}
 				$html .= '</ul>';
 			} else {
-				$html .= '<span class="ph-leer" aria-label="noch nichts">–</span>';
+				$html .= '<span class="ph-leer" aria-label="' . esc_attr( physikalis_t( 'noch nichts' ) ) . '">–</span>';
 			}
 			$html .= '</td>';
 		}
@@ -222,13 +237,13 @@ function physikalis_render_reihen( $attribute ) {
 			$html .= '<div class="ph-reihe-beschreibung">' . wp_kses_post( wpautop( $reihe->description ) ) . '</div>';
 		}
 		$html .= physikalis_baustein_liste( $reihe->term_id );
-		$html .= physikalis_reihe_extras( $reihe->term_id, 'Zum Moodle-Kurs dieser Reihe', 'Kahoot zu dieser Reihe' );
+		$html .= physikalis_reihe_extras( $reihe->term_id, physikalis_t( 'Zum Moodle-Kurs dieser Reihe' ), physikalis_t( 'Kahoot zu dieser Reihe' ) );
 		return $html . '</div>';
 	}
 
 	$reihen = physikalis_reihen( $stufe, $gebiet );
 	if ( ! $reihen ) {
-		return '<div ' . $huelle . '><p class="ph-leer">Hier entstehen gerade Reihen.</p></div>';
+		return '<div ' . $huelle . '><p class="ph-leer">' . esc_html( physikalis_t( 'Hier entstehen gerade Reihen.' ) ) . '</p></div>';
 	}
 
 	/* Gruppieren: Gebietsseite nach Stufe, Stufenseite nach Gebiet. */
@@ -240,7 +255,7 @@ function physikalis_render_reihen( $attribute ) {
 
 	$html = '<div ' . $huelle . '>';
 	if ( $gebiet && count( $gruppen ) > 1 ) {
-		$html .= '<div class="ph-filter" role="group" aria-label="Nach Stufe filtern" hidden><button type="button" class="ph-filter-knopf" aria-pressed="true" data-filter="">alle</button>';
+		$html .= '<div class="ph-filter" role="group" aria-label="' . esc_attr( physikalis_t( 'Nach Stufe filtern' ) ) . '" hidden><button type="button" class="ph-filter-knopf" aria-pressed="true" data-filter="">' . esc_html( physikalis_t( 'alle' ) ) . '</button>';
 		foreach ( physikalis_alle_terme( 'stufe' ) as $s ) {
 			if ( isset( $gruppen[ $s->slug ] ) ) {
 				$html .= sprintf( '<button type="button" class="ph-filter-knopf" aria-pressed="false" data-filter="%1$s">%2$s</button>', esc_attr( $s->slug ), esc_html( $s->name ) );
@@ -287,15 +302,16 @@ function physikalis_render_verweise( $attribute, $inhalt, $block ) {
 		if ( ! $ziele ) {
 			continue;
 		}
-		$html .= '<div class="ph-verweis"><p class="ph-verweis-titel">' . esc_html( $titel ) . '</p><ul>';
+		$html .= '<div class="ph-verweis"><p class="ph-verweis-titel">' . esc_html( physikalis_t( $titel ) ) . '</p><ul>';
 		foreach ( $ziele as $z ) {
-			$stufen = wp_get_object_terms( $z->ID, 'stufe', array( 'fields' => 'names' ) );
-			$zusatz = ( ! is_wp_error( $stufen ) && $stufen ) ? ' <span class="ph-stufe">(' . esc_html( implode( ', ', $stufen ) ) . ')</span>' : '';
+			$stufen = wp_get_object_terms( $z->ID, 'stufe' );
+			$stufen = is_wp_error( $stufen ) ? array() : wp_list_pluck( $stufen, 'name' );
+			$zusatz = $stufen ? ' <span class="ph-stufe">(' . esc_html( implode( ', ', $stufen ) ) . ')</span>' : '';
 			$html  .= sprintf( '<li><a href="%1$s">%2$s</a>%3$s%4$s</li>', esc_url( get_permalink( $z ) ), esc_html( get_the_title( $z ) ), $zusatz, physikalis_entwurf_marke( $z->post_status ) );
 		}
 		$html .= '</ul></div>';
 	}
-	return $html ? '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-verweise' ) ) . ' aria-label="Verwandte Bausteine">' . $html . '</nav>' : '';
+	return $html ? '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-verweise' ) ) . ' aria-label="' . esc_attr( physikalis_t( 'Verwandte Bausteine' ) ) . '">' . $html . '</nav>' : '';
 }
 
 /* ---------- Block: Pfad (Gebiet › Stufe › Reihe) bzw. Blättern innerhalb der Reihe ---------- */
@@ -320,14 +336,14 @@ function physikalis_render_reihen_nav( $attribute, $inhalt, $block ) {
 			}
 		}
 		$glieder[] = sprintf( '<a href="%1$s">%2$s</a>', esc_url( get_term_link( $reihe ) ), esc_html( $reihe->name ) );
-		return '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-pfad' ) ) . ' aria-label="Pfad"><ol><li>' . implode( '</li><li>', $glieder ) . '</li></ol></nav>';
+		return '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-pfad' ) ) . ' aria-label="' . esc_attr( physikalis_t( 'Pfad' ) ) . '"><ol><li>' . implode( '</li><li>', $glieder ) . '</li></ol></nav>';
 	}
 
 	$liste = physikalis_bausteine( $reihe->term_id );
 
 	if ( 'liste' === ( $attribute['teil'] ?? 'blaettern' ) ) {
-		$html  = '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-reihe-liste' ) ) . ' aria-label="Bausteine der Reihe">';
-		$html .= sprintf( '<p class="ph-reihe-liste-titel"><span>Reihe</span> <a href="%1$s">%2$s</a></p><ol>', esc_url( get_term_link( $reihe ) ), esc_html( $reihe->name ) );
+		$html  = '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-reihe-liste' ) ) . ' aria-label="' . esc_attr( physikalis_t( 'Bausteine der Reihe' ) ) . '">';
+		$html .= sprintf( '<p class="ph-reihe-liste-titel"><span>' . esc_html( physikalis_t( 'Reihe' ) ) . '</span> <a href="%1$s">%2$s</a></p><ol>', esc_url( get_term_link( $reihe ) ), esc_html( $reihe->name ) );
 		foreach ( $liste as $b ) {
 			$aktuell = (int) $b->ID === (int) $id;
 			$html   .= sprintf(
@@ -339,7 +355,7 @@ function physikalis_render_reihen_nav( $attribute, $inhalt, $block ) {
 				physikalis_entwurf_marke( $b->post_status )
 			);
 		}
-		return $html . '</ol>' . physikalis_reihe_extras( $reihe->term_id, 'Moodle-Kurs zur Reihe', 'Kahoot zur Reihe' ) . '</nav>';
+		return $html . '</ol>' . physikalis_reihe_extras( $reihe->term_id, physikalis_t( 'Moodle-Kurs zur Reihe' ), physikalis_t( 'Kahoot zur Reihe' ) ) . '</nav>';
 	}
 
 	$pos = null;
@@ -348,19 +364,19 @@ function physikalis_render_reihen_nav( $attribute, $inhalt, $block ) {
 			$pos = $i;
 		}
 	}
-	$html = '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-blaettern' ) ) . ' aria-label="In der Reihe blättern">';
+	$html = '<nav ' . get_block_wrapper_attributes( array( 'class' => 'ph-blaettern' ) ) . ' aria-label="' . esc_attr( physikalis_t( 'In der Reihe blättern' ) ) . '">';
 	if ( null !== $pos && $pos > 0 ) {
 		$v     = $liste[ $pos - 1 ];
-		$html .= sprintf( '<a class="ph-zurueck" href="%1$s" rel="prev"><span>Zurück</span> %2$s</a>', esc_url( get_permalink( $v ) ), esc_html( get_the_title( $v ) ) );
+		$html .= sprintf( '<a class="ph-zurueck" href="%1$s" rel="prev"><span>' . esc_html( physikalis_t( 'Zurück' ) ) . '</span> %2$s</a>', esc_url( get_permalink( $v ) ), esc_html( get_the_title( $v ) ) );
 	}
-	$html .= sprintf( '<a class="ph-reihe-link" href="%1$s">Alle Bausteine: %2$s</a>', esc_url( get_term_link( $reihe ) ), esc_html( $reihe->name ) );
+	$html .= sprintf( '<a class="ph-reihe-link" href="%1$s">%2$s</a>', esc_url( get_term_link( $reihe ) ), esc_html( sprintf( physikalis_t( 'Alle Bausteine: %s' ), $reihe->name ) ) );
 	if ( null !== $pos && $pos < count( $liste ) - 1 ) {
 		$n     = $liste[ $pos + 1 ];
-		$html .= sprintf( '<a class="ph-weiter" href="%1$s" rel="next"><span>Weiter</span> %2$s</a>', esc_url( get_permalink( $n ) ), esc_html( get_the_title( $n ) ) );
+		$html .= sprintf( '<a class="ph-weiter" href="%1$s" rel="next"><span>' . esc_html( physikalis_t( 'Weiter' ) ) . '</span> %2$s</a>', esc_url( get_permalink( $n ) ), esc_html( get_the_title( $n ) ) );
 	}
 	$moodle = get_term_meta( $reihe->term_id, 'physikalis_moodle', true );
 	if ( $moodle ) {
-		$html .= sprintf( '<a class="ph-moodle" href="%s">Moodle-Kurs zur Reihe</a>', esc_url( $moodle ) );
+		$html .= sprintf( '<a class="ph-moodle" href="%1$s">%2$s</a>', esc_url( $moodle ), esc_html( physikalis_t( 'Moodle-Kurs zur Reihe' ) ) );
 	}
 	return $html . '</nav>';
 }

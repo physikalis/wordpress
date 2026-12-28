@@ -5,7 +5,8 @@
  * Seiten: ergeben sich aus der Seitenhierarchie (Elternseite /en/ bzw. /es/).
  * Werkzeuge: /werkzeuge/<name>/ (de), /en/tools/<name>/, /es/herramientas/<name>/;
  * Unterwerkzeuge (z. B. Artikel zu einem Werkzeug) hängen den Pfad an: /en/tools/<werkzeug>/<artikel>/.
- * Ruft jemand ein Werkzeug unter der falschen Sprachadresse auf, leitet die Seite dauerhaft um.
+ * Lernseiten: /baustein/<name>/ (de), /en/lesson/<name>/, /es/leccion/<name>/; Reihen: /reihe/…, /en/unit/…, /es/unidad/….
+ * Ruft jemand ein Werkzeug oder eine Lernseite unter der falschen Sprachadresse auf, leitet die Seite dauerhaft um.
  *
  * @package physikalis
  */
@@ -27,6 +28,13 @@ function physikalis_sprachen_regeln() {
 		/* Gleiches Schema wie die Kernregeln für hierarchische Inhaltstypen mit Endpunkt „app“. */
 		$regeln[ '^' . $basis . '/(.+?)/app(/(.*))?/?$' ] = 'index.php?werkzeug=$matches[1]&app=$matches[3]';
 		$regeln[ '^' . $basis . '/(.+?)/?$' ]             = 'index.php?werkzeug=$matches[1]';
+		/* Lernseiten und Reihen: /en/lesson/<name>/, /en/unit/<name>/ bzw. /es/leccion/…, /es/unidad/… */
+		$regeln[ '^' . preg_quote( $sprache['praefix'] . '/' . $sprache['baustein'], '#' ) . '/([^/]+)/?$' ] = 'index.php?baustein=$matches[1]';
+		$basis = preg_quote( $sprache['praefix'] . '/' . $sprache['reihe'], '#' );
+		foreach ( physikalis_begriffe()['reihe'] as $slug => $angaben ) {
+			$regeln[ '^' . $basis . '/' . preg_quote( $angaben[ $sprache['praefix'] ][2] ?? $slug, '#' ) . '/?$' ] = 'index.php?reihe=' . $slug;
+		}
+		$regeln[ '^' . $basis . '/([^/]+)/?$' ] = 'index.php?reihe=$matches[1]';
 	}
 	return $regeln;
 }
@@ -75,7 +83,7 @@ function physikalis_werkzeug_pfad( $post, $leavename = false ) {
 add_filter(
 	'post_type_link',
 	static function ( $link, $post, $leavename, $sample ) {
-		if ( 'werkzeug' !== $post->post_type || '' === $post->post_name ) {
+		if ( ! in_array( $post->post_type, array( 'werkzeug', 'baustein' ), true ) || '' === $post->post_name ) {
 			return $link;
 		}
 		$sprache = physikalis_sprachen()[ physikalis_sprache_von( $post ) ];
@@ -86,17 +94,20 @@ add_filter(
 		if ( ! $sample && in_array( $post->post_status, array( 'draft', 'pending', 'auto-draft', 'future' ), true ) ) {
 			return $link;
 		}
+		if ( 'baustein' === $post->post_type ) {
+			return home_url( user_trailingslashit( $sprache['praefix'] . '/' . $sprache['baustein'] . '/' . ( $leavename ? '%baustein%' : $post->post_name ) ) );
+		}
 		return home_url( user_trailingslashit( $sprache['praefix'] . '/' . $sprache['werkzeuge'] . '/' . physikalis_werkzeug_pfad( $post, $leavename ) ) );
 	},
 	10,
 	4
 );
 
-/* Falsche Sprachadresse eines Werkzeugs → dauerhaft auf die richtige umleiten. */
+/* Falsche Sprachadresse eines Werkzeugs oder einer Lernseite → dauerhaft auf die richtige umleiten. */
 add_action(
 	'template_redirect',
 	static function () {
-		if ( ! is_singular( 'werkzeug' ) || is_preview() ) {
+		if ( ! is_singular( array( 'werkzeug', 'baustein' ) ) || is_preview() ) {
 			return;
 		}
 		$post = get_queried_object();
@@ -126,6 +137,6 @@ add_action(
 add_filter(
 	'redirect_canonical',
 	static function ( $ziel ) {
-		return is_singular( 'werkzeug' ) ? false : $ziel;
+		return is_singular( array( 'werkzeug', 'baustein' ) ) ? false : $ziel;
 	}
 );

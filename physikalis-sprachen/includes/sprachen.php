@@ -27,6 +27,8 @@ function physikalis_sprachen() {
 			'locale'    => 'de_DE',
 			'praefix'   => '',
 			'werkzeuge' => 'werkzeuge',
+			'baustein'  => 'baustein',
+			'reihe'     => 'reihe',
 			'flaggen'   => array( 'de' ),
 			'waehlen'   => 'Sprache wählen',
 			'fehlt'     => 'noch nicht übersetzt',
@@ -39,6 +41,8 @@ function physikalis_sprachen() {
 			'locale'    => 'en_US',
 			'praefix'   => 'en',
 			'werkzeuge' => 'tools',
+			'baustein'  => 'lesson',
+			'reihe'     => 'unit',
 			'flaggen'   => array( 'us', 'uk' ), /* USA oben links: das Sternenfeld bleibt immer ganz */
 			'waehlen'   => 'Choose language',
 			'fehlt'     => 'not translated yet',
@@ -51,6 +55,8 @@ function physikalis_sprachen() {
 			'locale'    => 'es_PE',
 			'praefix'   => 'es',
 			'werkzeuge' => 'herramientas',
+			'baustein'  => 'leccion',
+			'reihe'     => 'unidad',
 			'flaggen'   => array( 'es', 'pe' ),
 			'waehlen'   => 'Elegir idioma',
 			'fehlt'     => 'aún no traducido',
@@ -153,7 +159,14 @@ function physikalis_aktuelle_sprache() {
 	if ( did_action( 'wp' ) && ( is_singular() || is_page() ) ) {
 		return physikalis_sprache_von( get_queried_object_id() );
 	}
-	/* Ohne einzelnen Eintrag (z. B. 404): erstes Pfadstück nach der Startadresse. */
+	/* Suche: die Sprache steht als Feld im Suchformular (?s=…&sprache=en). */
+	if ( isset( $_GET['s'], $_GET['sprache'] ) && is_string( $_GET['sprache'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$s = sanitize_key( $_GET['sprache'] ); // phpcs:ignore WordPress.Security
+		if ( isset( physikalis_sprachen()[ $s ] ) ) {
+			return $s;
+		}
+	}
+	/* Ohne einzelnen Eintrag (z. B. Reihe, 404): erstes Pfadstück nach der Startadresse. */
 	$start = trailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
 	$pfad  = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	if ( 0 === strpos( $pfad, $start ) ) {
@@ -235,3 +248,92 @@ function physikalis_werkzeug_uebersicht_seite( $kuerzel ) {
 	$pfad    = ltrim( $sprache['praefix'] . '/' . $sprache['werkzeuge'], '/' );
 	return get_page_by_path( $pfad ) ?: null;
 }
+
+/**
+ * Adressen der angezeigten Seite in allen Sprachen, in denen es sie gibt (Einträge und Reihen).
+ *
+ * @return array<string,string> Sprachkürzel => Adresse.
+ */
+function physikalis_fassungen_adressen() {
+	static $liste = null;
+	if ( null !== $liste ) {
+		return $liste;
+	}
+	$liste = array();
+	$ziel  = get_queried_object();
+	if ( is_singular() && $ziel instanceof WP_Post && 'publish' === $ziel->post_status ) {
+		$liste = array_map( 'get_permalink', physikalis_uebersetzungen( $ziel ) );
+	} elseif ( is_tax( 'reihe' ) && $ziel instanceof WP_Term && function_exists( 'physikalis_bausteine' ) ) {
+		foreach ( array_keys( physikalis_sprachen() ) as $kuerzel ) {
+			if ( physikalis_reihe_hat_sprache( $ziel->term_id, $kuerzel ) ) {
+				$liste[ $kuerzel ] = physikalis_reihe_adresse( $ziel, $kuerzel );
+			}
+		}
+	}
+	return $liste;
+}
+
+/**
+ * Eigene Adresse einer deutschen Seite (z. B. "/optik/") in einer anderen Sprache.
+ *
+ * @param string $pfad    Pfad der deutschen Seite.
+ * @param string $kuerzel Zielsprache.
+ * @return string|null Pfad der übersetzten Seite oder null, wenn es sie nicht gibt.
+ */
+function physikalis_pfad_in_sprache( $pfad, $kuerzel ) {
+	static $merker = array();
+	if ( 'de' === $kuerzel ) {
+		return $pfad;
+	}
+	$name = trim( $pfad, '/' );
+	if ( ! array_key_exists( $kuerzel . '|' . $name, $merker ) ) {
+		$ziel = null;
+		if ( '' === $name ) {
+			$ziel = physikalis_sprach_start( $kuerzel );
+		} else {
+			$seite    = get_page_by_path( $name );
+			$fassung  = $seite ? physikalis_uebersetzungen( $seite ) : array();
+			$ziel     = isset( $fassung[ $kuerzel ] ) ? get_permalink( $fassung[ $kuerzel ] ) : null;
+		}
+		$merker[ $kuerzel . '|' . $name ] = $ziel ? wp_make_link_relative( $ziel ) : null;
+	}
+	return $merker[ $kuerzel . '|' . $name ];
+}
+
+/**
+ * Bedingung „in dieser Sprache“ für meta_query (Deutsch auch ohne Feld).
+ */
+function physikalis_sprache_bedingung( $kuerzel ) {
+	$gleich = array(
+		'key'   => 'physikalis_sprache',
+		'value' => $kuerzel,
+	);
+	if ( 'de' !== $kuerzel ) {
+		return $gleich;
+	}
+	return array(
+		'relation' => 'OR',
+		array(
+			'key'     => 'physikalis_sprache',
+			'compare' => 'NOT EXISTS',
+		),
+		array(
+			'key'     => 'physikalis_sprache',
+			'value'   => array( '', 'de' ),
+			'compare' => 'IN',
+		),
+	);
+}
+
+/* Suche und Reihen-Archive (auch ihre Feeds): nur Treffer in der Sprache der Seite. */
+add_action(
+	'pre_get_posts',
+	static function ( $abfrage ) {
+		if ( is_admin() || ! $abfrage->is_main_query() || ! ( $abfrage->is_search() || $abfrage->is_tax( array( 'reihe', 'stufe', 'gebiet' ) ) ) ) {
+			return;
+		}
+		$bedingung   = (array) $abfrage->get( 'meta_query' );
+		$bedingung[] = physikalis_sprache_bedingung( physikalis_aktuelle_sprache() );
+		$abfrage->set( 'meta_query', array_filter( $bedingung ) );
+	}
+);

@@ -221,3 +221,25 @@
 @media (prefers-reduced-motion: no-preference) {
 	.ph-knopf, .ph-filter-knopf, .ph-es-schalter { transition: background-color .15s, border-color .15s; }
 }
+
+/* Glossar (englische und spanische Lernseiten) */
+.ph-glossar {
+	border: 2px solid var(--ph-akzent);
+	border-radius: 14px;
+	padding: .75rem 1.1rem;
+	margin-block: 1.5rem;
+	background: #fff;
+}
+.ph-glossar .ph-glossar-titel { font-weight: 700; color: var(--ph-akzent-text); margin: 0; }
+.ph-glossar dl { margin: .5rem 0 0; }
+.ph-glossar dl > div { padding: .4rem 0; border-top: 1px solid var(--ph-linie); }
+.ph-glossar dl > div:first-child { border-top: 0; }
+.ph-glossar dt { font-weight: 700; }
+.ph-glossar dd { margin: 0; }
+.ph-glossar-ueben { margin-top: .5rem; border-top: 1px solid var(--ph-linie); padding-top: .5rem; }
+.ph-glossar-ueben summary { cursor: pointer; font-weight: 700; color: var(--ph-akzent-text); }
+.ph-glossar-ueben ol { padding-left: 1.4rem; margin: .5rem 0; }
+.ph-glossar-ueben li { margin-block: .6rem; }
+.ph-glossar-ueben label { display: block; }
+.ph-glossar-ueben select { font: inherit; padding: .35rem .5rem; margin-top: .25rem; max-width: 100%; border: 1px solid var(--ph-grau); border-radius: var(--ph-radius); background: #fff; color: var(--ph-tinte); }
+.ph-glossar-ueben .ph-urteil { margin-left: .5rem; font-weight: 700; }

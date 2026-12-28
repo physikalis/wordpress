@@ -6,6 +6,97 @@
 ( function () {
 	'use strict';
 
+	/* ---------- Sprache der Seite: Texte und Zahlenschreibweise ---------- */
+	const SPRACHE = ( document.documentElement.lang || 'de' ).slice( 0, 2 );
+	const TEXTE = {
+		en: {
+			'Ergebnis': 'Result', 'Zahlenwert': 'Numerical value', 'Einheit': 'Unit', 'Prüfen': 'Check', 'Tipp': 'Hint', 'Neue Werte': 'New values',
+			'Lösung zeigen': 'Show solution', 'Lösung: ': 'Solution: ', 'Richtig! ': 'Correct! ',
+			'Diese Aufgabe ist noch nicht vollständig eingerichtet.': 'This exercise is not fully set up yet.',
+			'Gib zuerst einen Zahlenwert ein.': 'Enter a numerical value first.',
+			' oder hol dir einen Tipp.': ' or get a hint.',
+			'Das stimmt noch nicht. Prüfe deine Rechnung': 'That is not right yet. Check your calculation',
+			'Der Zahlenwert stimmt. Ergänze die Einheit.': 'The numerical value is correct. Add the unit.',
+			'Zahlenwert und Einheit passen nicht zusammen. Prüfe den Vorsatz der Einheit (zum Beispiel m oder k).': 'The numerical value and the unit do not match. Check the prefix of the unit (for example, m or k).',
+			'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit.': 'The numerical value is correct, but the unit is not. Check the unit.',
+			'Das stimmt noch nicht. Auch die Einheit passt nicht zur gesuchten Größe': 'That is not right yet. The unit does not match the required quantity either',
+			'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit und ihre Schreibweise.': 'The numerical value is correct, but the unit is not. Check the unit and how it is written.',
+			'Wähle zu jeder Erklärung den passenden Fachbegriff.': 'Choose the term that matches each explanation.',
+			'Fachbegriff wählen': 'Choose a term', 'richtig': 'correct', 'noch nicht richtig': 'not right yet', '%1 von %2 richtig.': '%1 of %2 correct.', 'Neu mischen': 'Shuffle again',
+		},
+		es: {
+			'Ergebnis': 'Resultado', 'Zahlenwert': 'Valor numérico', 'Einheit': 'Unidad', 'Prüfen': 'Comprobar', 'Tipp': 'Pista', 'Neue Werte': 'Nuevos valores',
+			'Lösung zeigen': 'Mostrar solución', 'Lösung: ': 'Solución: ', 'Richtig! ': '¡Correcto! ',
+			'Diese Aufgabe ist noch nicht vollständig eingerichtet.': 'Este ejercicio todavía no está completo.',
+			'Gib zuerst einen Zahlenwert ein.': 'Primero escribe un valor numérico.',
+			' oder hol dir einen Tipp.': ' o pide una pista.',
+			'Das stimmt noch nicht. Prüfe deine Rechnung': 'Todavía no es correcto. Revisa tu cálculo',
+			'Der Zahlenwert stimmt. Ergänze die Einheit.': 'El valor numérico es correcto. Agrega la unidad.',
+			'Zahlenwert und Einheit passen nicht zusammen. Prüfe den Vorsatz der Einheit (zum Beispiel m oder k).': 'El valor numérico y la unidad no concuerdan. Revisa el prefijo de la unidad (por ejemplo, m o k).',
+			'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit.': 'El valor numérico es correcto, pero la unidad no. Revisa la unidad.',
+			'Das stimmt noch nicht. Auch die Einheit passt nicht zur gesuchten Größe': 'Todavía no es correcto. La unidad tampoco corresponde a la magnitud buscada',
+			'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit und ihre Schreibweise.': 'El valor numérico es correcto, pero la unidad no. Revisa la unidad y cómo se escribe.',
+			'Wähle zu jeder Erklärung den passenden Fachbegriff.': 'Elige el término que corresponde a cada explicación.',
+			'Fachbegriff wählen': 'Elegir término', 'richtig': 'correcto', 'noch nicht richtig': 'todavía no es correcto', '%1 von %2 richtig.': '%1 de %2 correctos.', 'Neu mischen': 'Mezclar de nuevo',
+		},
+	};
+	function T( s ) { return ( TEXTE[ SPRACHE ] && TEXTE[ SPRACHE ][ s ] ) || s; }
+
+	/* ---------- Glossar: Zuordnungsübung aus den eigenen Einträgen ---------- */
+	document.querySelectorAll( '.ph-glossar' ).forEach( function ( box ) {
+		const huelle = box.querySelector( '.ph-glossar-ueben' );
+		const paare = Array.from( box.querySelectorAll( 'dl > div' ) ).map( function ( d ) {
+			return { begriff: d.querySelector( 'dt' ).textContent, dd: d.querySelector( 'dd' ) };
+		} );
+		if ( ! huelle || paare.length < 3 ) { return; }
+		huelle.hidden = false;
+		const dl = box.querySelector( 'dl' );
+		function mischen( l ) {
+			const m = l.slice();
+			for ( let i = m.length - 1; i > 0; i-- ) { const j = Math.floor( Math.random() * ( i + 1 ) ); [ m[ i ], m[ j ] ] = [ m[ j ], m[ i ] ]; }
+			return m;
+		}
+		function bauen() {
+			huelle.querySelectorAll( ':scope > :not(summary)' ).forEach( function ( e ) { e.remove(); } );
+			const form = element( 'form' );
+			const ol = element( 'ol' );
+			const namen = paare.map( function ( p ) { return p.begriff; } ).sort( function ( a, b ) { return a.localeCompare( b, SPRACHE ); } );
+			const felder = mischen( paare ).map( function ( p ) {
+				const li = element( 'li' ), lab = element( 'label' ), wahl = element( 'select' ), urteil = element( 'span', 'ph-urteil' );
+				p.dd.childNodes.forEach( function ( n ) { lab.append( n.cloneNode( true ) ); } );
+				wahl.append( new Option( '– ' + T( 'Fachbegriff wählen' ) + ' –', '' ) );
+				namen.forEach( function ( n ) { wahl.append( new Option( n, n ) ); } );
+				lab.append( element( 'br' ), wahl );
+				li.append( lab, urteil );
+				ol.append( li );
+				wahl.addEventListener( 'change', function () { urteil.textContent = ''; } );
+				return { wahl: wahl, urteil: urteil, soll: p.begriff };
+			} );
+			const rueck = element( 'p', 'ph-rueckmeldung' ); rueck.setAttribute( 'role', 'status' ); rueck.setAttribute( 'aria-live', 'polite' );
+			const knoepfe = element( 'div', 'ph-rechen-knoepfe' );
+			const pruefen = element( 'button', 'ph-knopf ph-knopf-haupt', T( 'Prüfen' ) ); pruefen.type = 'submit';
+			const neu = element( 'button', 'ph-knopf', T( 'Neu mischen' ) ); neu.type = 'button';
+			neu.addEventListener( 'click', bauen );
+			knoepfe.append( pruefen, neu );
+			form.addEventListener( 'submit', function ( e ) {
+				e.preventDefault();
+				let gut = 0;
+				felder.forEach( function ( f ) {
+					const ok = f.wahl.value === f.soll;
+					gut += ok ? 1 : 0;
+					f.urteil.textContent = f.wahl.value ? ( ok ? '✓ ' + T( 'richtig' ) : '✗ ' + T( 'noch nicht richtig' ) ) : '';
+				} );
+				rueck.textContent = T( '%1 von %2 richtig.' ).replace( '%1', gut ).replace( '%2', felder.length );
+				rueck.className = 'ph-rueckmeldung ph-' + ( gut === felder.length ? 'richtig' : 'halb' );
+			} );
+			form.append( element( 'p', '', T( 'Wähle zu jeder Erklärung den passenden Fachbegriff.' ) ), ol, knoepfe, rueck );
+			huelle.append( form );
+		}
+		bauen();
+		/* Beim Üben die Liste mit den Lösungen ausblenden. */
+		huelle.addEventListener( 'toggle', function () { dl.hidden = huelle.open; } );
+	} );
+
 	/* ---------- Wortschatz: Spanisch ein-/ausblenden ---------- */
 	document.querySelectorAll( '.ph-wortschatz' ).forEach( function ( box ) {
 		const k = box.querySelector( '.ph-es-schalter' );
@@ -52,7 +143,9 @@
 
 	/* ---------- Rechenaufgabe ---------- */
 	function zahlLesen( text ) {
-		const t = String( text ).trim().replace( /\s/g, '' ).replace( /−/g, '-' ).replace( /\.(?=\d{3}(\D|$))/g, '' ).replace( ',', '.' );
+		let t = String( text ).trim().replace( /\s/g, '' ).replace( /−/g, '-' );
+		/* Englisch: 1,250.5 – sonst 1.250,5. Ein einzelnes „falsches“ Trennzeichen (1,5 bzw. 1.5) gilt immer als Dezimalzeichen. */
+		t = SPRACHE === 'en' ? t.replace( /,(?=\d{3}(\D|$))/g, '' ).replace( ',', '.' ) : t.replace( /\.(?=\d{3}(\D|$))/g, '' ).replace( ',', '.' );
 		return t === '' ? NaN : Number( t );
 	}
 	/* Steht im Zahlenfeld auch eine Einheit („16,7 Ω“), wird sie abgetrennt. */
@@ -119,7 +212,7 @@
 		return erg;
 	}
 	function zahlZeigen( x, stellen ) {
-		return x.toLocaleString( 'de-DE', { maximumFractionDigits: stellen, useGrouping: false } );
+		return x.toLocaleString( SPRACHE === 'en' ? 'en-US' : 'de-DE', { maximumFractionDigits: stellen, useGrouping: false } );
 	}
 	function stellenVon( schritt ) {
 		const s = String( schritt );
@@ -186,19 +279,19 @@
 
 		const form = element( 'form', 'ph-rechen-form' );
 		const zeile = element( 'div', 'ph-rechen-eingabe' );
-		const lab = element( 'label', '', ( k.groesse || 'Ergebnis' ) + ' =' );
+		const lab = element( 'label', '', ( k.groesse || T( 'Ergebnis' ) ) + ' =' );
 		const zahl = element( 'input' );
 		zahl.type = 'text'; zahl.inputMode = 'decimal'; zahl.autocomplete = 'off'; zahl.id = 'ph-rechen-' + nr; lab.htmlFor = zahl.id;
-		zahl.setAttribute( 'aria-label', 'Zahlenwert' );
+		zahl.setAttribute( 'aria-label', T( 'Zahlenwert' ) );
 		const einheit = element( 'input' );
-		einheit.type = 'text'; einheit.autocomplete = 'off'; einheit.placeholder = 'Einheit'; einheit.setAttribute( 'aria-label', 'Einheit' ); einheit.className = 'ph-einheit';
+		einheit.type = 'text'; einheit.autocomplete = 'off'; einheit.placeholder = T( 'Einheit' ); einheit.setAttribute( 'aria-label', T( 'Einheit' ) ); einheit.className = 'ph-einheit';
 		zeile.append( lab, zahl );
 		if ( k.einheit ) { zeile.append( einheit ); }
 		const knoepfe = element( 'div', 'ph-rechen-knoepfe' );
-		const pruefen = element( 'button', 'ph-knopf ph-knopf-haupt', 'Prüfen' ); pruefen.type = 'submit';
-		const tipp = element( 'button', 'ph-knopf', 'Tipp' ); tipp.type = 'button';
-		const neu = element( 'button', 'ph-knopf', 'Neue Werte' ); neu.type = 'button';
-		const loes = element( 'button', 'ph-knopf ph-knopf-leise', 'Lösung zeigen' ); loes.type = 'button';
+		const pruefen = element( 'button', 'ph-knopf ph-knopf-haupt', T( 'Prüfen' ) ); pruefen.type = 'submit';
+		const tipp = element( 'button', 'ph-knopf', T( 'Tipp' ) ); tipp.type = 'button';
+		const neu = element( 'button', 'ph-knopf', T( 'Neue Werte' ) ); neu.type = 'button';
+		const loes = element( 'button', 'ph-knopf ph-knopf-leise', T( 'Lösung zeigen' ) ); loes.type = 'button';
 		knoepfe.append( pruefen );
 		if ( k.tipps && k.tipps.length ) { knoepfe.append( tipp ); }
 		knoepfe.append( neu, loes );
@@ -228,42 +321,42 @@
 		}
 		form.addEventListener( 'submit', function ( e ) {
 			e.preventDefault();
-			if ( ! isFinite( erwartet ) ) { rueck.textContent = 'Diese Aufgabe ist noch nicht vollständig eingerichtet.'; return; }
+			if ( ! isFinite( erwartet ) ) { rueck.textContent = T( 'Diese Aufgabe ist noch nicht vollständig eingerichtet.' ); return; }
 			const ein = k.einheit ? eingabeTrennen( zahl.value, einheit.value ) : { zahl: zahl.value, einheit: '' };
 			const x = zahlLesen( ein.zahl );
-			if ( isNaN( x ) ) { rueck.textContent = 'Gib zuerst einen Zahlenwert ein.'; rueck.className = 'ph-rueckmeldung ph-falsch'; zahl.focus(); return; }
+			if ( isNaN( x ) ) { rueck.textContent = T( 'Gib zuerst einen Zahlenwert ein.' ); rueck.className = 'ph-rueckmeldung ph-falsch'; zahl.focus(); return; }
 			const tol = Math.max( Math.abs( erwartet ) * ( Number( k.toleranz ) || 0 ) / 100, Math.pow( 10, -stellen ) / 2 );
 			const passt = function ( w ) { return Math.abs( w - erwartet ) <= tol; };
-			const tippHinweis = k.tipps && k.tipps.length ? ' oder hol dir einen Tipp.' : '.';
+			const tippHinweis = k.tipps && k.tipps.length ? T( ' oder hol dir einen Tipp.' ) : '.';
 			function melde( text, art ) { rueck.textContent = text; rueck.className = 'ph-rueckmeldung ph-' + art; }
 
 			if ( ! k.einheit ) {
-				if ( passt( x ) ) { melde( 'Richtig! ' + loesungText(), 'richtig' ); } else { melde( 'Das stimmt noch nicht. Prüfe deine Rechnung' + tippHinweis, 'falsch' ); }
+				if ( passt( x ) ) { melde( T( 'Richtig! ' ) + loesungText(), 'richtig' ); } else { melde( T( 'Das stimmt noch nicht. Prüfe deine Rechnung' ) + tippHinweis, 'falsch' ); }
 				return;
 			}
 			if ( ! String( ein.einheit ).trim() ) {
-				if ( passt( x ) ) { melde( 'Der Zahlenwert stimmt. Ergänze die Einheit.', 'halb' ); } else { melde( 'Das stimmt noch nicht. Prüfe deine Rechnung' + tippHinweis, 'falsch' ); }
+				if ( passt( x ) ) { melde( T( 'Der Zahlenwert stimmt. Ergänze die Einheit.' ), 'halb' ); } else { melde( T( 'Das stimmt noch nicht. Prüfe deine Rechnung' ) + tippHinweis, 'falsch' ); }
 				return;
 			}
 			const soll = einheitLesen( k.einheit ), ist = einheitLesen( ein.einheit );
 			if ( soll && ist ) {
 				if ( soll.d.join() === ist.d.join() ) {
 					// Gleiche Art von Einheit: in die erwartete Einheit umrechnen (Vorsätze, V/A = Ω, N·m = J …).
-					if ( passt( x * ist.f / soll.f ) ) { melde( 'Richtig! ' + loesungText(), 'richtig' ); }
-					else if ( passt( x ) ) { melde( 'Zahlenwert und Einheit passen nicht zusammen. Prüfe den Vorsatz der Einheit (zum Beispiel m oder k).', 'halb' ); }
-					else { melde( 'Das stimmt noch nicht. Prüfe deine Rechnung' + tippHinweis, 'falsch' ); }
+					if ( passt( x * ist.f / soll.f ) ) { melde( T( 'Richtig! ' ) + loesungText(), 'richtig' ); }
+					else if ( passt( x ) ) { melde( T( 'Zahlenwert und Einheit passen nicht zusammen. Prüfe den Vorsatz der Einheit (zum Beispiel m oder k).' ), 'halb' ); }
+					else { melde( T( 'Das stimmt noch nicht. Prüfe deine Rechnung' ) + tippHinweis, 'falsch' ); }
 				} else if ( passt( x ) ) {
-					melde( 'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit.', 'halb' );
+					melde( T( 'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit.' ), 'halb' );
 				} else {
-					melde( 'Das stimmt noch nicht. Auch die Einheit passt nicht zur gesuchten Größe' + ( k.groesse ? ' ' + k.groesse : '' ) + '.', 'falsch' );
+					melde( T( 'Das stimmt noch nicht. Auch die Einheit passt nicht zur gesuchten Größe' ) + ( k.groesse ? ' ' + k.groesse : '' ) + '.', 'falsch' );
 				}
 				return;
 			}
 			// Einheit nicht in der Liste (z. B. °C): Schreibweise vergleichen.
 			const gleich = einheitNorm( ein.einheit ) === einheitNorm( k.einheit );
-			if ( passt( x ) && gleich ) { melde( 'Richtig! ' + loesungText(), 'richtig' ); }
-			else if ( passt( x ) ) { melde( 'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit und ihre Schreibweise.', 'halb' ); }
-			else { melde( 'Das stimmt noch nicht. Prüfe deine Rechnung' + tippHinweis, 'falsch' ); }
+			if ( passt( x ) && gleich ) { melde( T( 'Richtig! ' ) + loesungText(), 'richtig' ); }
+			else if ( passt( x ) ) { melde( T( 'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit und ihre Schreibweise.' ), 'halb' ); }
+			else { melde( T( 'Das stimmt noch nicht. Prüfe deine Rechnung' ) + tippHinweis, 'falsch' ); }
 		} );
 		tipp.addEventListener( 'click', function () {
 			if ( tippNr >= k.tipps.length ) { return; }
@@ -276,7 +369,7 @@
 		} );
 		neu.addEventListener( 'click', neueWerte );
 		loes.addEventListener( 'click', function () {
-			if ( isFinite( erwartet ) ) { rueck.textContent = 'Lösung: ' + loesungText(); rueck.className = 'ph-rueckmeldung ph-loesung'; }
+			if ( isFinite( erwartet ) ) { rueck.textContent = T( 'Lösung: ' ) + loesungText(); rueck.className = 'ph-rueckmeldung ph-loesung'; }
 		} );
 		neueWerte();
 	} );

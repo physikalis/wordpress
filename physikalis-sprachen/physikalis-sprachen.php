@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Physikalis – Sprachen
  * Description:       Mehrsprachigkeit für physikalis.de (Deutsch, Englisch, Spanisch) ohne fremdes Plugin: Sprachfeld und Übersetzungsgruppe je Seite, Baustein und Werkzeug, Adressen /en/… und /es/…, hreflang, Sprache der Seite, Menü je Sprache und Sprachumschalter mit Flaggen.
- * Version:           0.1.2
+ * Version:           0.2.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Physikalis
@@ -18,13 +18,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PHYSIKALIS_SPRACHEN_VERSION', '0.1.2' );
+define( 'PHYSIKALIS_SPRACHEN_VERSION', '0.2.0' );
 define( 'PHYSIKALIS_SPRACHEN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PHYSIKALIS_SPRACHEN_URL', plugin_dir_url( __FILE__ ) );
 
 require_once PHYSIKALIS_SPRACHEN_DIR . 'includes/sprachen.php';
+require_once PHYSIKALIS_SPRACHEN_DIR . 'includes/begriffe.php';
 require_once PHYSIKALIS_SPRACHEN_DIR . 'includes/adressen.php';
 require_once PHYSIKALIS_SPRACHEN_DIR . 'includes/seitenkopf.php';
+require_once PHYSIKALIS_SPRACHEN_DIR . 'includes/vorlagen.php';
 require_once PHYSIKALIS_SPRACHEN_DIR . 'includes/flaggen.php';
 
 add_action(

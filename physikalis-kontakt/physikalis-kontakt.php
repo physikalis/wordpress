@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Physikalis – Kontakt
  * Description:       Kontaktformular ohne CAPTCHA: Verschlüsselung im Browser (OpenPGP), Rechenaufgabe statt Bilderrätsel, Bestätigung per Mail. Dazu maskierte Mailadresse und Schlüsselangaben als Shortcodes: [physikalis_kontakt], [physikalis_mail], [physikalis_schluessel].
- * Version:           0.2.1
+ * Version:           0.3.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Physikalis
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PHYSIKALIS_KONTAKT_VERSION', '0.2.1' );
+define( 'PHYSIKALIS_KONTAKT_VERSION', '0.3.0' );
 define( 'PHYSIKALIS_KONTAKT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PHYSIKALIS_KONTAKT_URL', plugin_dir_url( __FILE__ ) );
 
@@ -42,6 +42,7 @@ const PHYSIKALIS_KONTAKT = array(
 	'max_zeichen'  => 60000,                         // Höchstlänge des verschlüsselten Blocks.
 );
 
+require_once PHYSIKALIS_KONTAKT_DIR . 'includes/texte.php';
 require_once PHYSIKALIS_KONTAKT_DIR . 'includes/schutz.php';
 require_once PHYSIKALIS_KONTAKT_DIR . 'includes/rest.php';
 require_once PHYSIKALIS_KONTAKT_DIR . 'includes/shortcodes.php';

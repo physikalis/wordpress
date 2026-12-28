@@ -14,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Einheitliche Fehlerantwort. */
-function physikalis_kontakt_fehler( string $code, int $status = 400 ): WP_REST_Response {
+function physikalis_kontakt_fehler( string $code, int $status = 400, string $sprache = 'de' ): WP_REST_Response {
 	$texte = array(
 		'aufgabe'       => 'Die automatische Prüfung hat nicht geklappt. Lade die Seite bitte neu und versuche es noch einmal.',
 		'abgelaufen'    => 'Die Seite war zu lange offen. Lade sie bitte neu, dein Text bleibt erhalten, wenn du ihn vorher kopierst.',
@@ -31,7 +31,7 @@ function physikalis_kontakt_fehler( string $code, int $status = 400 ): WP_REST_R
 		array(
 			'ok'      => false,
 			'code'    => $code,
-			'meldung' => $texte[ $code ] ?? 'Unbekannter Fehler.',
+			'meldung' => physikalis_kontakt_t( $texte[ $code ] ?? 'Unbekannter Fehler.', $sprache ),
 		),
 		$status
 	);
@@ -78,7 +78,8 @@ add_action(
 
 /** Schritt 1: prüfen, ablegen, Bestätigungsmail schicken. */
 function physikalis_kontakt_senden( WP_REST_Request $anfrage ): WP_REST_Response {
-	$ok = new WP_REST_Response( array( 'ok' => true ) );
+	$ok      = new WP_REST_Response( array( 'ok' => true ) );
+	$sprache = physikalis_kontakt_sprache_aus( $anfrage->get_param( 'sprache' ) );
 
 	// Falle: Das versteckte Feld füllt nur ein Bot. Er bekommt dieselbe Antwort wie ein Mensch.
 	if ( '' !== trim( (string) $anfrage->get_param( 'webseite' ) ) ) {
@@ -87,25 +88,25 @@ function physikalis_kontakt_senden( WP_REST_Request $anfrage ): WP_REST_Response
 
 	$fehler = physikalis_kontakt_loesung_pruefen( $anfrage->get_param( 'loesung' ) );
 	if ( $fehler ) {
-		return physikalis_kontakt_fehler( $fehler );
+		return physikalis_kontakt_fehler( $fehler, 400, $sprache );
 	}
 
 	$adresse = trim( (string) $anfrage->get_param( 'adresse' ) );
 	if ( strlen( $adresse ) > 254 || preg_match( '/[\r\n,;<>"]/', $adresse ) || ! is_email( $adresse ) ) {
-		return physikalis_kontakt_fehler( 'adresse' );
+		return physikalis_kontakt_fehler( 'adresse', 400, $sprache );
 	}
 
 	$nachricht = str_replace( "\r\n", "\n", (string) $anfrage->get_param( 'nachricht' ) );
 	if ( ! physikalis_kontakt_ist_pgp( $nachricht ) ) {
-		return physikalis_kontakt_fehler( 'nachricht' );
+		return physikalis_kontakt_fehler( 'nachricht', 400, $sprache );
 	}
 
 	if ( ! physikalis_kontakt_netz_zaehlen() ) {
-		return physikalis_kontakt_fehler( 'netz', 429 );
+		return physikalis_kontakt_fehler( 'netz', 429, $sprache );
 	}
 	$fehler = physikalis_kontakt_adresse_zaehlen( $adresse );
 	if ( $fehler ) {
-		return physikalis_kontakt_fehler( $fehler, 429 );
+		return physikalis_kontakt_fehler( $fehler, 429, $sprache );
 	}
 
 	$token = bin2hex( random_bytes( 24 ) );
@@ -120,16 +121,14 @@ function physikalis_kontakt_senden( WP_REST_Request $anfrage ): WP_REST_Response
 		PHYSIKALIS_KONTAKT['gueltig_h'] * HOUR_IN_SECONDS
 	);
 
-	$link = add_query_arg( 't', $token, home_url( PHYSIKALIS_KONTAKT['seite'] ) );
-	$text = "Hallo,\n\n"
-		. "auf physikalis.de wurde mit dieser Adresse eine Nachricht an Physikalis geschrieben.\n"
-		. "Wenn du das warst, öffne diesen Link und klicke dort auf „Jetzt zustellen“:\n\n"
-		. $link . "\n\n"
-		. "Wenn nicht, musst du nichts tun. Die Nachricht wird nach 24 Stunden gelöscht.\n\n"
-		. "Physikalis\n";
+	$link = add_query_arg( 't', $token, physikalis_kontakt_seite( $sprache ) );
+	$text = sprintf(
+		physikalis_kontakt_t( "Hallo,\n\nauf physikalis.de wurde mit dieser Adresse eine Nachricht an Physikalis geschrieben.\nWenn du das warst, öffne diesen Link und klicke dort auf „Jetzt zustellen“:\n\n%s\n\nWenn nicht, musst du nichts tun. Die Nachricht wird nach 24 Stunden gelöscht.\n\nPhysikalis\n", $sprache ),
+		$link
+	);
 	$gesendet = physikalis_kontakt_mail(
 		$adresse,
-		'Bitte bestätige deine Nachricht an Physikalis',
+		physikalis_kontakt_t( 'Bitte bestätige deine Nachricht an Physikalis', $sprache ),
 		$text,
 		array(
 			'From: ' . PHYSIKALIS_KONTAKT['name'] . ' <' . PHYSIKALIS_KONTAKT['absender'] . '>',
@@ -140,21 +139,22 @@ function physikalis_kontakt_senden( WP_REST_Request $anfrage ): WP_REST_Response
 	if ( ! $gesendet ) {
 		delete_transient( physikalis_kontakt_ablage( $token ) );
 		physikalis_kontakt_adresse_freigeben( $adresse, $zeit );
-		return physikalis_kontakt_fehler( 'mail', 503 );
+		return physikalis_kontakt_fehler( 'mail', 503, $sprache );
 	}
 	return $ok;
 }
 
 /** Schritt 2: nach dem Klick auf „Jetzt zustellen“ an das Postfach schicken. */
 function physikalis_kontakt_zustellen( WP_REST_Request $anfrage ): WP_REST_Response {
-	$token = (string) $anfrage->get_param( 't' );
+	$sprache = physikalis_kontakt_sprache_aus( $anfrage->get_param( 'sprache' ) );
+	$token   = (string) $anfrage->get_param( 't' );
 	if ( ! preg_match( '/^[0-9a-f]{48}$/', $token ) ) {
-		return physikalis_kontakt_fehler( 'token', 410 );
+		return physikalis_kontakt_fehler( 'token', 410, $sprache );
 	}
 	$name  = physikalis_kontakt_ablage( $token );
 	$daten = get_transient( $name );
 	if ( ! is_array( $daten ) ) {
-		return physikalis_kontakt_fehler( 'token', 410 );
+		return physikalis_kontakt_fehler( 'token', 410, $sprache );
 	}
 	delete_transient( $name ); // Erst löschen, dann senden: ein Doppelklick stellt nicht zweimal zu.
 
@@ -171,7 +171,7 @@ function physikalis_kontakt_zustellen( WP_REST_Request $anfrage ): WP_REST_Respo
 	);
 	if ( ! $gesendet ) {
 		set_transient( $name, $daten, PHYSIKALIS_KONTAKT['gueltig_h'] * HOUR_IN_SECONDS );
-		return physikalis_kontakt_fehler( 'mail', 503 );
+		return physikalis_kontakt_fehler( 'mail', 503, $sprache );
 	}
 	physikalis_kontakt_adresse_freigeben( $daten['adresse'], (int) $daten['zeit'] );
 	return new WP_REST_Response( array( 'ok' => true ) );

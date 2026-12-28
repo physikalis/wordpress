@@ -1,5 +1,5 @@
 /*!
- * Physikalis – Kontakt 0.2.1
+ * Physikalis – Kontakt 0.3.0
  * © 2026 Physikalis (physikalis.de), GPL-3.0-or-later
  *
  * - setzt maskierte Mailadressen zusammen (.ph-mail)
@@ -11,6 +11,8 @@
 	'use strict';
 
 	const K = window.PhysikalisKontakt || {};
+	/* Text in der Sprache der Seite; ohne Übersetzung deutsch. */
+	const T = ( s ) => ( K.texte && K.texte[ s ] ) || s;
 
 	/* ---------- Mailadressen ---------- */
 	document.querySelectorAll( '.ph-mail[data-a][data-b]' ).forEach( ( el ) => {
@@ -98,7 +100,7 @@
 		let json = {};
 		try { json = await r.json(); } catch ( e ) { /* leer */ }
 		if ( ! r.ok || json.ok === false ) {
-			const f = new Error( json.meldung || 'Der Server antwortet gerade nicht. Versuche es bitte später noch einmal.' );
+			const f = new Error( json.meldung || T( 'Der Server antwortet gerade nicht. Versuche es bitte später noch einmal.' ) );
 			f.code = json.code;
 			throw f;
 		}
@@ -125,7 +127,7 @@
 		const armiert = await ( await fetch( K.schluessel, { credentials: 'omit' } ) ).text();
 		const schluessel = await openpgp.readKey( { armoredKey: armiert } );
 		if ( schluessel.getFingerprint().toUpperCase() !== String( K.fingerabdruck ).toUpperCase() ) {
-			throw new Error( 'Der Schlüssel auf dem Server passt nicht zum veröffentlichten Fingerabdruck. Bitte nichts senden und Physikalis anders benachrichtigen.' );
+			throw new Error( T( 'Der Schlüssel auf dem Server passt nicht zum veröffentlichten Fingerabdruck. Bitte nichts senden und Physikalis anders benachrichtigen.' ) );
 		}
 		const block = await openpgp.encrypt( {
 			message: await openpgp.createMessage( { text } ),
@@ -163,13 +165,13 @@
 			const adresse = f.adresse.value.trim();
 			const betreff = f.betreff.value.trim();
 			const nachricht = f.nachricht.value.trim();
-			if ( ! f.adresse.checkValidity() || ! adresse ) { zeige( 'Bitte gib eine gültige E-Mail-Adresse an.', 'fehler' ); f.adresse.focus(); return; }
-			if ( ! betreff ) { zeige( 'Bitte gib einen Betreff an.', 'fehler' ); f.betreff.focus(); return; }
-			if ( nachricht.length < 10 ) { zeige( 'Bitte schreib eine Nachricht.', 'fehler' ); f.nachricht.focus(); return; }
+			if ( ! f.adresse.checkValidity() || ! adresse ) { zeige( T( 'Bitte gib eine gültige E-Mail-Adresse an.' ), 'fehler' ); f.adresse.focus(); return; }
+			if ( ! betreff ) { zeige( T( 'Bitte gib einen Betreff an.' ), 'fehler' ); f.betreff.focus(); return; }
+			if ( nachricht.length < 10 ) { zeige( T( 'Bitte schreib eine Nachricht.' ), 'fehler' ); f.nachricht.focus(); return; }
 
 			knopf.disabled = true;
 			try {
-				zeige( 'Verschlüssele …' );
+				zeige( T( 'Verschlüssele …' ) );
 				const zeit = new Date().toLocaleString( 'de-DE', { dateStyle: 'long', timeStyle: 'short' } );
 				const block = await verschluesseln(
 					'Von: ' + adresse + '\nBetreff: ' + betreff + '\nGeschrieben: ' + zeit + ' (Kontaktformular physikalis.de)\n\n' + nachricht + '\n'
@@ -179,17 +181,18 @@
 				const ablauf = aufgabe && Number( ( /&e=(\d+)/.exec( aufgabe.salt ) || [] )[ 1 ] ) * 1000;
 				if ( ! aufgabe || ! ablauf || Date.now() > ablauf - 120000 ) await neueAufgabe();
 
-				zeige( 'Kurze Prüfung läuft … 0 %' );
-				const zahl = await loesen( aufgabe, ( q ) => zeige( 'Kurze Prüfung läuft … ' + Math.round( q * 100 ) + ' %' ) );
+				zeige( T( 'Kurze Prüfung läuft …' ) + ' 0 %' );
+				const zahl = await loesen( aufgabe, ( q ) => zeige( T( 'Kurze Prüfung läuft …' ) + ' ' + Math.round( q * 100 ) + ' %' ) );
 				const rest = ( Number( K.mindest ) || 5 ) * 1000 + 700 - ( Date.now() - geholt );
 				if ( rest > 0 ) await warten( rest );
 
-				zeige( 'Sende …' );
+				zeige( T( 'Sende …' ) );
 				const benutzt = aufgabe;
 				aufgabe = null;
 				await holen( 'senden', {
 					adresse,
 					nachricht: block,
+					sprache: K.sprache || 'de',
 					webseite: f.webseite.value,
 					loesung: { salt: benutzt.salt, number: zahl, challenge: benutzt.challenge, signature: benutzt.signature },
 				} );
@@ -198,17 +201,18 @@
 				fertig.className = 'ph-kontakt ph-kontakt-fertig';
 				fertig.setAttribute( 'role', 'status' );
 				const p1 = document.createElement( 'p' );
-				p1.innerHTML = '<strong>Fast geschafft.</strong> Wir haben eine Mail an <strong></strong> geschickt. Öffne den Link darin und klicke auf „Jetzt zustellen“.';
-				p1.querySelectorAll( 'strong' )[ 1 ].textContent = adresse;
+				const stark = ( s ) => Object.assign( document.createElement( 'strong' ), { textContent: s } );
+				const satz = T( 'Wir haben eine Mail an %s geschickt. Öffne den Link darin und klicke auf „Jetzt zustellen“.' ).split( '%s' );
+				p1.append( stark( T( 'Fast geschafft.' ) ), ' ' + satz[ 0 ], stark( adresse ), satz[ 1 ] || '' );
 				const p2 = document.createElement( 'p' );
 				p2.className = 'ph-kontakt-leise';
-				p2.textContent = 'Der Link gilt 24 Stunden. Ohne Bestätigung wird die Nachricht gelöscht. Keine Mail bekommen? Sieh im Spam-Ordner nach.';
+				p2.textContent = T( 'Der Link gilt 24 Stunden. Ohne Bestätigung wird die Nachricht gelöscht. Keine Mail bekommen? Sieh im Spam-Ordner nach.' );
 				fertig.append( p1, p2 );
 				form.replaceWith( fertig );
 			} catch ( e ) {
 				zeige( e && e.message && e.message !== 'openpgp' && e.message !== 'aufgabe'
 					? e.message
-					: 'Das hat nicht geklappt. Lade die Seite bitte neu und versuche es noch einmal.', 'fehler' );
+					: T( 'Das hat nicht geklappt. Lade die Seite bitte neu und versuche es noch einmal.' ), 'fehler' );
 				knopf.disabled = false;
 				if ( ! aufgabe ) neueAufgabe().catch( () => {} );
 			}
@@ -222,12 +226,12 @@
 		const status = best.querySelector( '.ph-kontakt-status' );
 		knopf.addEventListener( 'click', async () => {
 			knopf.disabled = true;
-			status.textContent = 'Stelle zu …';
+			status.textContent = T( 'Stelle zu …' );
 			try {
-				await holen( 'zustellen', { t: best.dataset.t } );
+				await holen( 'zustellen', { t: best.dataset.t, sprache: K.sprache || 'de' } );
 				knopf.remove();
 				status.dataset.art = 'ok';
-				status.textContent = 'Danke! Deine Nachricht ist angekommen.';
+				status.textContent = T( 'Danke! Deine Nachricht ist angekommen.' );
 			} catch ( e ) {
 				status.dataset.art = 'fehler';
 				status.textContent = e.message;

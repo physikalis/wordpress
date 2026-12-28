@@ -49,6 +49,8 @@ function physikalis_kontakt_skript(): void {
 				'schluessel'    => PHYSIKALIS_KONTAKT_URL . PHYSIKALIS_KONTAKT['schluessel'] . '?ver=' . PHYSIKALIS_KONTAKT_VERSION,
 				'fingerabdruck' => PHYSIKALIS_KONTAKT['fingerabdruck'],
 				'mindest'       => PHYSIKALIS_KONTAKT['mindest_s'],
+				'sprache'       => physikalis_kontakt_sprache(),
+				'texte'         => (object) ( physikalis_kontakt_texte()[ physikalis_kontakt_sprache() ] ?? array() ),
 			)
 		) . ';',
 		'before'
@@ -66,7 +68,8 @@ function physikalis_kontakt_adresse( $atts ): string {
 		'physikalis_mail'
 	);
 	physikalis_kontakt_skript();
-	$ersatz = $a['name'] . ' [at] ' . str_replace( '.', ' [punkt] ', $a['domain'] );
+	$punkt  = array( 'en' => ' [dot] ', 'es' => ' [punto] ' );
+	$ersatz = $a['name'] . ' [at] ' . str_replace( '.', $punkt[ function_exists( 'physikalis_aktuelle_sprache' ) ? physikalis_aktuelle_sprache() : 'de' ] ?? ' [punkt] ', $a['domain'] );
 	return sprintf(
 		'<span class="ph-mail" data-a="%s" data-b="%s">%s</span>',
 		esc_attr( strrev( $a['name'] ) ),
@@ -85,8 +88,8 @@ function physikalis_kontakt_fingerabdruck(): string {
 function physikalis_kontakt_schluessel(): string {
 	physikalis_kontakt_skript();
 	return '<div class="ph-schluessel">'
-		. '<p class="ph-schluessel-fp"><span>Fingerabdruck</span> <code>' . esc_html( physikalis_kontakt_fingerabdruck() ) . '</code></p>'
-		. '<p><a href="' . esc_url( PHYSIKALIS_KONTAKT_URL . PHYSIKALIS_KONTAKT['schluessel'] ) . '" download="physikalis-oeffentlicher-schluessel.asc">Öffentlichen Schlüssel herunterladen (.asc)</a></p>'
+		. '<p class="ph-schluessel-fp"><span>' . esc_html( physikalis_kontakt_t( 'Fingerabdruck' ) ) . '</span> <code>' . esc_html( physikalis_kontakt_fingerabdruck() ) . '</code></p>'
+		. '<p><a href="' . esc_url( PHYSIKALIS_KONTAKT_URL . PHYSIKALIS_KONTAKT['schluessel'] ) . '" download="physikalis-oeffentlicher-schluessel.asc">' . esc_html( physikalis_kontakt_t( 'Öffentlichen Schlüssel herunterladen (.asc)' ) ) . '</a></p>'
 		. '</div>';
 }
 
@@ -99,14 +102,18 @@ function physikalis_kontakt_formular(): string {
 	if ( '' !== $token ) {
 		$daten = preg_match( '/^[0-9a-f]{48}$/', $token ) ? get_transient( physikalis_kontakt_ablage( $token ) ) : false;
 		if ( ! is_array( $daten ) ) {
-			return '<div class="ph-kontakt ph-kontakt-hinweis"><p><strong>Dieser Link ist ungültig oder abgelaufen.</strong> '
-				. 'Vielleicht ist die Nachricht schon zugestellt, oder sie war älter als 24 Stunden. '
-				. '<a href="' . esc_url( home_url( PHYSIKALIS_KONTAKT['seite'] ) ) . '">Neue Nachricht schreiben</a></p></div>';
+			return '<div class="ph-kontakt ph-kontakt-hinweis"><p><strong>' . esc_html( physikalis_kontakt_t( 'Dieser Link ist ungültig oder abgelaufen.' ) ) . '</strong> '
+				. esc_html( physikalis_kontakt_t( 'Vielleicht ist die Nachricht schon zugestellt, oder sie war älter als 24 Stunden.' ) )
+				. ' <a href="' . esc_url( physikalis_kontakt_seite( physikalis_kontakt_sprache() ) ) . '">' . esc_html( physikalis_kontakt_t( 'Neue Nachricht schreiben' ) ) . '</a></p></div>';
 		}
-		$wann = wp_date( 'j. F Y, H:i', (int) $daten['zeit'] );
+		$form = array(
+			'en' => 'F j, Y, g:i a',
+			'es' => 'd/m/Y, H:i',
+		);
+		$wann = wp_date( $form[ physikalis_kontakt_sprache() ] ?? 'j. F Y, H:i', (int) $daten['zeit'] );
 		return '<div class="ph-kontakt ph-kontakt-bestaetigen" data-t="' . esc_attr( $token ) . '">'
-			. '<p>Deine Nachricht vom <strong>' . esc_html( $wann ) . ' Uhr</strong> ist bereit.</p>'
-			. '<button type="button" class="ph-knopf">Jetzt zustellen</button>'
+			. '<p>' . sprintf( esc_html( physikalis_kontakt_t( 'Deine Nachricht vom %s Uhr ist bereit.' ) ), '<strong>' . esc_html( $wann ) . '</strong>' ) . '</p>'
+			. '<button type="button" class="ph-knopf">' . esc_html( physikalis_kontakt_t( 'Jetzt zustellen' ) ) . '</button>'
 			. '<p class="ph-kontakt-status" role="status" aria-live="polite"></p>'
 			. '</div>';
 	}
@@ -114,21 +121,21 @@ function physikalis_kontakt_formular(): string {
 	ob_start();
 	?>
 <form class="ph-kontakt" novalidate>
-	<label for="ph-k-adresse">Deine E-Mail-Adresse <small>(nur für die Antwort)</small></label>
+	<label for="ph-k-adresse"><?php echo esc_html( physikalis_kontakt_t( 'Deine E-Mail-Adresse' ) ); ?> <small><?php echo esc_html( physikalis_kontakt_t( '(nur für die Antwort)' ) ); ?></small></label>
 	<input id="ph-k-adresse" name="adresse" type="email" autocomplete="email" required maxlength="254">
-	<label for="ph-k-betreff">Betreff</label>
+	<label for="ph-k-betreff"><?php echo esc_html( physikalis_kontakt_t( 'Betreff' ) ); ?></label>
 	<input id="ph-k-betreff" name="betreff" type="text" required maxlength="150">
-	<label for="ph-k-nachricht">Nachricht</label>
+	<label for="ph-k-nachricht"><?php echo esc_html( physikalis_kontakt_t( 'Nachricht' ) ); ?></label>
 	<textarea id="ph-k-nachricht" name="nachricht" required maxlength="10000" rows="8"></textarea>
 	<div class="ph-kontakt-falle" aria-hidden="true">
-		<label for="ph-k-webseite">Webseite</label>
+		<label for="ph-k-webseite"><?php echo esc_html( physikalis_kontakt_t( 'Webseite' ) ); ?></label>
 		<input id="ph-k-webseite" name="webseite" type="text" tabindex="-1" autocomplete="off">
 	</div>
-	<p class="ph-kontakt-schloss">Deine Nachricht wird schon in deinem Browser verschlüsselt. Unterwegs und auf dem Server liegt nur unlesbarer Text.</p>
-	<button type="submit" class="ph-knopf">Absenden</button>
+	<p class="ph-kontakt-schloss"><?php echo esc_html( physikalis_kontakt_t( 'Deine Nachricht wird schon in deinem Browser verschlüsselt. Unterwegs und auf dem Server liegt nur unlesbarer Text.' ) ); ?></p>
+	<button type="submit" class="ph-knopf"><?php echo esc_html( physikalis_kontakt_t( 'Absenden' ) ); ?></button>
 	<p class="ph-kontakt-status" role="status" aria-live="polite"></p>
-	<p class="ph-kontakt-leise">Kein Rätsel, kein Bilderklicken: Dein Browser löst beim Absenden eine kleine Rechenaufgabe. Danach bekommst du eine Mail mit einem Bestätigungslink. Erst nach der Bestätigung wird die Nachricht zugestellt.</p>
-	<noscript><p class="ph-kontakt-hinweis">Das Formular braucht JavaScript, weil es deine Nachricht im Browser verschlüsselt.</p></noscript>
+	<p class="ph-kontakt-leise"><?php echo esc_html( physikalis_kontakt_t( 'Kein Rätsel, kein Bilderklicken: Dein Browser löst beim Absenden eine kleine Rechenaufgabe. Danach bekommst du eine Mail mit einem Bestätigungslink. Erst nach der Bestätigung wird die Nachricht zugestellt.' ) ); ?></p>
+	<noscript><p class="ph-kontakt-hinweis"><?php echo esc_html( physikalis_kontakt_t( 'Das Formular braucht JavaScript, weil es deine Nachricht im Browser verschlüsselt.' ) ); ?></p></noscript>
 </form>
 	<?php
 	return (string) ob_get_clean();

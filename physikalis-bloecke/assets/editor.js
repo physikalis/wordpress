@@ -155,6 +155,24 @@
 		},
 	} );
 
+	/* ---------- Glossar (Ausgabe vom Server) ---------- */
+	registerBlockType( 'physikalis/glossar', {
+		edit: function ( p ) {
+			const liste = p.attributes.eintraege || [];
+			const setze = function ( l ) { p.setAttributes( { eintraege: l } ); };
+			return el( 'aside', useBlockProps( { className: 'ph-glossar' } ),
+				el( RichText, { tagName: 'p', className: 'ph-glossar-titel', value: p.attributes.titel, placeholder: 'Glossar (Titel in der Sprache der Seite)', allowedFormats: [], onChange: function ( v ) { p.setAttributes( { titel: v } ); } } ),
+				liste.map( function ( e, i ) {
+					return el( 'div', { key: i, className: 'ph-glossar-bearbeiten' },
+						el( c.TextControl, { label: 'Fachbegriff', value: e.begriff || '', onChange: function ( v ) { setze( setzeEintrag( liste, i, 'begriff', v ) ); }, __nextHasNoMarginBottom: true } ),
+						el( c.TextControl, { label: 'Erklärung', value: e.erklaerung || '', onChange: function ( v ) { setze( setzeEintrag( liste, i, 'erklaerung', v ) ); }, __nextHasNoMarginBottom: true } ),
+						knopf( 'Entfernen', function () { setze( entferne( liste, i ) ); }, 'tertiary' ) );
+				} ),
+				knopf( 'Begriff hinzufügen', function () { setze( liste.concat( [ { begriff: '', erklaerung: '' } ] ) ); } ) );
+		},
+		save: function () { return null; },
+	} );
+
 	/* ---------- Rechenaufgabe ---------- */
 	function rechenKonfig( a ) {
 		return {
