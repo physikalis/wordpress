@@ -1,0 +1,44 @@
+{
+ "verfahren": 1,
+ "version": "0.2.0",
+ "datei": "index.html",
+ "sha256": "f787f742304b0320b354fcc8617e652e907663b3d688554fda5d0a33fe73315e",
+ "code": [
+  {
+   "emoji": "🐱",
+   "de": "Katze",
+   "en": "cat",
+   "es": "gato"
+  },
+  {
+   "emoji": "📱",
+   "de": "Handy",
+   "en": "phone",
+   "es": "teléfono"
+  },
+  {
+   "emoji": "🚧",
+   "de": "Absperrung",
+   "en": "barrier",
+   "es": "barrera"
+  },
+  {
+   "emoji": "🦆",
+   "de": "Ente",
+   "en": "duck",
+   "es": "pato"
+  },
+  {
+   "emoji": "🍊",
+   "de": "Orange",
+   "en": "orange",
+   "es": "naranja"
+  },
+  {
+   "emoji": "🍦",
+   "de": "Eis",
+   "en": "ice cream",
+   "es": "helado"
+  }
+ ]
+}

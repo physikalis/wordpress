@@ -1,4 +1,4 @@
-/* Physikalis-Werkzeug „Cardfold Leser“ (Downloadseite). GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de) */
+/* Physikalis-Werkzeug „Cardfold Leser“ (Startseite des Readers). GPL-3.0-or-later, (C) 2026 Physikalis (physikalis.de) */
 .ph-cf { max-width: 46rem; margin-inline: auto; color: var(--wp--preset--color--tinte, #2B2B2B); }
 .ph-cf h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
 .ph-cf-warnung { border-left: 6px solid #C0392B; background: #FBECEA; padding: .9rem 1.1rem; border-radius: 6px; }
@@ -23,3 +23,7 @@
 .ph-cf-urteil { font-size: 1.2rem; font-weight: 700; }
 .ph-cf-gut { color: #0B6B2E; }
 .ph-cf-schlecht { color: #9B2A1F; }
+.ph-cf-start { margin: 1.5rem 0; }
+.ph-cf-start a { display: inline-block; background: #006A6A; color: #fff; padding: .9rem 1.8rem; border-radius: 28px; font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+.ph-cf-start a:hover, .ph-cf-start a:focus-visible { background: #004F4F; color: #fff; }
+.ph-cf-warnung { margin-top: 2rem; }

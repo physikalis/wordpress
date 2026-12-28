@@ -1,7 +1,0 @@
-# Den Leser immer als Datei herunterladen, nie als Seite öffnen: „Seite speichern“ verändert ihn, dann stimmt die Prüfsumme nicht.
-<IfModule mod_headers.c>
-	<FilesMatch "\.html$">
-		Header set Content-Disposition "attachment; filename=\"Cardfold Leser.html\""
-		Header set Cache-Control "no-cache, no-transform"
-	</FilesMatch>
-</IfModule>
