@@ -19,7 +19,7 @@
 			'Der Zahlenwert stimmt. Ergänze die Einheit.': 'The numerical value is correct. Add the unit.',
 			'Zahlenwert und Einheit passen nicht zusammen. Prüfe den Vorsatz der Einheit (zum Beispiel m oder k).': 'The numerical value and the unit do not match. Check the prefix of the unit (for example, m or k).',
 			'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit.': 'The numerical value is correct, but the unit is not. Check the unit.',
-			'Das stimmt noch nicht. Auch die Einheit passt nicht zur gesuchten Größe': 'That is not right yet. The unit does not match the required quantity either',
+			'Das stimmt noch nicht. Auch die Einheit passt nicht zur gesuchten Größe': 'That is not right yet. The unit also does not match the required quantity',
 			'Der Zahlenwert stimmt, die Einheit nicht. Prüfe die Einheit und ihre Schreibweise.': 'The numerical value is correct, but the unit is not. Check the unit and how it is written.',
 			'Wähle zu jeder Erklärung den passenden Fachbegriff.': 'Choose the term that matches each explanation.',
 			'Fachbegriff wählen': 'Choose a term', 'richtig': 'correct', 'noch nicht richtig': 'not right yet', '%1 von %2 richtig.': '%1 of %2 correct.', 'Neu mischen': 'Shuffle again',
