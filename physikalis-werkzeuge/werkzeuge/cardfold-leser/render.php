@@ -17,6 +17,7 @@ $ph_cf_l      = in_array( $ph_cf_l, array( 'de', 'en', 'es' ), true ) ? $ph_cf_l
 /* Texte: HTML ist erlaubt (fest im Code, keine Eingaben) */
 $ph_cf_t = array(
 	'de' => array(
+		'pc_name'    => 'In SHA256SUMS.txt heißt die Datei index.html, wie auf GitHub.',
 		'pc_wozu'     => 'Hier siehst du, ob deine heruntergeladene Datei die echte ist. Prüfe immer auf der Seite, von der du die Datei nicht hast: Datei von GitHub auf physikalis.de prüfen und umgekehrt.',
 		'pc_soll'     => 'Prüfcode der aktuellen Fassung',
 		'pc_pruefen'  => 'Deine Datei',
@@ -60,6 +61,7 @@ $ph_cf_t = array(
 		'lizenz_t'  => 'GPL-3.0-or-later. Die Lizenzen der verwendeten Bibliotheken und Schriften stehen in <code>LIZENZEN.txt</code>.',
 	),
 	'en' => array(
+		'pc_name'    => 'In SHA256SUMS.txt the file is called index.html, as on GitHub.',
 		'pc_wozu'     => 'See whether the file you downloaded is the genuine one. Always check on the site you did not get the file from: check a file from GitHub on physikalis.de and vice versa.',
 		'pc_soll'     => 'Check code of the current version',
 		'pc_pruefen'  => 'Your file',
@@ -103,6 +105,7 @@ $ph_cf_t = array(
 		'lizenz_t'  => 'GPL-3.0-or-later. The licenses of the libraries and fonts used are listed in <code>LIZENZEN.txt</code>.',
 	),
 	'es' => array(
+		'pc_name'    => 'En SHA256SUMS.txt el archivo se llama index.html, como en GitHub.',
 		'pc_wozu'     => 'Aquí ves si el archivo que descargaste es el auténtico. Compruébalo siempre en la página de la que no lo descargaste: un archivo de GitHub en physikalis.de y al revés.',
 		'pc_soll'     => 'Código de comprobación de la versión actual',
 		'pc_pruefen'  => 'Tu archivo',
@@ -166,7 +169,7 @@ $ph_cf_groesse = static function ( $bytes ) {
 $ph_cf_hash = '';
 if ( is_readable( $ph_cf_ordner . 'SHA256SUMS.txt' ) ) {
 	foreach ( file( $ph_cf_ordner . 'SHA256SUMS.txt' ) as $ph_cf_zeile ) {
-		if ( false !== strpos( $ph_cf_zeile, 'Cardfold Leser.html' ) ) {
+		if ( preg_match( '/^[0-9a-f]{64} [ *](Cardfold Leser|index)\.html\s*$/', $ph_cf_zeile ) ) { // auf GitHub heißt dieselbe Datei index.html
 			$ph_cf_hash = substr( trim( $ph_cf_zeile ), 0, 64 );
 		}
 	}
@@ -242,7 +245,12 @@ $ph_cf_html = static function ( $s ) {
 	<p>Windows (PowerShell):</p>
 	<pre>Get-FileHash ".\Cardfold Leser.html" -Algorithm SHA256</pre>
 	<p>macOS / Linux:</p>
-	<pre>sha256sum -c SHA256SUMS.txt</pre>
+	<?php if ( $ph_cf_pc ) : ?>
+		<pre>shasum -a 256 "Cardfold Leser.html"</pre>
+		<p><?php echo esc_html( $t['pc_name'] ); ?></p>
+	<?php else : ?>
+		<pre>sha256sum -c SHA256SUMS.txt</pre>
+	<?php endif; ?>
 	<p><?php echo $ph_cf_html( $t['schritt2'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- wp_kses ?></p>
 	<pre>gpg --locate-keys github@physikalis.de
 gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</pre>
