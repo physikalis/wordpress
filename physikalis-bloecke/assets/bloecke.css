@@ -215,6 +215,7 @@
 .ph-reihe-liste a:hover, .ph-reihe-liste a:focus-visible { text-decoration: underline; }
 .ph-reihe-liste .ph-aktuell a { font-weight: 700; }
 .ph-reihe-liste .ph-moodle { margin: .75rem 0 0; }
+.ph-reihe-liste .ph-moodle + .ph-moodle { margin-top: .35rem; }
 .ph-editor-hinweis { color: var(--ph-grau); font-style: italic; border: 1px dashed var(--ph-linie); padding: .5rem; }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -144,6 +144,30 @@ function physikalis_registriere_inhaltstyp() {
 			'auth_callback'     => $darf_bearbeiten,
 		)
 	);
+	register_term_meta(
+		'reihe',
+		'physikalis_kahoot',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'esc_url_raw',
+			'auth_callback'     => $darf_bearbeiten,
+		)
+	);
+	/* Schalter: Darf die Reihe mit ihren Bausteinen in Suchmaschinen? Aus = noindex (suchmaschinen.php). */
+	register_term_meta(
+		'reihe',
+		'physikalis_freigegeben',
+		array(
+			'type'              => 'boolean',
+			'single'            => true,
+			'default'           => false,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+			'auth_callback'     => $darf_bearbeiten,
+		)
+	);
 	foreach ( array( 'reihe', 'stufe', 'gebiet' ) as $taxonomie ) {
 		register_term_meta(
 			$taxonomie,
@@ -325,6 +349,8 @@ add_action(
 		physikalis_term_auswahl( 'gebiet', 'physikalis_gebiet', '' );
 		echo '</div><div class="form-field"><label for="physikalis_reihenfolge">Reihenfolge innerhalb von Stufe und Gebiet</label><input type="number" min="0" name="physikalis_reihenfolge" id="physikalis_reihenfolge" value="0"></div>';
 		echo '<div class="form-field"><label for="physikalis_moodle">Moodle-Kurs (Adresse, optional)</label><input type="url" name="physikalis_moodle" id="physikalis_moodle" value=""></div>';
+		echo '<div class="form-field"><label for="physikalis_kahoot">Kahoot (Adresse, optional)</label><input type="url" name="physikalis_kahoot" id="physikalis_kahoot" value=""></div>';
+		echo '<div class="form-field"><label><input type="checkbox" name="physikalis_freigegeben" value="1"> Für Suchmaschinen freigeben</label></div>';
 	}
 );
 
@@ -344,6 +370,14 @@ add_action(
 		printf(
 			'<tr class="form-field"><th scope="row"><label for="physikalis_moodle">Moodle-Kurs</label></th><td><input type="url" name="physikalis_moodle" id="physikalis_moodle" value="%s"></td></tr>',
 			esc_attr( get_term_meta( $term->term_id, 'physikalis_moodle', true ) )
+		);
+		printf(
+			'<tr class="form-field"><th scope="row"><label for="physikalis_kahoot">Kahoot</label></th><td><input type="url" name="physikalis_kahoot" id="physikalis_kahoot" value="%s"></td></tr>',
+			esc_attr( get_term_meta( $term->term_id, 'physikalis_kahoot', true ) )
+		);
+		printf(
+			'<tr class="form-field"><th scope="row">Suchmaschinen</th><td><label><input type="checkbox" name="physikalis_freigegeben" value="1"%s> Reihe und alle ihre Bausteine freigeben</label><p class="description">Ohne Haken bleibt die Reihe öffentlich lesbar, erscheint aber nicht in Google und anderen Suchmaschinen.</p></td></tr>',
+			checked( (bool) get_term_meta( $term->term_id, 'physikalis_freigegeben', true ), true, false )
 		);
 	}
 );
@@ -390,6 +424,11 @@ function physikalis_term_speichern( $term_id ) {
 	if ( isset( $_POST['physikalis_moodle'] ) ) {
 		update_term_meta( $term_id, 'physikalis_moodle', esc_url_raw( wp_unslash( $_POST['physikalis_moodle'] ) ) );
 	}
+	if ( isset( $_POST['physikalis_kahoot'] ) ) {
+		/* Das Kahoot-Feld gibt es nur im Reihen-Formular: Dort heißt ein fehlender Haken „nicht freigegeben“. */
+		update_term_meta( $term_id, 'physikalis_kahoot', esc_url_raw( wp_unslash( $_POST['physikalis_kahoot'] ) ) );
+		update_term_meta( $term_id, 'physikalis_freigegeben', ! empty( $_POST['physikalis_freigegeben'] ) );
+	}
 }
 foreach ( array( 'reihe', 'stufe', 'gebiet' ) as $physikalis_tax ) {
 	add_action( 'created_' . $physikalis_tax, 'physikalis_term_speichern' );
@@ -403,6 +442,7 @@ add_filter(
 	static function ( $spalten ) {
 		$spalten['physikalis_stufe']  = 'Stufe';
 		$spalten['physikalis_gebiet'] = 'Themengebiet';
+		$spalten['physikalis_freigegeben'] = 'Suchmaschinen';
 		return $spalten;
 	}
 );
@@ -413,6 +453,9 @@ add_filter(
 			$slug = get_term_meta( $term_id, $spalte, true );
 			$term = $slug ? get_term_by( 'slug', $slug, str_replace( 'physikalis_', '', $spalte ) ) : false;
 			return $term ? esc_html( $term->name ) : '–';
+		}
+		if ( 'physikalis_freigegeben' === $spalte ) {
+			return get_term_meta( $term_id, $spalte, true ) ? 'freigegeben' : 'gesperrt';
 		}
 		return $inhalt;
 	},

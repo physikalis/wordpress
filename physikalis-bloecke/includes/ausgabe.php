@@ -186,6 +186,26 @@ function physikalis_render_raster( $attribute ) {
 	return $html . '</tbody></table></div>';
 }
 
+/**
+ * Links unter einer Reihe: Moodle-Kurs und Kahoot, soweit eingetragen.
+ */
+function physikalis_reihe_extras( $reihe_id, $moodle_text, $kahoot_text ) {
+	$html = '';
+	foreach ( array( 'moodle' => $moodle_text, 'kahoot' => $kahoot_text ) as $art => $text ) {
+		$adresse = get_term_meta( $reihe_id, 'physikalis_' . $art, true );
+		if ( $adresse ) {
+			$html .= sprintf(
+				'<p class="ph-moodle ph-%1$s"><a href="%2$s"%3$s>%4$s</a></p>',
+				$art,
+				esc_url( $adresse ),
+				'kahoot' === $art ? ' target="_blank" rel="noopener noreferrer"' : '',
+				esc_html( $text )
+			);
+		}
+	}
+	return $html;
+}
+
 /* ---------- Block: Reihenliste für ein Gebiet, eine Stufe oder die aktuelle Reihe ---------- */
 function physikalis_render_reihen( $attribute ) {
 	$gebiet = sanitize_title( $attribute['gebiet'] ?? '' );
@@ -202,10 +222,7 @@ function physikalis_render_reihen( $attribute ) {
 			$html .= '<div class="ph-reihe-beschreibung">' . wp_kses_post( wpautop( $reihe->description ) ) . '</div>';
 		}
 		$html .= physikalis_baustein_liste( $reihe->term_id );
-		$moodle = get_term_meta( $reihe->term_id, 'physikalis_moodle', true );
-		if ( $moodle ) {
-			$html .= sprintf( '<p class="ph-moodle"><a href="%s">Zum Moodle-Kurs dieser Reihe</a></p>', esc_url( $moodle ) );
-		}
+		$html .= physikalis_reihe_extras( $reihe->term_id, 'Zum Moodle-Kurs dieser Reihe', 'Kahoot zu dieser Reihe' );
 		return $html . '</div>';
 	}
 
@@ -322,12 +339,7 @@ function physikalis_render_reihen_nav( $attribute, $inhalt, $block ) {
 				physikalis_entwurf_marke( $b->post_status )
 			);
 		}
-		$html  .= '</ol>';
-		$moodle = get_term_meta( $reihe->term_id, 'physikalis_moodle', true );
-		if ( $moodle ) {
-			$html .= sprintf( '<p class="ph-moodle"><a href="%s">Moodle-Kurs zur Reihe</a></p>', esc_url( $moodle ) );
-		}
-		return $html . '</nav>';
+		return $html . '</ol>' . physikalis_reihe_extras( $reihe->term_id, 'Moodle-Kurs zur Reihe', 'Kahoot zur Reihe' ) . '</nav>';
 	}
 
 	$pos = null;
