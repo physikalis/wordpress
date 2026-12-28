@@ -2,10 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "physikalis/cardfold-leser",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"title": "Cardfold Leser",
 	"icon": "lock",
-	"description": "Cardfold- oder KeePass-Tresor (.kdbx) im Browser ansehen, nur lesen, auch ohne Netz. Startet auf GitHub, hier stehen Anleitung und Prüfcode.",
+	"description": "Cardfold- oder KeePass-Tresor (.kdbx) im Browser ansehen, nur lesen, auch ohne Netz. Startet auf cardfold.physikalis.de, hier stehen Anleitung und Prüfcode.",
 	"keywords": [ "cardfold", "keepass", "kdbx", "passwort", "tresor", "karten" ],
 	"attributes": {
 		"align": { "type": "string", "default": "wide" }

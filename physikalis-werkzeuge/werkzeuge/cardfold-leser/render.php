@@ -1,7 +1,7 @@
 <?php
 /**
- * Seite des Cardfold Readers: Start auf GitHub, Anleitung für iPhone und iPad, Prüfcode.
- * Der Reader selbst liegt nur auf GitHub, hier gibt es bewusst keine zweite Kopie.
+ * Seite des Cardfold Readers: Start, Anleitung für iPhone und iPad, Prüfcode.
+ * Der Reader selbst liegt in zwei gleichen Kopien auf cardfold.physikalis.de und auf GitHub, bewusst nicht in WordPress.
  * Nach jeder neuen Fassung pruefcode.json aus dem Cardfold-Bau (dist/github) hier ersetzen.
  * Texte in der Sprache der Seite (de, en, es).
  *
@@ -37,14 +37,15 @@ $ph_cf_t = array(
 		'kannnicht' => '<strong>Was er absichtlich nicht kann:</strong> ändern, speichern, synchronisieren, irgendetwas hochladen. Bank- und Kartennetz-Logos sind nicht enthalten.',
 		'lizenz' => 'Lizenz',
 		'start' => 'Cardfold Reader starten',
-		'adresse' => 'Adresse: <code>physikalis.github.io/cardfold-reader</code>. Sieh in der Adresszeile nach, dass du genau dort gelandet bist.',
+		'adresse' => 'Adresse: <code>cardfold.physikalis.de</code>. Sieh in der Adresszeile nach, dass du genau dort gelandet bist.',
+		'zweite' => 'Dieselbe Fassung auf GitHub starten',
 		'ios' => 'Auf iPhone und iPad',
-		'ios1' => 'Den Knopf oben in <strong>Safari</strong> öffnen.',
+		'ios1' => 'Den Knopf oben in <strong>Safari</strong> öffnen und warten, bis dort <strong>„Geprüft“</strong> steht.',
 		'ios2' => 'Auf <strong>„Teilen“</strong> tippen, dann <strong>„Zum Home-Bildschirm“</strong>.',
 		'ios3' => 'Ab jetzt über das Symbol starten und die Tresordatei wählen.',
-		'andere' => '<strong>Android und PC:</strong> In Chrome und Edge zeigt der Reader selbst einen Knopf zum Installieren.',
-		'p1' => 'Dein Tresor wird nur in deinem Browser entschlüsselt und nirgends hochgeladen. Die Seite selbst kommt aber von einem Server (GitHub). Wer diesen Server oder mein Konto dort übernimmt, kann eine veränderte Fassung ausliefern, die dein Hauptpasswort mitliest. Du würdest es beim Benutzen nicht merken. Dasselbe gilt für den Knopf auf dieser Seite: Er könnte ausgetauscht werden.',
-		'p2' => 'Eine tägliche Prüfung vergleicht die Dateien mit meiner signierten Liste. Sie schlägt Alarm, sie verhindert nichts. Der installierte Reader vergleicht jede neue Fassung mit den Prüfsummen auf physikalis.de. Stimmen sie nicht überein, warnt er und behält die alte.',
+		'andere' => '<strong>Android und PC:</strong> In Chrome und Edge zeigt der Reader nach der Prüfung selbst einen Knopf zum Installieren.',
+		'p1' => 'Dein Tresor wird nur in deinem Browser entschlüsselt und nirgends hochgeladen. Die Seite selbst kommt aber von einem Server. Wer diesen Server oder mein Konto dort übernimmt, kann eine veränderte Fassung ausliefern, die dein Hauptpasswort mitliest. Du würdest es beim Benutzen nicht merken. Dasselbe gilt für den Knopf auf dieser Seite: Er könnte ausgetauscht werden.',
+		'p2' => 'Der Reader liegt zweimal vor, auf physikalis.de und auf GitHub. Installieren und aktualisieren lässt er sich nur, wenn beide Kopien Datei für Datei gleich sind und alle Prüfsummen stimmen. Sonst warnt er und öffnet keinen Tresor, eine schon installierte Fassung bleibt, wie sie ist. Wer den Server beherrscht, von dem du installierst, könnte diese Prüfung entfernen. Deshalb vergleichen zwei tägliche Prüfungen beide Kopien mit meinen Prüfsummen und schlagen Alarm.',
 		'p3' => 'Nutzung auf eigene Gefahr, ohne Gewähr und, soweit gesetzlich zulässig, ohne Haftung.',
 		'sicher' => 'Sicherer sind fest installierte Programme:',
 		'app' => 'oder die Cardfold-App.',
@@ -77,14 +78,15 @@ $ph_cf_t = array(
 		'kannnicht' => '<strong>What it deliberately cannot do:</strong> edit, save, sync or upload anything. Bank and card network logos are not included.',
 		'lizenz' => 'License',
 		'start' => 'Open Cardfold Reader',
-		'adresse' => 'Address: <code>physikalis.github.io/cardfold-reader</code>. Check the address bar to make sure you are exactly there.',
+		'adresse' => 'Address: <code>cardfold.physikalis.de</code>. Check the address bar to make sure you are exactly there.',
+		'zweite' => 'Open the same version on GitHub',
 		'ios' => 'On iPhone and iPad',
-		'ios1' => 'Open the button above in <strong>Safari</strong>.',
+		'ios1' => 'Open the button above in <strong>Safari</strong> and wait until it says <strong>“Verified”</strong>.',
 		'ios2' => 'Tap <strong>“Share”</strong>, then <strong>“Add to Home Screen”</strong>.',
 		'ios3' => 'From now on, start it from the icon and choose your vault file.',
-		'andere' => '<strong>Android and PC:</strong> in Chrome and Edge the reader itself shows an install button.',
-		'p1' => 'Your vault is decrypted only in your browser and is not uploaded anywhere. The page itself, however, comes from a server (GitHub). Anyone who takes over that server or my account there can deliver a modified version that captures your master password. You would not notice while using it. The same applies to the button on this page: it could be replaced.',
-		'p2' => 'A daily check compares the files with my signed list. It raises an alarm, it does not prevent anything. The installed reader compares every new version with the checksums on physikalis.de. If they do not match, it warns you and keeps the old version.',
+		'andere' => '<strong>Android and PC:</strong> in Chrome and Edge the reader itself shows an install button once the check has passed.',
+		'p1' => 'Your vault is decrypted only in your browser and is not uploaded anywhere. The page itself, however, comes from a server. Anyone who takes over that server or my account there can deliver a modified version that captures your master password. You would not notice while using it. The same applies to the button on this page: it could be replaced.',
+		'p2' => 'There are two copies of the reader, on physikalis.de and on GitHub. It can only be installed or updated if both copies are identical file by file and all checksums match. Otherwise it warns you and does not open a vault, and a version you already installed stays as it is. Anyone who controls the server you install from could remove this check. That is why two daily checks compare both copies with my checksums and raise an alarm.',
 		'p3' => 'Use at your own risk, without warranty and, as far as the law permits, without liability.',
 		'sicher' => 'Programs installed on your device are safer:',
 		'app' => 'or the Cardfold app.',
@@ -117,14 +119,15 @@ $ph_cf_t = array(
 		'kannnicht' => '<strong>Lo que a propósito no puede hacer:</strong> modificar, guardar, sincronizar ni subir nada. No incluye logotipos de bancos ni de redes de tarjetas.',
 		'lizenz' => 'Licencia',
 		'start' => 'Abrir Cardfold Reader',
-		'adresse' => 'Dirección: <code>physikalis.github.io/cardfold-reader</code>. Comprueba en la barra de direcciones que estás exactamente ahí.',
+		'adresse' => 'Dirección: <code>cardfold.physikalis.de</code>. Comprueba en la barra de direcciones que estás exactamente ahí.',
+		'zweite' => 'Abrir la misma versión en GitHub',
 		'ios' => 'En iPhone y iPad',
-		'ios1' => 'Abre el botón de arriba en <strong>Safari</strong>.',
+		'ios1' => 'Abre el botón de arriba en <strong>Safari</strong> y espera hasta que aparezca <strong>«Comprobado»</strong>.',
 		'ios2' => 'Toca <strong>«Compartir»</strong> y luego <strong>«Añadir a pantalla de inicio»</strong>.',
 		'ios3' => 'A partir de ahora, ábrelo desde el icono y elige el archivo de tu bóveda.',
-		'andere' => '<strong>Android y PC:</strong> en Chrome y Edge el propio lector muestra un botón para instalarlo.',
-		'p1' => 'Tu bóveda se descifra solo en tu navegador y no se sube a ningún sitio. Pero la página viene de un servidor (GitHub). Quien se apodere de ese servidor o de mi cuenta puede entregar una versión modificada que lea tu contraseña maestra. Al usarla no lo notarías. Lo mismo vale para el botón de esta página: alguien podría cambiarlo.',
-		'p2' => 'Una comprobación diaria compara los archivos con mi lista firmada. Da la alarma, pero no impide nada. El lector instalado compara cada versión nueva con las sumas de verificación de physikalis.de. Si no coinciden, avisa y conserva la anterior.',
+		'andere' => '<strong>Android y PC:</strong> en Chrome y Edge el propio lector muestra un botón para instalarlo después de la comprobación.',
+		'p1' => 'Tu bóveda se descifra solo en tu navegador y no se sube a ningún sitio. Pero la página viene de un servidor. Quien se apodere de ese servidor o de mi cuenta puede entregar una versión modificada que lea tu contraseña maestra. Al usarla no lo notarías. Lo mismo vale para el botón de esta página: alguien podría cambiarlo.',
+		'p2' => 'Hay dos copias del lector, en physikalis.de y en GitHub. Solo se puede instalar o actualizar si ambas copias son idénticas archivo por archivo y todas las sumas de comprobación coinciden. Si no, avisa y no abre ninguna bóveda, y la versión que ya tengas instalada se queda como está. Quien controle el servidor desde el que instalas podría quitar esta comprobación. Por eso, dos comprobaciones diarias comparan ambas copias con mis sumas y dan la alarma.',
 		'p3' => 'Uso bajo tu propia responsabilidad, sin garantía y, en la medida en que la ley lo permita, sin responsabilidad por daños.',
 		'sicher' => 'Son más seguros los programas instalados en tu dispositivo:',
 		'app' => 'o la app Cardfold.',
@@ -156,8 +159,8 @@ $ph_cf_html = static function ( $s ) {
 };
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'ph-cf' ) ); ?>>
-	<p class="ph-cf-start"><a href="https://physikalis.github.io/cardfold-reader/" rel="noopener"><?php echo esc_html( $t['start'] ); ?></a></p>
-	<p><?php echo $ph_cf_html( $t['adresse'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- wp_kses ?></p>
+	<p class="ph-cf-start"><a href="https://cardfold.physikalis.de/" rel="noopener"><?php echo esc_html( $t['start'] ); ?></a></p>
+	<p><?php echo $ph_cf_html( $t['adresse'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- wp_kses ?> <a href="https://physikalis.github.io/cardfold-reader/" rel="noopener"><?php echo esc_html( $t['zweite'] ); ?></a></p>
 
 	<h2><?php echo esc_html( $t['ios'] ); ?></h2>
 	<ol>

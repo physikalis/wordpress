@@ -2,43 +2,43 @@
  "verfahren": 1,
  "version": "0.2.0",
  "datei": "index.html",
- "sha256": "f787f742304b0320b354fcc8617e652e907663b3d688554fda5d0a33fe73315e",
+ "sha256": "6893891ad90826a3c0dd7c67bdb270e325187b096de7dc818d266002ba9ecd6f",
  "code": [
   {
-   "emoji": "🐱",
-   "de": "Katze",
-   "en": "cat",
-   "es": "gato"
+   "emoji": "👽",
+   "de": "Außerirdischer",
+   "en": "alien",
+   "es": "extraterrestre"
   },
   {
-   "emoji": "📱",
-   "de": "Handy",
-   "en": "phone",
-   "es": "teléfono"
+   "emoji": "🗼",
+   "de": "Turm",
+   "en": "tower",
+   "es": "torre"
   },
   {
-   "emoji": "🚧",
-   "de": "Absperrung",
-   "en": "barrier",
-   "es": "barrera"
+   "emoji": "🦇",
+   "de": "Fledermaus",
+   "en": "bat",
+   "es": "murciélago"
   },
   {
-   "emoji": "🦆",
-   "de": "Ente",
-   "en": "duck",
-   "es": "pato"
+   "emoji": "🏀",
+   "de": "Basketball",
+   "en": "basketball",
+   "es": "baloncesto"
   },
   {
-   "emoji": "🍊",
-   "de": "Orange",
-   "en": "orange",
-   "es": "naranja"
+   "emoji": "🔱",
+   "de": "Dreizack",
+   "en": "trident",
+   "es": "tridente"
   },
   {
-   "emoji": "🍦",
-   "de": "Eis",
-   "en": "ice cream",
-   "es": "helado"
+   "emoji": "🥊",
+   "de": "Boxhandschuh",
+   "en": "boxing glove",
+   "es": "guante de boxeo"
   }
  ]
 }
