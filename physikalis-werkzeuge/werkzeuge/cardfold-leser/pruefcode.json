@@ -1,44 +1,44 @@
 {
  "verfahren": 1,
- "version": "0.2.0",
+ "version": "0.3.0",
  "datei": "index.html",
- "sha256": "6893891ad90826a3c0dd7c67bdb270e325187b096de7dc818d266002ba9ecd6f",
+ "sha256": "c84941f9e3e4fb0354a22596e7067e28249d48824ed13409e272a1f09d2be3f7",
  "code": [
   {
-   "emoji": "👽",
-   "de": "Außerirdischer",
-   "en": "alien",
-   "es": "extraterrestre"
+   "emoji": "🐯",
+   "de": "Tiger",
+   "en": "tiger",
+   "es": "tigre"
   },
   {
-   "emoji": "🗼",
-   "de": "Turm",
-   "en": "tower",
-   "es": "torre"
+   "emoji": "🎠",
+   "de": "Karussell",
+   "en": "carousel",
+   "es": "carrusel"
   },
   {
-   "emoji": "🦇",
-   "de": "Fledermaus",
-   "en": "bat",
-   "es": "murciélago"
+   "emoji": "🍬",
+   "de": "Bonbon",
+   "en": "sweet",
+   "es": "caramelo"
   },
   {
-   "emoji": "🏀",
-   "de": "Basketball",
-   "en": "basketball",
-   "es": "baloncesto"
+   "emoji": "🍩",
+   "de": "Donut",
+   "en": "doughnut",
+   "es": "dona"
   },
   {
-   "emoji": "🔱",
-   "de": "Dreizack",
-   "en": "trident",
-   "es": "tridente"
+   "emoji": "🥑",
+   "de": "Avocado",
+   "en": "avocado",
+   "es": "aguacate"
   },
   {
-   "emoji": "🥊",
-   "de": "Boxhandschuh",
-   "en": "boxing glove",
-   "es": "guante de boxeo"
+   "emoji": "💻",
+   "de": "Laptop",
+   "en": "laptop",
+   "es": "laptop"
   }
  ]
 }
