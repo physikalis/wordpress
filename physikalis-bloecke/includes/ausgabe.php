@@ -63,6 +63,13 @@ function physikalis_reihen( $stufe = '', $gebiet = '' ) {
 	if ( is_wp_error( $reihen ) ) {
 		return array();
 	}
+	/* Reihen ohne einen einzigen veröffentlichten Baustein (z. B. zurückgezogene) erscheinen in keiner Übersicht; die Redaktion sieht sie mit ihren Entwürfen. */
+	$reihen = array_filter(
+		$reihen,
+		static function ( $r ) {
+			return (bool) physikalis_bausteine( $r->term_id, 'de' );
+		}
+	);
 	$rang = array();
 	foreach ( physikalis_alle_terme( 'stufe' ) as $i => $t ) {
 		$rang[ $t->slug ] = $i;
