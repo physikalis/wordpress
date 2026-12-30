@@ -2,43 +2,43 @@
  "verfahren": 1,
  "version": "0.3.0",
  "datei": "index.html",
- "sha256": "c84941f9e3e4fb0354a22596e7067e28249d48824ed13409e272a1f09d2be3f7",
+ "sha256": "973f0d95f2df8291c6535f642ea22890abc212e179eaea86b34bef537c630536",
  "code": [
   {
-   "emoji": "🐯",
-   "de": "Tiger",
-   "en": "tiger",
-   "es": "tigre"
+   "emoji": "🔧",
+   "de": "Schraubenschlüssel",
+   "en": "spanner",
+   "es": "llave inglesa"
   },
   {
-   "emoji": "🎠",
-   "de": "Karussell",
-   "en": "carousel",
-   "es": "carrusel"
+   "emoji": "🏺",
+   "de": "Amphore",
+   "en": "amphora",
+   "es": "ánfora"
   },
   {
-   "emoji": "🍬",
-   "de": "Bonbon",
-   "en": "sweet",
-   "es": "caramelo"
+   "emoji": "🎬",
+   "de": "Filmklappe",
+   "en": "clapperboard",
+   "es": "claqueta"
   },
   {
-   "emoji": "🍩",
-   "de": "Donut",
-   "en": "doughnut",
-   "es": "dona"
+   "emoji": "📏",
+   "de": "Lineal",
+   "en": "ruler",
+   "es": "regla"
   },
   {
-   "emoji": "🥑",
-   "de": "Avocado",
-   "en": "avocado",
-   "es": "aguacate"
+   "emoji": "🚲",
+   "de": "Fahrrad",
+   "en": "bicycle",
+   "es": "bicicleta"
   },
   {
-   "emoji": "💻",
-   "de": "Laptop",
-   "en": "laptop",
-   "es": "laptop"
+   "emoji": "⛺",
+   "de": "Zelt",
+   "en": "tent",
+   "es": "carpa"
   }
  ]
 }
