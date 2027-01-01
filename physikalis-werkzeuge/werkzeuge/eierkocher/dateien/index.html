@@ -66,12 +66,19 @@
   }
   // Die Oberfläche (Slint/winit) übernimmt die Ereignisschleife des Browsers und beendet
   // den Start mit einer Ausnahme „Using exceptions for control flow“. Das ist kein Fehler.
-  init().then(fertig, (e) => {
-    if (String(e && e.message || e).includes("control flow")) return fertig();
+  const starten = (versuche) => init().then(fertig, async (e) => {
+    const grund = String(e && e.message || e);
+    if (grund.includes("control flow")) return fertig();
+    // Abgerissene Verbindung: die Programmdatei noch einmal anfordern
+    if (versuche > 1 && e instanceof TypeError && /network|fetch|load|abort/i.test(grund)) {
+      await new Promise((r) => setTimeout(r, 2000));
+      return starten(versuche - 1);
+    }
     console.error(e);
     laden.classList.add("fehler");
     text.textContent = T.fehler + e;
   });
+  starten(4);
 </script>
 </body>
 </html>

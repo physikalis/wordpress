@@ -16,6 +16,12 @@ GPL-3.0-only, LicenseRef-Slint-Royalty-free-2.0 oder LicenseRef-Slint-Software-3
   Änderungen: i-slint-core ohne die Textsatz-Wörterbücher für asiatische Schriften (kleinere
   Android-Bibliothek), i-slint-backend-android-activity mit eigenem Vergrößerungsfaktor
   (siehe Kommentare in Cargo.toml und den geänderten Dateien).
+  vendor/i-slint-renderer-skia ist ebenso eine geänderte Kopie (Textsatz-Zwischenspeicher bleibt
+  beim Wechsel der Zeichenfläche erhalten); Lizenztexte im Unterordner LICENSES.
+
+Fontique 0.12 (Schriftsuche, https://github.com/linebender/parley), Apache-2.0 oder MIT.
+  vendor/fontique ist eine geänderte Kopie; die Lizenztexte liegen im Ordner. Änderung:
+  Ersatzschriften werden auch bis Android 11 gefunden (src/backend/android.rs).
 
 Alle übrigen Rust-Pakete (Cargo.lock) stehen unter freien Lizenzen, die mit der GPL-3.0 vereinbar
 sind: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0, Unlicense, CC0-1.0,
