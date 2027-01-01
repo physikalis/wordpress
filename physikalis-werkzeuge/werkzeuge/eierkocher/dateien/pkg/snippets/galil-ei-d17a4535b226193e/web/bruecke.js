@@ -379,6 +379,39 @@ function land() {
   return t.length > 1 && t[1].length === 2 ? t[1].toUpperCase() : "";
 }
 
+// ---------------------------------------------------------------- Herdprofile (.eggstoves)
+
+// Der Browser legt die Datei in den Downloads ab oder fragt nach dem Ort.
+function textSpeichern(json) {
+  const o = JSON.parse(json);
+  const adresse = URL.createObjectURL(new Blob([o.text], { type: "application/octet-stream" }));
+  const a = document.createElement("a");
+  a.href = adresse;
+  a.download = o.name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(adresse), 60000);
+  post(o.event, "1");
+}
+
+function textLaden(ereignis) {
+  const f = document.createElement("input");
+  f.type = "file"; // ohne „accept“: iOS graut unbekannte Endungen sonst aus
+  f.style.display = "none";
+  f.onchange = async () => {
+    const d = f.files[0];
+    f.remove();
+    if (!d) return;
+    let text = "";
+    try { if (d.size <= 262144) text = await d.text(); } catch (e) {}
+    post(ereignis, text);
+  };
+  f.oncancel = () => f.remove();
+  document.body.append(f);
+  f.click();
+}
+
 // ---------------------------------------------------------------- Befehle
 
 const PROTOKOLL = url.searchParams.has("protokoll"); // ?protokoll: jeden Befehl in der Konsole zeigen
@@ -409,6 +442,8 @@ export function galil_cmd(name, arg) {
     case "toneTitle": return "";
     case "voiceDir": return "/galil-ei/stimme";
     case "motifDir": return "/galil-ei/motive";
+    case "exportText": textSpeichern(arg); return "";
+    case "importText": textLaden(arg); return "";
     case "naturalInfo": {
       const base = arg.split("_")[0];
       return STIMMEN.includes(arg) || STIMMEN.includes(base) ? "app" : "";

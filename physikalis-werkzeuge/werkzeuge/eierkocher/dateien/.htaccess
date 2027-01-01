@@ -20,6 +20,6 @@ AddType application/wasm .wasm
 	# Nur die Adressen der hier liegenden Fassung dürfen dauerhaft im Browser bleiben: Ihr Inhalt ändert sich nie.
 	# Beim Einspielen einer neuen Fassung v-… unten mitändern. Vergessen schadet nicht: Dann gilt für alle no-cache.
 	<FilesMatch ".">
-		Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{THE_REQUEST} =~ m#/dateien/v-1\.0\.0-20261229\.c088ed6/#"
+		Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{THE_REQUEST} =~ m#/dateien/v-1\.0\.0-20270101\.39598e3/#"
 	</FilesMatch>
 </IfModule>
