@@ -1,44 +1,44 @@
 {
  "verfahren": 1,
- "version": "0.3.0",
+ "version": "0.4.0",
  "datei": "index.html",
- "sha256": "973f0d95f2df8291c6535f642ea22890abc212e179eaea86b34bef537c630536",
+ "sha256": "d3ccb4f5de6662683c2d90a57545f1921c931384cba82c7f9420ddc55b07f4f0",
  "code": [
   {
-   "emoji": "🔧",
-   "de": "Schraubenschlüssel",
-   "en": "spanner",
-   "es": "llave inglesa"
+   "emoji": "🚦",
+   "de": "Ampel",
+   "en": "traffic light",
+   "es": "semáforo"
   },
   {
-   "emoji": "🏺",
-   "de": "Amphore",
-   "en": "amphora",
-   "es": "ánfora"
+   "emoji": "🌹",
+   "de": "Rose",
+   "en": "rose",
+   "es": "rosa"
   },
   {
-   "emoji": "🎬",
-   "de": "Filmklappe",
-   "en": "clapperboard",
-   "es": "claqueta"
+   "emoji": "🏆",
+   "de": "Pokal",
+   "en": "trophy",
+   "es": "trofeo"
   },
   {
-   "emoji": "📏",
-   "de": "Lineal",
-   "en": "ruler",
-   "es": "regla"
+   "emoji": "🌊",
+   "de": "Welle",
+   "en": "wave",
+   "es": "ola"
   },
   {
-   "emoji": "🚲",
-   "de": "Fahrrad",
-   "en": "bicycle",
-   "es": "bicicleta"
+   "emoji": "🎾",
+   "de": "Tennis",
+   "en": "tennis",
+   "es": "tenis"
   },
   {
-   "emoji": "⛺",
-   "de": "Zelt",
-   "en": "tent",
-   "es": "carpa"
+   "emoji": "💡",
+   "de": "Glühbirne",
+   "en": "light bulb",
+   "es": "foco"
   }
  ]
 }
